@@ -176,6 +176,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
 .ship li{position:relative}
 .ship li::before{content:"";position:absolute;top:calc(-1.1rem - 7px);left:0;width:12px;height:12px;border-radius:50%;background:var(--carbon)}
 .ship time{display:block;font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+.releases{list-style:none;margin:1rem 0 0;padding:0}.releases li{margin:0 0 .8rem}.releases time{font-weight:700;margin-right:.6rem;font-variant-numeric:lining-nums tabular-nums}
 </style>
 </head>
 <body>
@@ -189,6 +190,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
       <a href="#how">How it works</a>
       <a href="#open">Free and sold</a>
       <a href="#research">Research</a>
+      <a href="#roadmap">Roadmap</a>
       <a href="https://github.com/as-agreed/as-agreed">Code</a>
       <a href="mailto:hello@bizbuilderai.com">Contact</a>
     </nav>
@@ -391,6 +393,24 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
     <p>The research text goes out under the name of the founder.</p>
   </div></div>
 </section>
+
+<!--roadmap-->
+<section class="band" id="roadmap" aria-labelledby="roadmap-h">
+  <div class="wrap">
+    <h2 id="roadmap-h">Roadmap</h2>
+    <p class="prose">The direction, not dates. A release appears here only after it is public.</p>
+    <h3>The direction</h3>
+    <p class="prose">We believe each hand-off between agents can be checked against what a person agreed, before the result takes effect. The record of what was agreed is a file on your disk.</p>
+    <h3>Releases</h3>
+    <ol class="releases">
+      <li><time datetime="2026-11-18">2026-11-18</time><b>0.1.0</b>. Each step says which agreed terms it must carry. A must term that is missing stops the step, by code. A plugin for Claude Code. <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.1.0">GitHub</a> · <a href="https://pypi.org/project/as-agreed/0.1.0/">PyPI</a></li>
+      <li><time datetime="2026-11-10">2026-11-10</time><b>0.0.2 and 0.0.3</b>. Importers for Langfuse traces, LangSmith runs and OpenTelemetry spans. <a href="https://pypi.org/project/as-agreed/0.0.3/">PyPI 0.0.3</a> · <a href="https://pypi.org/project/as-agreed/0.0.2/">PyPI 0.0.2</a></li>
+      <li><time datetime="2026-11-07">2026-11-07</time><b>0.0.1</b>. The first public release: the check of declared fields at each hand-off, and the hold on must terms. <a href="https://pypi.org/project/as-agreed/0.0.1/">PyPI</a></li>
+    </ol>
+    <p class="prose">Every change: <a href="https://github.com/as-agreed/as-agreed/blob/main/CHANGELOG.md">CHANGELOG</a>.</p>
+  </div>
+</section>
+<!--/roadmap-->
 
 <section class="band cta" id="start" aria-labelledby="start-h">
   <div class="wrap"><div class="prose">
