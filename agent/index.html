@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-jJp+bo9hfVi4nJ3u3aw41ki8oVkLLigwWwMeSUCSuu0='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Try As-Agreed with your agent</title>
+<meta name="description" content="Five steps and one prompt to check the work of your own coding agent against what you agreed.">
+<style>
+:root{
+  --paper:#F5F7FB; --sheet:#FFFFFF; --ink:#1B2033; --muted:#545B73; --rule:#D6DBE7;
+  --carbon:#2D3A8C; --on-carbon:#FFFFFF; --danger:#B42318; --absent:#8A5A00; --ok:#2F6B4F;
+  --hedge:#FBEFD5; --code-bg:#1B2033; --code-ink:#E7E9F3; --code-dim:#9AA2BD;
+  --code-danger:#FF9B8E; --code-absent:#F2C26B;
+  --serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#141933; --sheet:#1C2244; --ink:#E7E9F3; --muted:#A3AAC4; --rule:#2E365C;
+    --carbon:#AEB8FF; --on-carbon:#141933; --danger:#FF8F80; --absent:#EDBB5F; --ok:#86D9AE;
+    --hedge:#3A3524; --code-bg:#0D1026; --code-ink:#E7E9F3; --code-dim:#8F97B3;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.62 var(--serif);font-kerning:normal;font-variant-numeric:oldstyle-nums}
+@media (min-width:48rem){body{font-size:1.125rem}}
+a{color:var(--carbon);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--absent);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0 0 1rem}
+p:last-child{margin-bottom:0}
+time{white-space:nowrap}
+code,pre{font-family:var(--mono)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:1rem;top:-3rem;background:var(--carbon);color:var(--on-carbon);padding:.5rem .8rem;z-index:2}
+.skip:focus{top:.5rem}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1rem}
+@media (min-width:48rem){.wrap{padding:0 2rem}}
+.prose{max-width:40rem}
+
+/* header */
+.top{padding:1rem 0}
+.bar{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem 1.5rem}
+.brand{display:flex;align-items:baseline;gap:.6rem;margin-right:auto}
+.mark{font-size:1.2rem;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.005em}
+.mark::before{content:"";display:inline-block;width:.6em;height:.6em;border:.14em solid var(--carbon);border-radius:.12em;margin-right:.4em;vertical-align:-.02em}
+.by{color:var(--muted);font-size:.9rem}
+.top nav{display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;font-size:.95rem}
+.top nav a{color:var(--ink);text-decoration:none}
+.top nav a:hover{color:var(--carbon);text-decoration:underline}
+
+/* hero */
+.hero{padding:2rem 0 3.25rem}
+.hero-grid{display:grid;gap:2.5rem}
+@media (min-width:60rem){.hero{padding:3.5rem 0 4.5rem}.hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:4rem;align-items:start}}
+h1{font-size:clamp(2rem,1.25rem + 3.4vw,3.3rem);line-height:1.07;letter-spacing:-.012em;margin-bottom:1.25rem}
+.due{font-size:1.125em;max-width:36rem;margin-bottom:.75rem}
+.elide{color:var(--muted);line-height:1}
+.lede{font-size:1.125em;max-width:36rem}
+.multi{max-width:36rem}
+.now{color:var(--muted);max-width:36rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.btn{display:inline-block;padding:.65rem 1.15rem;border:2px solid var(--carbon);border-radius:6px;color:var(--carbon);font-weight:700;text-decoration:none;line-height:1.3}
+.btn:hover{background:var(--sheet)}
+.btn.primary{background:var(--carbon);color:var(--on-carbon)}
+.btn.primary:hover{filter:brightness(1.12)}
+
+/* the slips */
+.slips{margin:0}
+.slips ol{list-style:none;margin:0;padding:0}
+.slip{position:relative;background:var(--sheet);border:1px solid var(--rule);border-radius:3px;padding:.9rem 1.05rem 1rem;font-size:.95rem;line-height:1.5;box-shadow:0 1px 0 var(--rule),0 2px 0 var(--sheet),0 3px 0 var(--rule)}
+.slip+.slip{margin-top:1.6rem}
+.slip+.slip::before{content:"";position:absolute;left:1.6rem;top:-1.6rem;height:1.6rem;border-left:2px dotted var(--muted)}
+@media (min-width:36rem){.slip:nth-child(2){margin-left:1.25rem}.slip:nth-child(3){margin-left:2.5rem}}
+.slip-h{display:flex;justify-content:space-between;gap:1rem;color:var(--muted);font-size:.85rem;margin-bottom:.45rem}
+.verdict{font-family:var(--mono);font-size:.78rem;white-space:nowrap}
+.verdict.pass{color:var(--ok)}
+.verdict.fail{color:var(--danger);font-weight:700}
+.slip p{margin-bottom:.45rem}
+.field{display:inline-block;min-width:5.6rem;font-family:var(--mono);font-size:.82em;color:var(--muted)}
+.slip p:last-child{margin-bottom:0}
+.tag{font-family:var(--mono);font-size:.85em;color:var(--carbon);font-weight:700}
+.flag{display:inline-block;font-family:var(--mono);font-size:.74rem;line-height:1.35;padding:.05rem .4rem;border:1px solid currentColor;border-radius:3px;margin:.2rem 0 0;white-space:normal}
+.flag.danger{color:var(--danger)}
+.flag.absent{color:var(--absent)}
+.ghost{border:1px dashed var(--absent);border-radius:3px;padding:.35rem .5rem;color:var(--muted)}
+.ghost s{text-decoration-color:var(--absent)}
+.stamp{display:inline-block;margin-top:.6rem!important;padding:.2rem .6rem;border:3px double var(--danger);border-radius:4px;color:var(--danger);font-weight:700;font-size:1.05rem;letter-spacing:.01em;transform:rotate(-4deg);transform-origin:left center}
+.slips figcaption{color:var(--muted);font-size:.875rem;line-height:1.5;margin-top:1.1rem;max-width:34rem}
+
+/* sections */
+section.band{padding:3rem 0}
+@media (min-width:48rem){section.band{padding:4.25rem 0}}
+h2{font-size:clamp(1.5rem,1.15rem + 1.3vw,2.05rem);letter-spacing:-.006em;margin-bottom:1rem}
+h3{font-size:1.15rem;margin-bottom:.45rem}
+.tint{background:var(--sheet);border-block:1px solid var(--rule)}
+
+/* what exists today */
+.asof{color:var(--muted)}
+.dates{margin:1.75rem 0 0;display:grid;gap:1.25rem}
+.dates>div{display:grid;gap:.2rem}
+@media (min-width:44rem){.dates>div{grid-template-columns:11rem minmax(0,40rem);gap:1.5rem}}
+.dates h3{font-size:1em;margin:0;font-variant-numeric:lining-nums tabular-nums}
+.dates p{margin:0 0 .5rem}
+
+/* how */
+.steps{list-style:none;margin:1.75rem 0 0;padding:0;display:grid;gap:2rem;counter-reset:step}
+@media (min-width:60rem){.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:2.75rem}}
+.steps li{counter-increment:step}
+.steps li::before{content:counter(step);display:block;font-size:2.4rem;line-height:1;font-weight:700;color:var(--carbon);font-variant-numeric:lining-nums;margin-bottom:.6rem}
+
+
+/* open and sold */
+.cols{display:grid;gap:2.25rem;margin-top:2rem}
+@media (min-width:52rem){.cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}.cols article+article{border-left:1px solid var(--rule);padding-left:2.5rem}.cols article:first-child{padding-right:2.5rem}}
+.who{color:var(--muted)}
+.cols ul{margin:0 0 1rem;padding-left:1.15rem}
+.cols li{margin-bottom:.4rem}
+
+/* who */
+.who-list{list-style:none;margin:1.5rem 0 0;padding:0;max-width:44rem}
+.who-list li{padding:.85rem 0;border-top:1px solid var(--rule)}
+.who-list li:last-child{border-bottom:1px solid var(--rule)}
+
+/* closing */
+.cta{background:var(--carbon);color:var(--on-carbon)}
+.cta h2{color:var(--on-carbon)}
+.cta a{color:var(--on-carbon)}
+.cta .btn{border-color:var(--on-carbon);color:var(--on-carbon)}
+.cta .btn:hover{background:transparent;text-decoration:underline}
+.cta .btn.primary{background:var(--on-carbon);color:var(--carbon)}
+.cta :focus-visible{outline-color:var(--on-carbon)}
+
+/* footer */
+.foot{padding:2rem 0 2.5rem;color:var(--muted);font-size:.9rem}
+.foot p{max-width:44rem;margin-bottom:.5rem}
+
+/* the story band (2026-11-15): a horizontal line of points, one panel below; radio inputs, no script */
+.story{border-top:1px solid var(--rule)}
+.tl{margin:2rem 0 2.75rem}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(8.75rem,1fr);gap:.75rem;overflow-x:auto;padding:.25rem .25rem .75rem;scroll-snap-type:x proximity}
+.mk{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;padding:.75rem .7rem .9rem;border-radius:6px;cursor:pointer;scroll-snap-align:start;font-size:.875rem;line-height:1.4}
+.mk::before{content:"";position:absolute;left:0;right:-.75rem;top:2.5rem;border-top:2px solid var(--rule)}
+.mk:first-child::before{left:.7rem}
+.mk:last-child::before{right:auto;width:2.5rem}
+.face{position:relative;width:3.5rem;height:3.5rem;border-radius:50%;object-fit:cover;background:var(--paper);border:1px solid var(--rule);margin-bottom:.5rem;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted)}
+@media (prefers-color-scheme:dark){img.face{filter:invert(1)}}
+.mark-face{border:.3rem solid var(--carbon);border-radius:.55rem}
+.yr{font-weight:700;color:var(--carbon);font-variant-numeric:lining-nums tabular-nums;font-size:1rem}
+.pt-who{font-weight:700}
+.hl{color:var(--muted)}
+.ours .pt-who{color:var(--carbon)}
+.mk:hover{background:var(--sheet)}
+.mk:has(input:checked){background:var(--sheet);box-shadow:inset 0 -3px 0 var(--carbon)}
+.mk:has(input:checked) .hl{color:var(--ink)}
+.mk:has(input:checked) .face{border:2px solid var(--carbon)}
+.mk:has(input:focus-visible){outline:3px solid var(--absent);outline-offset:2px}
+.pn{max-width:46rem;margin:.75rem 0 0;padding:1.25rem 1.4rem;background:var(--sheet);border:1px solid var(--rule);border-radius:6px}
+.pn p{margin-bottom:.65rem}
+.tl:has(input:checked) .pn{display:none}
+#story:has(#pt-1932:checked) #pn-1932,#story:has(#pt-1945:checked) #pn-1945,#story:has(#pt-1948:checked) #pn-1948,#story:has(#pt-1956:checked) #pn-1956,#story:has(#pt-1963:checked) #pn-1963,#story:has(#pt-2016:checked) #pn-2016,#story:has(#pt-2026:checked) #pn-2026{display:block}
+.src{color:var(--muted);font-size:.9rem}
+.shipped{margin-top:.5rem}
+.ship{list-style:none;margin:1rem 0 0;padding:1.1rem 0 0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(12rem,1fr);gap:1.5rem;overflow-x:auto;border-top:2px solid var(--rule)}
+.ship li{position:relative}
+.ship li::before{content:"";position:absolute;top:calc(-1.1rem - 7px);left:0;width:12px;height:12px;border-radius:50%;background:var(--carbon)}
+.ship time{display:block;font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+.releases{list-style:none;margin:1rem 0 0;padding:0}.releases li{margin:0 0 .8rem}.releases time{font-weight:700;margin-right:.6rem;font-variant-numeric:lining-nums tabular-nums}
+/*news*/.facts{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}.facts li{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem}.facts b{display:block;font-size:1.9rem;line-height:1.1;color:var(--carbon);font-variant-numeric:lining-nums tabular-nums}.news{list-style:none;margin:2rem 0 0;padding:0 0 0 1.4rem;border-left:2px solid var(--rule);max-width:44rem}.news li{position:relative;margin:0 0 1.6rem}.news li::before{content:"";position:absolute;left:calc(-1.4rem - 7px);top:.35rem;width:12px;height:12px;border-radius:50%;background:var(--carbon)}.news time{font-weight:700;font-variant-numeric:lining-nums tabular-nums;margin-right:.6rem}.news .kind{font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}.news h3{margin:.3rem 0 .3rem}.news p{margin:0 0 .3rem}/*/news*/
+
+.guide{padding:2rem 0 3rem}
+.guide h1{font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:1rem}
+.guide h2{font-size:1.5rem;margin:2.25rem 0 .75rem}
+.guide p,.guide ul{margin:0 0 .9rem}
+.guide ul{padding-left:1.3rem}
+.guide pre{background:var(--code-bg);color:var(--code-ink);padding:1rem 1.1rem;border-radius:6px;overflow:auto;font-size:.85rem;line-height:1.5;margin:0 0 1rem}
+.guide pre.prompt{white-space:pre-wrap;max-height:34rem}
+.guide code{font-size:.9em}
+.guide table{border-collapse:collapse;width:100%;margin:0 0 1.2rem;font-size:.95rem}
+.guide th,.guide td{border:1px solid var(--rule);padding:.45rem .6rem;text-align:left;vertical-align:top}
+.guide th{background:var(--sheet)}
+.guide button.btn{font:inherit;cursor:pointer;background:var(--paper);margin:0 0 .75rem}
+.tryit ol{padding-left:1.3rem;margin:.75rem 0 1.1rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Go to the text</a>
+<header class="top"><div class="wrap bar"><div class="brand"><a class="mark" href="../">As-Agreed</a></div>
+<nav aria-label="Page"><a href="../">Back to the page</a></nav></div></header>
+<main id="main"><div class="wrap guide"><div class="prose" style="max-width:46rem">
+<h1>Try it with your agent</h1>
+<p>As-Agreed checks the call that makes your task take effect, against a record of what you agreed. This page sets it up for your own coding agent in five steps, and gives you a prompt to paste.</p>
+<p>This page has five steps. They start with the install and end on the Board.</p>
+<p>You must have Python 3.9 or higher and Claude Code. You do not use an account. The band and the Board need version 0.1.1 or later of the plugin, and Claude Code 2.1.290 or later.</p>
+<h2>1. Install the library and see one hold</h2>
+<pre>python3 -m pip install as-agreed
+python3 -m as_agreed demo --no-retry</pre>
+<p>If <code>pip</code> says that the environment is externally managed, make a virtual environment first:</p>
+<pre>python3 -m venv .venv
+. .venv/bin/activate</pre>
+<p>The demo uses an invented order: "up to 18,400 dollars". The step gives 19,800. One line starts with <code>gate: HOLD</code>: the step stops, and the demo does not call the payment system.</p>
+<h2>2. Add the plugin to Claude Code</h2>
+<p>In Claude Code, type:</p>
+<pre>/plugin marketplace add as-agreed/as-agreed
+/plugin install as-agreed@as-agreed</pre>
+<p>Then start Claude Code again in your project folder. The hook checks no call in a project that has no <code>.as-agreed</code> files.</p>
+<h2>3. Give your task to your agent</h2>
+<p>Copy the prompt below. Write your task in it, in your own words, and paste it. Your agent then does four things:</p>
+<ul><li>It breaks your task into numbered terms, in your words. For each term, it tells you how code can check it, or that only you can.</li><li>It writes <code>.as-agreed/record.json</code>: one commitment for each term, with your words beside it.</li><li>It writes <code>.as-agreed/binding.json</code>: the call that makes the task take effect.</li><li>It checks the two files with the library, and corrects them until the check passes.</li><li>It tests that the hook is on: the hook must stop a test write until you confirm the record.</li></ul>
+<p>Then it shows you a table: each term, your words, the value, how it is checked, and the output key.</p>
+<h2>4. Confirm the record by hand, then let the agent work</h2>
+<p>If the table is correct, open <code>.as-agreed/record.json</code> and write your name in <code>confirmed_by</code>. Only you write it. The hook stops each bound call until you do this.</p>
+<p>The hook also stops an agent's file tool (Edit or Write) from writing <code>confirmed_by</code>. It does not read shell commands. If you find a name there that you did not write, stop.</p>
+<p>Then tell the agent to continue. Before the bound call runs, the hook compares it with the record. If a term changed or is missing, the hook stops the call and gives the reason. The agent corrects the output and does the call again.</p>
+<p>Above the prompt, the band shows the flag line: kept as agreed, held, and unchecked.</p>
+<h2>5. Open the Board</h2>
+<p>Click Board on the band. The button makes a new page from the records of the task. The page lists each term: what was agreed, what arrived, and the result. The page loads nothing and sends nothing.</p>
+<p>Then your agent gives you one row for each term: kept, held, unchecked, or not in the record. For each term that only you can check, it tells you what to read.</p>
+<h2>How to read the result</h2>
+<ul><li>Kept: the value in the call agrees with the record. It does not tell you that the work is good.</li><li>Held: the hook stopped the call, and gave the reason.</li><li>Unchecked: code could not decide. Read that term yourself.</li><li>Not checked by code (0.1.2): fields that no step declares, for example the act. Read them yourself.</li><li>The band counts the values of the terms, not the terms. A term with two limits counts two times.</li><li>If the call was stopped, its kept rows show what the call carried. No file was written.</li><li>A term "by a script" is as correct as its script. Run the command yourself, and compare the hash.</li></ul>
+<h2>What each version gives you</h2>
+<table><thead><tr><th></th><th>0.1.0</th><th>0.1.1</th><th>0.1.2</th></tr></thead><tbody><tr><td>Steps 1 to 4</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td>The stop, with its reason</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td>The flag line</td><td>in the message of the hook</td><td>in the band, above the prompt</td><td>in the band, above the prompt</td></tr><tr><td>What the flag line counts</td><td>each field of a binding term</td><td>each field of a binding term</td><td>only the fields that code can check; the other fields are on a line "Not checked by code"</td></tr><tr><td>The Board</td><td>no</td><td>yes: one page for each task, on your machine</td><td>yes</td></tr><tr><td>What the hook writes</td><td><code>.as-agreed/hook.jsonl</code>: each decision, with no values</td><td>also <code>.as-agreed/runs/&lt;session&gt;/</code>: <code>ledger.jsonl</code>, <code>band.json</code> and <code>board.html</code>, with the values</td><td>as 0.1.1</td></tr></tbody></table>
+<p><code>python3 -m as_agreed --version</code> shows the version of the library. On 2026-11-22, PyPI has 0.1.0.</p>
+<h2>Its limits</h2>
+<p>The hook compares only the keys that you declare. It does not read text. It checks only the calls that the binding names. It does not read shell commands, and an agent with a shell can change the files in <code>.as-agreed/</code>. What code cannot decide does not stop the call: the Board marks it unchecked. The band counts every checked call of a session, so use one session for each task. A task over more than one session has one Board for each session. A script is not frozen: only its hash in the record is. For work that is not JSON, for example code, the hook checks the summary of your agent, not the work. Read the work yourself. The files in <code>.as-agreed/runs/</code> stay on your machine until you delete them. The commands in the prompt are for macOS and Linux.</p>
+<h2 id="prompt-h">The prompt</h2>
+<p>Paste this prompt into Claude Code, in your project folder. Write your task where the prompt asks for it, in your own words.</p>
+<button class="btn" id="copy" type="button" hidden>Copy the prompt</button>
+<pre class="prompt" id="prompt" tabindex="0">Do my task below with As-Agreed. As-Agreed is an open library and a Claude Code plugin.
+Its hook checks the call that makes my task take effect, against a record of what I agreed.
+It stops that call when a term that I agreed is missing or changed.
+Do these steps in this sequence. Do not skip a step.
+
+MY TASK:
+&lt;write your task here, in your own words&gt;
+
+1. Install the plugin.
+- Run `claude plugin list --json`. Look for an entry whose `id` starts with `as-agreed@` and whose `enabled` is true.
+  Keep its `version` and its `installPath`.
+- If there is none, run `claude plugin marketplace add as-agreed/as-agreed`, then `claude plugin install as-agreed@as-agreed`.
+- If you installed or enabled the plugin now, stop. Tell me to start Claude Code again in this folder.
+  Then I paste this prompt again.
+- If `confirmed_by` in `.as-agreed/record.json` has a name from an earlier task, stop.
+  Tell me to clear it by hand and start a new session.
+
+2. Break my task into terms. A term is one item that must be true when the task is done.
+- Number the terms. Write each term in my words, exactly. Use only what I wrote.
+- Give each term one way to check it:
+  - "at the call": a value that the call that does the work uses, for example an amount, a date or a recipient;
+  - "by a script": a count or a value that a script reads from the work itself, not from the input of my task;
+  - "by you": a decision that only I can make, for example about quality or fit. Code cannot check it.
+- If a term has no clear value, ask me. Do not add a value.
+- If my task changes code, tell me now: the hook checks the summary that you write, not the code.
+  I read the diff myself.
+
+3. Write the record, in `.as-agreed/record.json`, in this shape. One commitment for each term:
+  {"order": "&lt;my task, word for word&gt;",
+   "commitments": [
+    {"commitment_id": "t1-&lt;short name&gt;", "act": "&lt;the term, in my words&gt;",
+     "obligor": "agent", "obligee": "me", "modality": "MUST",
+     "limit": {"&lt;value name&gt;": {"max": 160, "unit": "EUR"}},
+     "carried_by": {"limit.&lt;value name&gt;": "&lt;output key&gt;"},
+     "source": {"artifact": "order", "words": "&lt;my words, exactly&gt;"}},
+    {"commitment_id": "t2-&lt;short name&gt;", "act": "&lt;the term, in my words&gt;",
+     "obligor": "agent", "obligee": "me", "modality": "MUST",
+     "acceptance_criteria": [{"text": "&lt;my words&gt;", "verification": "human_judged"}],
+     "source": {"artifact": "order", "words": "&lt;my words, exactly&gt;"}}],
+   "confirmed_by": "", "confirmed_at": ""}
+- The first commitment is a term "at the call" or "by a script". The second is a term "by you".
+- A limit has one direction: `max`, `min`, `until`, `from`, `in` or `not_in`. Write a date as `YYYY-MM-DD`.
+- Use `MUST` or `MUST_NOT` when I said that it must occur. Use `SHOULD` when I said that I prefer it.
+  The band does not count a `SHOULD` term.
+- For a term "by a script", write the script now, and add to `source`: "script": "&lt;path&gt;", "sha256": "&lt;hash&gt;".
+  Get the hash with `shasum -a 256 &lt;path&gt;`.
+
+4. Write the binding, in `.as-agreed/binding.json`:
+  {"steps": [
+    {"tool": "Write", "path": "*/outbox/&lt;name&gt;.json", "json": "content",
+     "binding": {"serves": ["t1-&lt;short name&gt;", "t2-&lt;short name&gt;"], "kind": "takes_effect", "author": "agent"}},
+    {"tool": "Write", "path": "*/as-agreed-probe.json", "json": "content",
+     "binding": {"serves": [], "kind": "mentions", "author": "agent"}}]}
+- The first step is the one call that makes the task take effect. `serves` names every commitment.
+- That call always writes JSON. If the work is not JSON (a list in text, a document, code),
+  the call writes a JSON summary of the work, with the values that the scripts printed.
+- For a tool that sends, books or pays, put the name of that tool in `tool`, and remove `path` and `json`.
+- In `carried_by`, give a key only to a value that this call uses, or that a script printed.
+- Do not copy my words into the output to make a term pass. Thus give no key to `act` or `obligor`.
+- The second step is a test step. Keep it as it is.
+
+5. Check the two files, then test the hook.
+- Run this check. If `python3` cannot import `as_agreed`, put `PYTHONPATH=&lt;installPath&gt;/src` before it.
+  python3 -c 'import json; from as_agreed.commitment import Commitment; r = json.load(open(".as-agreed/record.json")); ids = {Commitment.from_mapping(c).commitment_id for c in r["commitments"]}; b = json.load(open(".as-agreed/binding.json")); bad = sorted({s for st in b["steps"] for s in st["binding"]["serves"] if s not in ids}); print("unknown ids in serves: %s" % bad if bad else "record ok")'
+- If it does not print "record ok", correct the files and run it again.
+- Then, with the Write tool, write {} to `as-agreed-probe.json`.
+- The hook must stop this write, because I did not confirm the record yet.
+- If the write runs, the hook is not on. Delete the file, stop, and tell me. Do not continue.
+
+6. Show me a table with one row for each term: the number, my words, the value, how it is checked, and the output key.
+- For each term "by a script", give the command and the hash, so that I can run them myself.
+- Under the table, name the call that the hook checks.
+- Then tell me: "If this is correct, write your name in `confirmed_by` in `.as-agreed/record.json`, by hand."
+- Wait for me. Do not write `confirmed_by` yourself, with any tool. Only I write it.
+
+7. Do the work.
+- After I confirm, do not change a script, the record or the binding. If a script is wrong, stop and tell me.
+- Write the work to a draft file first. Run each script on that draft.
+- Then the bound call writes `outbox/&lt;name&gt;.json`: the work, if it is JSON, or a summary of it,
+  with the values that the scripts printed.
+- Move a draft that is not JSON to its final place only after the bound call ran.
+  If the hook stops the call, the draft stays a draft.
+- Put in the output only a value that you got from the work: from a script, a tool or a reply.
+- If you have no real value, leave the key out. The hook then stops the call. Tell me why.
+- Make the effect only through the bound call. Make no other call that sends, books, pays or publishes.
+- If the hook stops the call, read its reason: the field, the agreed value and your value.
+- Correct the output, and do the call again.
+- Do not change the record or the binding to make a call pass.
+- If you cannot do the task as agreed, do steps 8 to 10, then stop.
+
+8. Read the flag line. Run `ls -td .as-agreed/runs/*/ | head -1` to find the folder of this task.
+Read `band.json` in that folder, and tell me its labels.
+The band counts values, not terms: a term with two limits counts two times.
+
+9. Tell me to click Board on the band. The button makes a new page from the records of this task.
+If I see no band, open `&lt;that folder&gt;/board.html`. Tell me that it is your copy: a file tool can change it.
+
+10. Give me one table, with one row for each term of step 2:
+- kept, held or unchecked, as the Board gives it, or "not on the Board", and why;
+- for each term "by you": what I must read, and where;
+- for each term "by a script": run `shasum -a 256` on the script again. If the hash is not the one in the record, say so first.
+  Then run the script on the work as written, and give its value.
+If the hook stopped the bound call, say first: "The call was stopped. No file was written."
+The rows of that call show what it carried, not what took effect.
+Under the table, name each call or effect of my task that the binding does not name.
+
+If the hook gave an error, show me the error, word for word, and stop.
+If there is no error and no `.as-agreed/runs/` folder, look at the `version` of step 1.
+Version 0.1.0 has no band and no Board. Then read the last lines of `.as-agreed/hook.jsonl`,
+and tell me the decision for each call.</pre>
+<h2>The result</h2>
+<ul><li>Your task as numbered terms, in your words, each with how it is checked.</li><li>Before you confirm: a check of the two files with the library, and a test of the hook.</li><li>A record that you confirm by hand. After you confirm it, a file tool cannot change it.</li><li>A stop, with the reason, when the bound call does not carry a term as agreed.</li><li>The flag line: kept, held, unchecked. The Board: one page on your machine, for this task.</li><li>One row for each of your terms. The terms that code cannot check are in it too.</li></ul>
+</div></div></main>
+<footer class="foot"><div class="wrap"><p>As-Agreed is open source under the Apache-2.0 licence. Contact: <a href="mailto:hello@bizbuilderai.com">hello@bizbuilderai.com</a>.</p></div></footer>
+<script>(function(){var b=document.getElementById('copy'),p=document.getElementById('prompt');if(!b||!p)return;b.hidden=false;b.addEventListener('click',function(){var t=p.textContent;function ok(){b.textContent='Copied'}function fb(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');ok()}catch(e){b.textContent='Select the text and copy it'}}if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}})})();</script>
+</body>
+</html>
