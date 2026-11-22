@@ -177,6 +177,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
 .ship li::before{content:"";position:absolute;top:calc(-1.1rem - 7px);left:0;width:12px;height:12px;border-radius:50%;background:var(--carbon)}
 .ship time{display:block;font-weight:700;font-variant-numeric:lining-nums tabular-nums}
 .releases{list-style:none;margin:1rem 0 0;padding:0}.releases li{margin:0 0 .8rem}.releases time{font-weight:700;margin-right:.6rem;font-variant-numeric:lining-nums tabular-nums}
+/*news*/.facts{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}.facts li{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem}.facts b{display:block;font-size:1.9rem;line-height:1.1;color:var(--carbon);font-variant-numeric:lining-nums tabular-nums}.news{list-style:none;margin:2rem 0 0;padding:0 0 0 1.4rem;border-left:2px solid var(--rule);max-width:44rem}.news li{position:relative;margin:0 0 1.6rem}.news li::before{content:"";position:absolute;left:calc(-1.4rem - 7px);top:.35rem;width:12px;height:12px;border-radius:50%;background:var(--carbon)}.news time{font-weight:700;font-variant-numeric:lining-nums tabular-nums;margin-right:.6rem}.news .kind{font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}.news h3{margin:.3rem 0 .3rem}.news p{margin:0 0 .3rem}/*/news*/
 </style>
 </head>
 <body>
@@ -186,6 +187,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
   <div class="wrap bar">
     <div class="brand"><a class="mark" href="./">As-Agreed</a></div>
     <nav aria-label="Sections">
+      <a href="#news">What's new</a>
       <a href="#story">Why</a>
       <a href="#how">How it works</a>
       <a href="#open">Free and sold</a>
@@ -234,6 +236,40 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
     </figure>
   </div>
 </section>
+
+<!--news-->
+<section class="band tint" id="news" aria-labelledby="news-h">
+  <div class="wrap">
+    <h2 id="news-h">What's new</h2>
+    <p class="prose">What we shipped and what we tested, newest first.</p>
+    <ul class="facts">
+      <li><b>4</b>public releases, 7 to 18 November 2026</li>
+      <li><b>12 of 12</b>claims about 0.1.0 held, done as a new user on a fresh install</li>
+      <li><b>3</b>trace formats it reads: Langfuse, LangSmith, OpenTelemetry</li>
+    </ul>
+    <ol class="news">
+      <li><time datetime="2026-11-22">2026-11-22</time><span class="kind">Tested</span>
+        <h3>We tested 0.1.0 the way a new user meets it</h3>
+        <p>We did each thing we say about 0.1.0 on a fresh install: pip install, the README example, the plugin. 12 of 12 claims held, on Python 3.14 and 3.9.</p></li>
+      <li><time datetime="2026-11-18">2026-11-18</time><span class="kind">Release</span>
+        <h3>0.1.0: each step can say which terms it must carry</h3>
+        <p>If a must term is missing, code stops the step before it takes effect. As-Agreed is also a plugin for Claude Code. Its hook checks each declared tool call before the call runs.</p>
+        <p class="src"><a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.1.0">GitHub</a> · <a href="https://pypi.org/project/as-agreed/0.1.0/">PyPI</a></p></li>
+      <li><time datetime="2026-11-15">2026-11-15</time><span class="kind">Site</span>
+        <h3>This page went live</h3>
+        <p>Why As-Agreed exists, what runs today, and what is free and what is sold.</p></li>
+      <li><time datetime="2026-11-10">2026-11-10</time><span class="kind">Release</span>
+        <h3>0.0.2 and 0.0.3: it reads the traces you already have</h3>
+        <p>As-Agreed imports runs from Langfuse, LangSmith and OpenTelemetry. We also put ten public runs on GitHub, read step by step.</p>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.0.3/">PyPI 0.0.3</a> · <a href="https://github.com/as-agreed/as-delivered">Ten runs</a></p></li>
+      <li><time datetime="2026-11-07">2026-11-07</time><span class="kind">Release</span>
+        <h3>0.0.1: the first public release</h3>
+        <p>The open library, on PyPI and GitHub. It checks the declared fields at each hand-off. It stops the last step if a must term changed.</p>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.0.1/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed">GitHub</a></p></li>
+    </ol>
+  </div>
+</section>
+<!--/news-->
 
 <section class="band story" id="story" aria-labelledby="story-h">
   <div class="wrap">
@@ -289,7 +325,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
       <li><time datetime="2026-11-07">2026-11-07</time><span>The open library, public on <a href="https://github.com/as-agreed/as-agreed">GitHub</a>; release 0.0.1 on <a href="https://pypi.org/project/as-agreed/">PyPI</a>.</span></li>
       <li><time datetime="2026-11-10">2026-11-10</time><span>Releases 0.0.2 and 0.0.3 on PyPI. Ten public runs, read step by step, on <a href="https://github.com/as-agreed/as-delivered">GitHub</a>.</span></li>
       <li><time datetime="2026-11-15">2026-11-15</time><span>This page, at asagreed.dev.</span></li>
-      <li><time datetime="2026-11-18">2026-11-18</time><span>Release 0.1.0 on <a href="https://pypi.org/project/as-agreed/0.1.0/">PyPI</a> and <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.1.0">GitHub</a>. Each step says which agreed terms it must carry. A plugin for Claude Code.</span></li>
+      <li><time datetime="2026-11-18">2026-11-18</time><span>Release 0.1.0 on <a href="https://pypi.org/project/as-agreed/0.1.0/">PyPI</a> and <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.1.0">GitHub</a>. Each step can say which agreed terms it must carry. A plugin for Claude Code.</span></li>
     </ol>
   </div>
 </section>
@@ -403,7 +439,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
     <p class="prose">We believe each hand-off between agents can be checked against what a person agreed, before the result takes effect. The record of what was agreed is a file on your disk.</p>
     <h3>Releases</h3>
     <ol class="releases">
-      <li><time datetime="2026-11-18">2026-11-18</time><b>0.1.0</b>. Each step says which agreed terms it must carry. A must term that is missing stops the step, by code. A plugin for Claude Code. <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.1.0">GitHub</a> · <a href="https://pypi.org/project/as-agreed/0.1.0/">PyPI</a></li>
+      <li><time datetime="2026-11-18">2026-11-18</time><b>0.1.0</b>. Each step can say which agreed terms it must carry. A must term that is missing stops the step, by code. A plugin for Claude Code. <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.1.0">GitHub</a> · <a href="https://pypi.org/project/as-agreed/0.1.0/">PyPI</a></li>
       <li><time datetime="2026-11-10">2026-11-10</time><b>0.0.2 and 0.0.3</b>. Importers for Langfuse traces, LangSmith runs and OpenTelemetry spans. <a href="https://pypi.org/project/as-agreed/0.0.3/">PyPI 0.0.3</a> · <a href="https://pypi.org/project/as-agreed/0.0.2/">PyPI 0.0.2</a></li>
       <li><time datetime="2026-11-07">2026-11-07</time><b>0.0.1</b>. The first public release: the check of declared fields at each hand-off, and the hold on must terms. <a href="https://pypi.org/project/as-agreed/0.0.1/">PyPI</a></li>
     </ol>
