@@ -211,12 +211,13 @@ python3 -m as_agreed demo --no-retry</pre>
 /plugin install as-agreed@as-agreed</pre>
 <p>Then start Claude Code again in your project folder. The hook checks no call in a project that has no <code>.as-agreed</code> files.</p>
 <h2>3. Give your task to your agent</h2>
-<p>Copy the prompt below. Write your task in it, in your own words, and paste it. Your agent then does four things:</p>
+<p>Copy the prompt below. Write your task in it, in your own words, and paste it. Your agent then does five things:</p>
 <ul><li>It breaks your task into numbered terms, in your words. For each term, it tells you how code can check it, or that only you can.</li><li>It writes <code>.as-agreed/record.json</code>: one commitment for each term, with your words beside it.</li><li>It writes <code>.as-agreed/binding.json</code>: the call that makes the task take effect.</li><li>It checks the two files with the library, and corrects them until the check passes.</li><li>It tests that the hook is on: the hook must stop a test write until you confirm the record.</li></ul>
 <p>Then it shows you a table: each term, your words, the value, how it is checked, and the output key.</p>
-<h2>4. Confirm the record by hand, then let the agent work</h2>
-<p>If the table is correct, open <code>.as-agreed/record.json</code> and write your name in <code>confirmed_by</code>. Only you write it. The hook stops each bound call until you do this.</p>
-<p>The hook also stops an agent's file tool (Edit or Write) from writing <code>confirmed_by</code>. It does not read shell commands. If you find a name there that you did not write, stop.</p>
+<h2>4. Confirm the record, then let the agent work</h2>
+<p>If the table is correct, confirm the record. Only you confirm it. The hook stops each bound call until you do this.</p>
+<ul><li>If your plugin has the <code>confirm</code> command, run the line that your agent gives you, in your own terminal. It starts with <code>python3 -m as_agreed confirm</code>. It shows the terms and asks for your name. Then it writes your name, the time and two hashes in the record.</li><li>If your plugin has no <code>confirm</code> command, open <code>.as-agreed/record.json</code> and write your name in <code>confirmed_by</code>.</li></ul>
+<p>The hook stops an agent that runs <code>confirm</code>, and an agent's file tool (Edit or Write) that writes <code>confirmed_by</code>. It does not read shell commands. If you find a name there that you did not write, stop. With <code>confirm</code>, a name without the two hashes was not written by <code>confirm</code>.</p>
 <p>Then tell the agent to continue. Before the bound call runs, the hook compares it with the record. If a term changed or is missing, the hook stops the call and gives the reason. The agent corrects the output and does the call again.</p>
 <p>Above the prompt, the band shows the flag line: kept as agreed, held, and unchecked.</p>
 <h2>5. Open the Board</h2>
@@ -226,9 +227,9 @@ python3 -m as_agreed demo --no-retry</pre>
 <ul><li>Kept: the value in the call agrees with the record. It does not tell you that the work is good.</li><li>Held: the hook stopped the call, and gave the reason.</li><li>Unchecked: code could not decide. Read that term yourself.</li><li>Not checked by code (0.1.2): fields that no step declares, for example the act. Read them yourself.</li><li>The band counts the values of the terms, not the terms. A term with two limits counts two times.</li><li>If the call was stopped, its kept rows show what the call carried. No file was written.</li><li>A term "by a script" is as correct as its script. Run the command yourself, and compare the hash.</li></ul>
 <h2>What each version gives you</h2>
 <table><thead><tr><th></th><th>0.1.0</th><th>0.1.1</th><th>0.1.2</th></tr></thead><tbody><tr><td>Steps 1 to 4</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td>The stop, with its reason</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td>The flag line</td><td>in the message of the hook</td><td>in the band, above the prompt</td><td>in the band, above the prompt</td></tr><tr><td>What the flag line counts</td><td>each field of a binding term</td><td>each field of a binding term</td><td>only the fields that code can check; the other fields are on a line "Not checked by code"</td></tr><tr><td>The Board</td><td>no</td><td>yes: one page for each task, on your machine</td><td>yes</td></tr><tr><td>What the hook writes</td><td><code>.as-agreed/hook.jsonl</code>: each decision, with no values</td><td>also <code>.as-agreed/runs/&lt;session&gt;/</code>: <code>ledger.jsonl</code>, <code>band.json</code> and <code>board.html</code>, with the values</td><td>as 0.1.1</td></tr></tbody></table>
-<p><code>python3 -m as_agreed --version</code> shows the version of the library. On 2026-11-22, PyPI has 0.1.0.</p>
+<p><code>python3 -m as_agreed --version</code> shows the version of the library. On 2026-11-23, PyPI has 0.1.0.</p>
 <h2>Its limits</h2>
-<p>The hook compares only the keys that you declare. It does not read text. It checks only the calls that the binding names. It does not read shell commands, and an agent with a shell can change the files in <code>.as-agreed/</code>. What code cannot decide does not stop the call: the Board marks it unchecked. The band counts every checked call of a session, so use one session for each task. A task over more than one session has one Board for each session. A script is not frozen: only its hash in the record is. For work that is not JSON, for example code, the hook checks the summary of your agent, not the work. Read the work yourself. The files in <code>.as-agreed/runs/</code> stay on your machine until you delete them. The commands in the prompt are for macOS and Linux.</p>
+<p>The hook compares only the keys that you declare. It does not read text. It checks only the calls that the binding names. It does not read shell commands, and an agent with a shell can change the files in <code>.as-agreed/</code>. After <code>confirm</code>, such a change stops every call until you confirm again. What code cannot decide does not stop the call: the Board marks it unchecked. The band counts every checked call of a session, so use one session for each task. A task over more than one session has one Board for each session. A script is not frozen: only its hash in the record is. For work that is not JSON, for example code, the hook checks the summary of your agent, not the work. Read the work yourself. The files in <code>.as-agreed/runs/</code> stay on your machine until you delete them. The commands in the prompt are for macOS and Linux.</p>
 <h2 id="prompt-h">The prompt</h2>
 <p>Paste this prompt into Claude Code, in your project folder. Write your task where the prompt asks for it, in your own words.</p>
 <button class="btn" id="copy" type="button" hidden>Copy the prompt</button>
@@ -243,6 +244,8 @@ MY TASK:
 1. Install the plugin.
 - Run `claude plugin list --json`. Look for an entry whose `id` starts with `as-agreed@` and whose `enabled` is true.
   Keep its `version` and its `installPath`.
+- Run `PYTHONPATH=&lt;installPath&gt;/src python3 -m as_agreed show --help`.
+  If it prints a usage line, the plugin has `show` and `confirm`. Steps 3, 5 and 6 say what changes.
 - If there is none, run `claude plugin marketplace add as-agreed/as-agreed`, then `claude plugin install as-agreed@as-agreed`.
 - If you installed or enabled the plugin now, stop. Tell me to start Claude Code again in this folder.
   Then I paste this prompt again.
@@ -276,6 +279,8 @@ MY TASK:
 - A limit has one direction: `max`, `min`, `until`, `from`, `in` or `not_in`. Write a date as `YYYY-MM-DD`.
 - Use `MUST` or `MUST_NOT` when I said that it must occur. Use `SHOULD` when I said that I prefer it.
   The band does not count a `SHOULD` term.
+- If the plugin has `confirm`, give my words in `said`, not in `source`. One entry for each field that I said:
+  "said": {"act": "&lt;my words&gt;", "limit.&lt;value name&gt;": "&lt;my words&gt;"}. Give no words to a field that I did not say.
 - For a term "by a script", write the script now, and add to `source`: "script": "&lt;path&gt;", "sha256": "&lt;hash&gt;".
   Get the hash with `shasum -a 256 &lt;path&gt;`.
 
@@ -295,8 +300,10 @@ MY TASK:
 
 5. Check the two files, then test the hook.
 - Run this check. If `python3` cannot import `as_agreed`, put `PYTHONPATH=&lt;installPath&gt;/src` before it.
-  python3 -c 'import json; from as_agreed.commitment import Commitment; r = json.load(open(".as-agreed/record.json")); ids = {Commitment.from_mapping(c).commitment_id for c in r["commitments"]}; b = json.load(open(".as-agreed/binding.json")); bad = sorted({s for st in b["steps"] for s in st["binding"]["serves"] if s not in ids}); print("unknown ids in serves: %s" % bad if bad else "record ok")'
+  python3 -c 'import json; from as_agreed.commitment import Commitment; r = json.load(open(".as-agreed/record.json")); ids = {Commitment.from_mapping({k: v for k, v in c.items() if k != "said"}).commitment_id for c in r["commitments"]}; b = json.load(open(".as-agreed/binding.json")); bad = sorted({s for st in b["steps"] for s in st["binding"]["serves"] if s not in ids}); print("unknown ids in serves: %s" % bad if bad else "record ok")'
 - If it does not print "record ok", correct the files and run it again.
+- If the plugin has `confirm`, also run `PYTHONPATH=&lt;installPath&gt;/src python3 -m as_agreed show`.
+  Tell me each mark. The test step always has one mark, because it serves no commitment. That mark is expected.
 - Then, with the Write tool, write {} to `as-agreed-probe.json`.
 - The hook must stop this write, because I did not confirm the record yet.
 - If the write runs, the hook is not on. Delete the file, stop, and tell me. Do not continue.
@@ -304,8 +311,11 @@ MY TASK:
 6. Show me a table with one row for each term: the number, my words, the value, how it is checked, and the output key.
 - For each term "by a script", give the command and the hash, so that I can run them myself.
 - Under the table, name the call that the hook checks.
-- Then tell me: "If this is correct, write your name in `confirmed_by` in `.as-agreed/record.json`, by hand."
-- Wait for me. Do not write `confirmed_by` yourself, with any tool. Only I write it.
+- Then tell me how to confirm:
+  - if the plugin has `confirm`: "If this is correct, run this in your own terminal, in this folder:
+    `PYTHONPATH=&lt;installPath&gt;/src python3 -m as_agreed confirm`. It asks for your name."
+  - if not: "If this is correct, write your name in `confirmed_by` in `.as-agreed/record.json`, by hand."
+- Wait for me. Do not confirm yourself, with any tool. Only I confirm. The hook stops an agent's `confirm`.
 
 7. Do the work.
 - After I confirm, do not change a script, the record or the binding. If a script is wrong, stop and tell me.
@@ -343,7 +353,25 @@ If there is no error and no `.as-agreed/runs/` folder, look at the `version` of 
 Version 0.1.0 has no band and no Board. Then read the last lines of `.as-agreed/hook.jsonl`,
 and tell me the decision for each call.</pre>
 <h2>The result</h2>
-<ul><li>Your task as numbered terms, in your words, each with how it is checked.</li><li>Before you confirm: a check of the two files with the library, and a test of the hook.</li><li>A record that you confirm by hand. After you confirm it, a file tool cannot change it.</li><li>A stop, with the reason, when the bound call does not carry a term as agreed.</li><li>The flag line: kept, held, unchecked. The Board: one page on your machine, for this task.</li><li>One row for each of your terms. The terms that code cannot check are in it too.</li></ul>
+<ul><li>Your task as numbered terms, in your words, each with how it is checked.</li><li>Before you confirm: a check of the two files with the library, and a test of the hook.</li><li>A record that only you confirm. After you confirm it, a file tool cannot change it.</li><li>With <code>confirm</code>: your name, the time and two hashes in the record. After that, a change by any program stops every call until you confirm again.</li><li>A stop, with the reason, when the bound call does not carry a term as agreed.</li><li>The flag line: kept, held, unchecked. The Board: one page on your machine, for this task.</li><li>One row for each of your terms. The terms that code cannot check are in it too.</li></ul>
+<div id="example"><h2>A worked example: one of our own orders</h2>
+<p>We use As-Agreed on our own long research orders. This page shows one of them, with counts and terms only.</p>
+<h3>One request, broken into terms</h3>
+<p>On 2026-11-22, the owner broke one long request into 12 terms. Here they are, shorter, with general nouns:</p>
+<table><thead><tr><th>#</th><th>term</th><th>how it can be checked</th></tr></thead><tbody><tr><td>1</td><td>every place listed</td><td>by a script: a count against the full list</td></tr><tr><td>2</td><td>every offer at those places listed</td><td>by a script: a count for each place</td></tr><tr><td>3</td><td>only offers open in the next two years, at no cost to the owner</td><td>by a script: two fields in each row</td></tr><tr><td>4</td><td>every field of interest defined</td><td>by you, one time: you confirm the list</td></tr><tr><td>5</td><td>every offer compared with those fields, to find the fits</td><td>by a script: a decision row for each offer; by you: the fit</td></tr><tr><td>6</td><td>two named regions first, then the others</td><td>by a script: the order of the rows</td></tr><tr><td>7</td><td>named places and warm contacts first</td><td>by a script, after the names are in the record</td></tr><tr><td>8</td><td>sorted by deadline</td><td>by a script: the order of the rows</td></tr><tr><td>9</td><td>every contact at those offers listed</td><td>by a script: a count for each offer</td></tr><tr><td>10</td><td>contacts ranked by fit</td><td>by a script: a rank for each row; by you: the fit</td></tr><tr><td>11</td><td>a public link for each contact</td><td>by a script: a link in each row</td></tr><tr><td>12</td><td>a plan for each day: new contacts, and second and third touches</td><td>by a script: a dated next touch for each contact</td></tr></tbody></table>
+<p>Thus a script can check 9 terms. You check 1 term one time. A script and you check 2 terms together. No term is left out because code cannot check it. A script of ours prints a value for each of these 12 terms. On 2026-11-22, 6 of 12 are met.</p>
+<h3>The first five terms, counted</h3>
+<p>Before the 12 terms, the owner gave five terms in one sentence. Here they are by number, with their counts:</p>
+<table><thead><tr><th>term</th><th>count on 2026-11-22</th><th>due</th><th>result on 2026-11-22</th></tr></thead><tbody><tr><td>Term 1</td><td>54 of 384 items listed</td><td>2026-11-23</td><td>unchecked: not due yet</td></tr><tr><td>Term 2</td><td>113 of 198 items rated</td><td>2026-11-24</td><td>unchecked: not due yet</td></tr><tr><td>Term 3</td><td>8 of 8 covered</td><td>2026-11-25</td><td>kept</td></tr><tr><td>Term 4</td><td>0 of 3</td><td>2026-12-03</td><td>unchecked: not due yet</td></tr><tr><td>Term 5</td><td>0 of 6</td><td>2026-11-27</td><td>unchecked: not due yet</td></tr></tbody></table>
+<p>A short script of ours counts each term from the files of the order, on our machine. Before the due date of a term, the script gives no value to As-Agreed. Thus the Board shows that term unchecked, with its count. After the due date, the script gives the count. If the count is short, the term is held.</p>
+<h3>Before and after</h3>
+<table><thead><tr><th></th><th>the record before</th><th>five terms, each with a count</th></tr></thead><tbody><tr><td>binding terms on the Board</td><td>119</td><td>31</td></tr><tr><td>kept as agreed, held, unchecked (2026-11-22)</td><td>18, 0, 101</td><td>2, 0, 29</td></tr><tr><td>the same counts, with a date after each due date</td><td>not run</td><td>2, 8, 25 (of 35)</td></tr><tr><td>one row for each term (our script)</td><td>no</td><td>kept 1, held 0, unchecked 4</td></tr><tr><td>the same, with a date after each due date</td><td>no</td><td>kept 1, held 4, unchecked 0</td></tr></tbody></table>
+<p>The Board gives one row for each field of a term, for example the act and the date. Thus 5 terms show as 31 rows.</p>
+<h3>What we changed, and what you can copy</h3>
+<p>1. Write the terms that the owner gave, in the words of the owner, and no more. With 101 unchecked rows, no person reads the page. 2. Mark each term with how it is checked. Keep a term that only a person can check on the list, as "by you". 3. Give each term a number that code counts from a file, and an output key that carries it. Then code decides: kept or held. 4. Before its date, let a term stay unchecked, with its count. After its date, a short count is held. 5. On the Board, read the flag line first. Then read the rows that are held, then the rows that are unchecked.</p>
+<h3>By version</h3>
+<table><thead><tr><th>version</th><th>what this order shows</th></tr></thead><tbody><tr><td>0.1.0</td><td>the counts of the check as one flag line, in text</td></tr><tr><td>0.1.1</td><td>the same counts on the Board, one row for each field, and in the band above the prompt</td></tr></tbody></table>
+<p>The counts are from 2026-11-22. The second test run uses the counts of 2026-11-22 with a later date.</p></div>
 </div></div></main>
 <footer class="foot"><div class="wrap"><p>As-Agreed is open source under the Apache-2.0 licence. Contact: <a href="mailto:hello@bizbuilderai.com">hello@bizbuilderai.com</a>.</p></div></footer>
 <script>(function(){var b=document.getElementById('copy'),p=document.getElementById('prompt');if(!b||!p)return;b.hidden=false;b.addEventListener('click',function(){var t=p.textContent;function ok(){b.textContent='Copied'}function fb(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');ok()}catch(e){b.textContent='Select the text and copy it'}}if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}})})();</script>
