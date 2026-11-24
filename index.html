@@ -244,11 +244,19 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
     <h2 id="news-h">What's new</h2>
     <p class="prose">What we shipped and what we tested, newest first.</p>
     <ul class="facts">
-      <li><b>5</b>public releases, 7 to 23 November 2026</li>
+      <li><b>7</b>public releases, 7 to 24 November 2026</li>
       <li><b>12 of 12</b>claims about 0.1.0 held, done as a new user on a fresh install</li>
       <li><b>3</b>trace formats it reads: Langfuse, LangSmith, OpenTelemetry</li>
     </ul>
     <ol class="news">
+      <li><time datetime="2026-11-24">2026-11-24</time><span class="kind">Release</span>
+        <h3>0.1.3 is on PyPI: the person confirms the record in one step</h3>
+        <p>The person confirms the agreed record in one step, in their own terminal. Before the confirm, as-agreed show marks each term whose value differs from the person&#x27;s words. After the confirm, the hook stops every call while the record or the binding differs from its hash.</p>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.1.3/">PyPI 0.1.3</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.1.3">GitHub</a></p></li>
+      <li><time datetime="2026-11-24">2026-11-24</time><span class="kind">Release</span>
+        <h3>0.1.2 is on PyPI: a term lost in the middle stays held</h3>
+        <p>The gate holds a term that a middle step lost, also if a later step gives it back. In 24 of our test chains, a middle step loses a term and a later step gives it back. 0.1.1 held 0 of these 24 chains. 0.1.2 holds 24 of 24. The hook also finds the record when the agent starts in a throwaway folder.</p>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.1.2/">PyPI 0.1.2</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.1.2">GitHub</a></p></li>
       <li><time datetime="2026-11-23">2026-11-23</time><span class="kind">Release</span>
         <h3>0.1.1 is on PyPI: the band and the Board</h3>
         <p>Install it with python3 -m pip install as-agreed. Add the plugin to Claude Code, and it shows a band above the prompt. The band counts the values of your terms. It shows how many arrived as agreed, how many were held, and how many code cannot check. Its Board button writes one page for the task, on your machine. The page loads nothing and sends nothing.</p>

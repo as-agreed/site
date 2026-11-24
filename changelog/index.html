@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <title>Changelog — As-Agreed</title>
-<meta name="description" content="Every As-Agreed release, newest first: what a reader can now do, and the engineer's notes. 5 public releases, 7 to 23 November 2026.">
+<meta name="description" content="Every As-Agreed release, newest first: what a reader can now do, and the engineer's notes. 7 public releases, 7 to 24 November 2026.">
 <link rel="canonical" href="https://asagreed.dev/changelog/">
 <link rel="alternate" type="application/atom+xml" title="As-Agreed releases" href="feed.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='4' fill='none' stroke='%232D3A8C' stroke-width='4'/%3E%3Cpath d='M10 16.5l4.5 4.5 8-10' fill='none' stroke='%232D3A8C' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -117,7 +117,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
     <p class="prose">Every release, newest first. Each one is public before it appears here.</p>
     <p class="prose">Follow it: <a href="feed.xml">Atom feed</a> · <a href="https://github.com/as-agreed/as-agreed/releases.atom">GitHub releases</a></p>
     <ul class="facts">
-      <li><b>5</b>public releases, 7 to 23 November 2026</li>
+      <li><b>7</b>public releases, 7 to 24 November 2026</li>
     </ul>
   </div>
 </section>
@@ -128,6 +128,8 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
         <h2 class="vh" id="releases-h">Releases</h2>
         <p>November 2026</p>
         <ul>
+          <li><a href="#release-0-1-3">0.1.3</a></li>
+          <li><a href="#release-0-1-2">0.1.2</a></li>
           <li><a href="#release-0-1-1">0.1.1</a></li>
           <li><a href="#release-0-1-0">0.1.0</a></li>
           <li><a href="#release-0-0-2-and-0-0-3">0.0.2 and 0.0.3</a></li>
@@ -135,6 +137,51 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
         </ul>
       </nav>
     <div class="entries">
+      <article id="release-0-1-3" aria-labelledby="h-release-0-1-3">
+        <h2 id="h-release-0-1-3"><span class="ver">0.1.3</span> <span class="hl">See each term in your own words, then confirm once</span></h2>
+        <p class="asof"><time datetime="2026-11-24">24 November 2026</time> · <a href="#release-0-1-3" class="src">permalink</a></p>
+        <p class="prose">You can now read the record your agent wrote, in your own words. It marks each term whose value does not match what you said. Until 0.1.3 you put your name in by hand, and nothing showed you a value that had moved. One limit: the hook watches your agent&#x27;s tool calls. A program that rewrites the two hashes itself is not stopped.</p>
+        <details class="eng">
+          <summary>For the engineer</summary>
+          <ul>
+            <li>`as-agreed show` prints each term of the record with the person&#x27;s words for it, from `said`. It marks a quote that is not in the order, and a value that differs from its words. It also marks a number or date with no words, and a hidden character. It marks a binding step that serves no term.</li>
+            <li>`as-agreed confirm` is the person&#x27;s one step. It reads the name from their own terminal. It does not read a name from a pipe. It writes `confirmed_by`, `confirmed_at` and two hashes, of the record and of the binding.</li>
+            <li>After the confirm, the hook stops every call while the record or the binding differs from its hash. It does not stop a program that writes both hashes again, or removes them.</li>
+            <li>The hook stops a file tool that writes `confirmed_by`, `confirmed_at` or a hash. It also stops the plain forms of an agent&#x27;s call that runs `as-agreed confirm`.</li>
+            <li>A file tool that changes a confirmed record gets the reason that the record is frozen. A record confirmed by hand, as in 0.1.2, still works.</li>
+            <li>`as-agreed demo --capture` shows the confirm in one step. The record has a wrong date, and `show` marks it before the confirm.</li>
+            <li>In `carried_by`, the skill and the example give a key only to a value that the call uses. A value copied from the order counts as kept and checks nothing.</li>
+            <li>The skill says that `in` and `not_in` take a list, and that a date limit is `until` or `from`.</li>
+            <li>The first line of the flag names the hold when only an untyped term holds the run. Its count of typed terms does not change.</li>
+            <li>The install line is `python3 -m pip install as-agreed`. If the shell does not find `as-agreed`, use `python3 -m as_agreed`.</li>
+            <li>`docs/AGENT-SETUP.md` gives the setup and the prompt for your own coding agent, in five steps.</li>
+          </ul>
+        </details>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.1.3/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.1.3">GitHub</a> · <a href="https://github.com/as-agreed/as-agreed/blob/v0.1.3/docs/AGENT-SETUP.md">Set up your agent</a></p>
+      </article>
+      <article id="release-0-1-2" aria-labelledby="h-release-0-1-2">
+        <h2 id="h-release-0-1-2"><span class="ver">0.1.2</span> <span class="hl">A term lost in the middle of a run is held</span></h2>
+        <p class="asof"><time datetime="2026-11-24">24 November 2026</time> · <a href="#release-0-1-2" class="src">permalink</a></p>
+        <p class="prose">You can now see a term that a middle step changed or lost. It stays held even when a later step gives it back. Until 0.1.2 only the last check of each field was kept, so that loss passed. One limit: the hook checks each call alone. It does not hold a term that an earlier call lost.</p>
+        <details class="eng">
+          <summary>For the engineer</summary>
+          <ul>
+            <li>The gate holds a binding term that a step changed or lost when no hold stopped it at that step. The term stays held also if a later step gives it back. Before, the flag kept only the last check of each field, so this loss passed.</li>
+            <li>A hold may stop a term at its own step. If a later step keeps the term, it still counts as kept because of the check.</li>
+            <li>The first line of the flag counts only the fields that code can check. The fields `obligor`, `obligee`, `act` and `modality` that no step declares go on their own line. That line starts with &quot;Not checked by code&quot;. The first line keeps its form. The band reads the same counts.</li>
+            <li>A term in words only, with no field that code can check, is on the line &quot;Terms not restated, untyped&quot;. A `MUST` or `MUST_NOT` term on that line is held, as before. A `SHOULD` or `MAY` term on that line is listed, and it is not held.</li>
+            <li>The hook finds the record when the agent starts in a throwaway folder. Examples are a task folder, a CI job or a cloud workdir. First it reads `.as-agreed/` in the start folder, as before. Then it reads `AS_AGREED_RECORD`, the path of a folder with `record.json` and `binding.json`. Then it reads a file `.as-agreed-record` in the start folder or a parent folder. The one line of that file is the path of the folder.</li>
+            <li>The hook stops the call if the folder that you name is missing or cannot be read. It also stops the call if that folder is not yours, or if others can write it. It does not read a `.as-agreed-record` file of a different user.</li>
+            <li>After you write your name in `confirmed_by`, a file tool cannot change `.as-agreed-record`. It also cannot change `record.json` and `binding.json` in the folder that it names. The band writes its files in `runs/` next to the record that the hook found.</li>
+            <li>The plugin starts the check only where it can find a record. If the check cannot start, the call does not run.</li>
+            <li>The hook checks each call alone. It does not hold a term that an earlier call lost.</li>
+            <li>The package has the example of the hook. `as-agreed example plugin-hold &lt;folder&gt;` copies it into a new or empty folder. Thus `docs/FIRST-RUN.md` starts with `pip install as-agreed`.</li>
+            <li>`as-agreed example` does not write into a link or into a folder that others can write. It does not write into a folder with other files.</li>
+            <li>`as_agreed.quantity.figures()` keeps a run of digits that is too long for an exact number as text. Before, Python 3.14 stopped it with an error after 4300 digits.</li>
+          </ul>
+        </details>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.1.2/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.1.2">GitHub</a> · <a href="https://github.com/as-agreed/as-agreed/blob/v0.1.2/docs/FIRST-RUN.md">First run</a></p>
+      </article>
       <article id="release-0-1-1" aria-labelledby="h-release-0-1-1">
         <h2 id="h-release-0-1-1"><span class="ver">0.1.1</span></h2>
         <p class="asof"><time datetime="2026-11-23">23 November 2026</time> · <a href="#release-0-1-1" class="src">permalink</a></p>
