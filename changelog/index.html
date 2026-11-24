@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Changelog — As-Agreed</title>
+<meta name="description" content="Every As-Agreed release, newest first: what a reader can now do, and the engineer's notes. 5 public releases, 7 to 23 November 2026.">
+<link rel="canonical" href="https://asagreed.dev/changelog/">
+<link rel="alternate" type="application/atom+xml" title="As-Agreed releases" href="feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='4' fill='none' stroke='%232D3A8C' stroke-width='4'/%3E%3Cpath d='M10 16.5l4.5 4.5 8-10' fill='none' stroke='%232D3A8C' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#F5F7FB; --sheet:#FFFFFF; --ink:#1B2033; --muted:#545B73; --rule:#D6DBE7;
+  --carbon:#2D3A8C; --on-carbon:#FFFFFF; --danger:#B42318; --absent:#8A5A00; --ok:#2F6B4F;
+  --hedge:#FBEFD5; --code-bg:#1B2033; --code-ink:#E7E9F3; --code-dim:#9AA2BD;
+  --code-danger:#FF9B8E; --code-absent:#F2C26B;
+  --serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#141933; --sheet:#1C2244; --ink:#E7E9F3; --muted:#A3AAC4; --rule:#2E365C;
+    --carbon:#AEB8FF; --on-carbon:#141933; --danger:#FF8F80; --absent:#EDBB5F; --ok:#86D9AE;
+    --hedge:#3A3524; --code-bg:#0D1026; --code-ink:#E7E9F3; --code-dim:#8F97B3;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.62 var(--serif);font-kerning:normal;font-variant-numeric:oldstyle-nums}
+@media (min-width:48rem){body{font-size:1.125rem}}
+a{color:var(--carbon);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--absent);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0 0 1rem}
+p:last-child{margin-bottom:0}
+time{white-space:nowrap}
+code,pre{font-family:var(--mono)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:1rem;top:-3rem;background:var(--carbon);color:var(--on-carbon);padding:.5rem .8rem;z-index:2}
+.skip:focus{top:.5rem}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1rem}
+@media (min-width:48rem){.wrap{padding:0 2rem}}
+.prose{max-width:40rem}
+.top{padding:1rem 0}
+.bar{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem 1.5rem}
+.brand{display:flex;align-items:baseline;gap:.6rem;margin-right:auto}
+.mark{font-size:1.2rem;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.005em}
+.mark::before{content:"";display:inline-block;width:.6em;height:.6em;border:.14em solid var(--carbon);border-radius:.12em;margin-right:.4em;vertical-align:-.02em}
+.top nav{display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;font-size:.95rem}
+.top nav a{color:var(--ink);text-decoration:none}
+.top nav a:hover{color:var(--carbon);text-decoration:underline}
+.top nav a[aria-current=page]{font-weight:700;color:var(--carbon)}
+section.band{padding:3rem 0}
+@media (min-width:48rem){section.band{padding:4.25rem 0}}
+.tint{background:var(--sheet);border-block:1px solid var(--rule)}
+h1{font-size:clamp(2rem,1.25rem + 3.4vw,3.3rem);line-height:1.07;letter-spacing:-.012em;margin-bottom:1.25rem}
+h2{font-size:clamp(1.5rem,1.15rem + 1.3vw,2.05rem);letter-spacing:-.006em;margin-bottom:1rem}
+h3{font-size:1.15rem;margin-bottom:.45rem}
+.lede{font-size:1.125em;max-width:36rem}
+.asof{color:var(--muted)}
+.src{color:var(--muted);font-size:.9rem}
+.foot{padding:2rem 0 2.5rem;color:var(--muted);font-size:.9rem}
+.facts{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));max-width:26rem}
+.facts li{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem}
+.facts b{display:block;font-size:1.9rem;line-height:1.1;color:var(--carbon);font-variant-numeric:lining-nums tabular-nums}
+.grid{display:grid;gap:2.5rem}
+@media (min-width:60rem){.grid{grid-template-columns:12rem minmax(0,44rem);gap:3rem;align-items:start}.rail{position:sticky;top:1.5rem}}
+.rail p{color:var(--muted);font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin:0 0 .4rem}
+.rail ul{list-style:none;margin:0 0 1.4rem;padding:0;font-variant-numeric:lining-nums tabular-nums}
+.rail li{margin:0 0 .3rem}
+.rail a{text-decoration:none}
+.rail a:hover{text-decoration:underline}
+.entries article{padding:0 0 2.25rem;margin:0 0 2.25rem;border-bottom:1px solid var(--rule)}
+.entries article:last-child{padding-bottom:0;margin-bottom:0;border-bottom:0}
+.entries article:target .ver{color:var(--carbon)}
+.entries article:target{background:var(--paper);border-radius:8px;padding:1rem 1.1rem 2.25rem;margin-left:-1.1rem;margin-right:-1.1rem}
+.ver{font-variant-numeric:lining-nums tabular-nums;margin-right:.5rem}
+.hl{font-weight:400}
+.eng{margin:0 0 1rem;font-size:.95rem}
+.eng summary{cursor:pointer;color:var(--carbon);font-size:.9rem}
+.eng ul{margin:.7rem 0 0;padding-left:1.15rem;max-width:40rem}
+.eng li{margin:0 0 .4rem}
+</style>
+</head>
+<body>
+<!-- the why line: D-192 -->
+<a class="skip" href="#main">Go to the releases</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <div class="brand"><a class="mark" href="/">As-Agreed</a></div>
+    <nav aria-label="Sections">
+      <a href="/#news">What&#x27;s new</a>
+      <a href="/#story">Why</a>
+      <a href="/#how">How it works</a>
+      <a href="/#open">Free and sold</a>
+      <a href="/#research">Research</a>
+      <a href="/#roadmap">Roadmap</a>
+      <a href="/changelog/" aria-current="page">Changelog</a>
+      <a href="https://github.com/as-agreed/as-agreed">Code</a>
+      <a href="mailto:hello@bizbuilderai.com">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="band" id="why" aria-labelledby="why-h">
+  <div class="wrap">
+    <h1 id="why-h">Changelog</h1>
+    <p class="prose lede">We believe that what you agreed is what should arrive, at every hand-off. That holds between people and between agents.</p>
+    <p class="prose">Every release, newest first. Each one is public before it appears here.</p>
+    <p class="prose">Follow it: <a href="feed.xml">Atom feed</a> · <a href="https://github.com/as-agreed/as-agreed/releases.atom">GitHub releases</a></p>
+    <ul class="facts">
+      <li><b>5</b>public releases, 7 to 23 November 2026</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band tint" id="releases" aria-labelledby="releases-h">
+  <div class="wrap grid">
+      <nav class="rail" aria-label="Releases">
+        <h2 class="vh" id="releases-h">Releases</h2>
+        <p>November 2026</p>
+        <ul>
+          <li><a href="#release-0-1-1">0.1.1</a></li>
+          <li><a href="#release-0-1-0">0.1.0</a></li>
+          <li><a href="#release-0-0-2-and-0-0-3">0.0.2 and 0.0.3</a></li>
+          <li><a href="#release-0-0-1">0.0.1</a></li>
+        </ul>
+      </nav>
+    <div class="entries">
+      <article id="release-0-1-1" aria-labelledby="h-release-0-1-1">
+        <h2 id="h-release-0-1-1"><span class="ver">0.1.1</span></h2>
+        <p class="asof"><time datetime="2026-11-23">23 November 2026</time> · <a href="#release-0-1-1" class="src">permalink</a></p>
+        <p class="prose">The band and the Board for Claude Code. A quantity in number words counts as its number.</p>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.1.1/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.1.1">GitHub</a></p>
+      </article>
+      <article id="release-0-1-0" aria-labelledby="h-release-0-1-0">
+        <h2 id="h-release-0-1-0"><span class="ver">0.1.0</span></h2>
+        <p class="asof"><time datetime="2026-11-18">18 November 2026</time> · <a href="#release-0-1-0" class="src">permalink</a></p>
+        <p class="prose">Each step can say which agreed terms it must carry. A must term that is missing stops the step, by code. A plugin for Claude Code.</p>
+        <p class="src"><a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.1.0">GitHub</a> · <a href="https://pypi.org/project/as-agreed/0.1.0/">PyPI</a></p>
+      </article>
+      <article id="release-0-0-2-and-0-0-3" aria-labelledby="h-release-0-0-2-and-0-0-3">
+        <h2 id="h-release-0-0-2-and-0-0-3"><span class="ver">0.0.2 and 0.0.3</span></h2>
+        <p class="asof"><time datetime="2026-11-10">10 November 2026</time> · <a href="#release-0-0-2-and-0-0-3" class="src">permalink</a></p>
+        <p class="prose">Importers for Langfuse traces, LangSmith runs and OpenTelemetry spans.</p>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.0.3/">PyPI 0.0.3</a> · <a href="https://pypi.org/project/as-agreed/0.0.2/">PyPI 0.0.2</a></p>
+      </article>
+      <article id="release-0-0-1" aria-labelledby="h-release-0-0-1">
+        <h2 id="h-release-0-0-1"><span class="ver">0.0.1</span></h2>
+        <p class="asof"><time datetime="2026-11-07">7 November 2026</time> · <a href="#release-0-0-1" class="src">permalink</a></p>
+        <p class="prose">The first public release: the check of declared fields at each hand-off, and the hold on must terms.</p>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.0.1/">PyPI</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>As-Agreed is open source under the Apache-2.0 licence. Contact: <a href="mailto:hello@bizbuilderai.com">hello@bizbuilderai.com</a>.</p>
+    <p>As of 2026-11-07, this file gets no data from other computers on the network. As of 2026-11-07, the library also sends no data: the record is a file on your disk.</p>
+  </div>
+</footer>
+</body>
+</html>

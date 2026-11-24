@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>As-Agreed releases</title>
+  <subtitle>We believe that what you agreed is what should arrive, at every hand-off. That holds between people and between agents.</subtitle>
+  <id>https://asagreed.dev/changelog/</id>
+  <link rel="self" type="application/atom+xml" href="https://asagreed.dev/changelog/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://asagreed.dev/changelog/"/>
+  <updated>2026-11-23T00:00:00Z</updated>
+  <author><name>As-Agreed</name></author>
+  <rights>Apache-2.0</rights>
+  <entry>
+    <id>https://asagreed.dev/changelog/#release-0-1-1</id>
+    <title>0.1.1 — The band and the Board for Claude Code. A quantity in number words counts as its number.</title>
+    <updated>2026-11-23T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://asagreed.dev/changelog/#release-0-1-1"/>
+    <summary type="text">The band and the Board for Claude Code. A quantity in number words counts as its number.</summary>
+  </entry>
+  <entry>
+    <id>https://asagreed.dev/changelog/#release-0-1-0</id>
+    <title>0.1.0 — Each step can say which agreed terms it must carry. A must term that is missing stops the step, by code. A plugin for Claude Code.</title>
+    <updated>2026-11-18T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://asagreed.dev/changelog/#release-0-1-0"/>
+    <summary type="text">Each step can say which agreed terms it must carry. A must term that is missing stops the step, by code. A plugin for Claude Code.</summary>
+  </entry>
+  <entry>
+    <id>https://asagreed.dev/changelog/#release-0-0-2-and-0-0-3</id>
+    <title>0.0.2 and 0.0.3 — Importers for Langfuse traces, LangSmith runs and OpenTelemetry spans.</title>
+    <updated>2026-11-10T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://asagreed.dev/changelog/#release-0-0-2-and-0-0-3"/>
+    <summary type="text">Importers for Langfuse traces, LangSmith runs and OpenTelemetry spans.</summary>
+  </entry>
+  <entry>
+    <id>https://asagreed.dev/changelog/#release-0-0-1</id>
+    <title>0.0.1 — The first public release: the check of declared fields at each hand-off, and the hold on must terms.</title>
+    <updated>2026-11-07T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://asagreed.dev/changelog/#release-0-0-1"/>
+    <summary type="text">The first public release: the check of declared fields at each hand-off, and the hold on must terms.</summary>
+  </entry>
+</feed>
