@@ -9,6 +9,13 @@
   <author><name>As-Agreed</name></author>
   <rights>Apache-2.0</rights>
   <entry>
+    <id>https://asagreed.dev/changelog/#release-0-2-1</id>
+    <title>0.2.1 — The screen reads a unit glued to a figure</title>
+    <updated>2026-12-01T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://asagreed.dev/changelog/#release-0-2-1"/>
+    <summary type="text">You can now see on the receipt a changed value written as &quot;120EUR&quot; or &quot;5kg&quot;, with its file and line. The screen also reads a figure padded with spaces, zero-width characters or leading zeros. The screen still does not stop a step on its own.</summary>
+  </entry>
+  <entry>
     <id>https://asagreed.dev/changelog/#release-0-2-0</id>
     <title>0.2.0 — A receipt for every hand-off</title>
     <updated>2026-12-01T00:00:00Z</updated>

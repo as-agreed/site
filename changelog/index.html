@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <title>Changelog — As-Agreed</title>
-<meta name="description" content="Every As-Agreed release, newest first: what a reader can now do, and the engineer's notes. 8 public releases, 7 November to 1 December 2026.">
+<meta name="description" content="Every As-Agreed release, newest first: what a reader can now do, and the engineer's notes. 9 public releases, 7 November to 1 December 2026.">
 <link rel="canonical" href="https://asagreed.dev/changelog/">
 <link rel="alternate" type="application/atom+xml" title="As-Agreed releases" href="feed.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='4' fill='none' stroke='%232D3A8C' stroke-width='4'/%3E%3Cpath d='M10 16.5l4.5 4.5 8-10' fill='none' stroke='%232D3A8C' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -117,7 +117,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
     <p class="prose">Every release, newest first. Each one is public before it appears here.</p>
     <p class="prose">Follow it: <a href="feed.xml">Atom feed</a> · <a href="https://github.com/as-agreed/as-agreed/releases.atom">GitHub releases</a></p>
     <ul class="facts">
-      <li><b>8</b>public releases, 7 November to 1 December 2026</li>
+      <li><b>9</b>public releases, 7 November to 1 December 2026</li>
     </ul>
   </div>
 </section>
@@ -128,6 +128,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
         <h2 class="vh" id="releases-h">Releases</h2>
         <p>December 2026</p>
         <ul>
+          <li><a href="#release-0-2-1">0.2.1</a></li>
           <li><a href="#release-0-2-0">0.2.0</a></li>
         </ul>
         <p>November 2026</p>
@@ -141,6 +142,20 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
         </ul>
       </nav>
     <div class="entries">
+      <article id="release-0-2-1" aria-labelledby="h-release-0-2-1">
+        <h2 id="h-release-0-2-1"><span class="ver">0.2.1</span> <span class="hl">The screen reads a unit glued to a figure</span></h2>
+        <p class="asof"><time datetime="2026-12-01">1 December 2026</time> · <a href="#release-0-2-1" class="src">permalink</a></p>
+        <p class="prose">You can now see on the receipt a changed value written as &quot;120EUR&quot; or &quot;5kg&quot;, with its file and line. The screen also reads a figure padded with spaces, zero-width characters or leading zeros. The screen still does not stop a step on its own.</p>
+        <details class="eng">
+          <summary>For the engineer</summary>
+          <ul>
+            <li>The screen reads a figure with its unit glued to it, as in &quot;120EUR&quot; or &quot;5kg&quot;. A changed value in this form is now written on the receipt.</li>
+            <li>The screen also reads a figure padded past 48 characters. Before it reads a line, it makes each run of spaces one space. It drops format characters, such as a zero-width space. It drops a figure&#x27;s leading zeros, so &quot;0120&quot; reads 120.</li>
+            <li>The known limit of 0.2.0 on these two forms is gone. The screen still does not stop a step on its own.</li>
+          </ul>
+        </details>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.2.1/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.2.1">GitHub</a></p>
+      </article>
       <article id="release-0-2-0" aria-labelledby="h-release-0-2-0">
         <h2 id="h-release-0-2-0"><span class="ver">0.2.0</span> <span class="hl">A receipt for every hand-off</span></h2>
         <p class="asof"><time datetime="2026-12-01">1 December 2026</time> · <a href="#release-0-2-0" class="src">permalink</a></p>
