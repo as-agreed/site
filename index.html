@@ -69,6 +69,7 @@ h1{font-size:clamp(2rem,1.25rem + 3.4vw,3.3rem);line-height:1.07;letter-spacing:
 .elide{color:var(--muted);line-height:1}
 .lede{font-size:1.125em;max-width:36rem}
 .multi{max-width:36rem}
+.problems{max-width:36rem;padding-left:1.2rem;margin:0 0 1rem}.problems li{margin:0 0 .5rem}.scope{max-width:36rem}
 .now{color:var(--muted);max-width:36rem}
 .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
 .btn{display:inline-block;padding:.65rem 1.15rem;border:2px solid var(--carbon);border-radius:6px;color:var(--carbon);font-weight:700;text-decoration:none;line-height:1.3}
@@ -208,6 +209,8 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
     <div>
       <h1>What you agreed is what arrives.</h1>
       <p class="lede">As-Agreed checks each step of a pipeline against what was agreed. It stops the last step if a must term changed.</p>
+      <ul class="problems" aria-label="What goes wrong"><li>Your agent says the work is done, and part of what you agreed is missing. <a href="agent/#task-1">Try it on an invoice.</a></li><li>Your agent does something you did not agree to, and it costs you money. <a href="agent/#task-2">Try it on a refund.</a></li><li>You wrote the rule down, and your agent broke it anyway. <a href="agent/#task-3">Try it on a booking.</a></li></ul>
+      <p class="scope">It checks the terms you write in the record, and only those.</p>
       <p class="multi">Your agents report done. Today no part of your system checks that report against what was agreed.</p>
       <p class="multi">In a multi-agent system, agents give work to agents, and at each hand-off a term you agreed can change. As-Agreed keeps the record of what was agreed, and names the hand-off where a declared term changed.</p>
       <p class="due"><strong>The library is public since <time datetime="2026-11-07">2026-11-07</time>, release 0.2.1 since <time datetime="2026-12-01">2026-12-01</time>, with one decorator for each step.</strong></p>
