@@ -186,6 +186,9 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
 .guide th,.guide td{border:1px solid var(--rule);padding:.45rem .6rem;text-align:left;vertical-align:top}
 .guide th{background:var(--sheet)}
 .guide button.btn{font:inherit;cursor:pointer;background:var(--paper);margin:0 0 .75rem}
+.guide p.where{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;margin:0 0 .3rem;opacity:.75}
+.guide details{border-top:1px solid var(--rule);padding:.6rem 0}
+.guide details summary{cursor:pointer;font-weight:600}
 .tryit ol{padding-left:1.3rem;margin:.75rem 0 1.1rem}
 </style>
 </head>
@@ -195,45 +198,34 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
 <nav aria-label="Page"><a href="../">Back to the page</a></nav></div></header>
 <main id="main"><div class="wrap guide"><div class="prose" style="max-width:46rem">
 <h1>Try it with your agent</h1>
-<p>As-Agreed checks the call that makes your task take effect, against a record of what you agreed. This page sets it up for your own coding agent in five steps, and gives you a prompt to paste.</p>
-<p>This page has five steps. They start with the install and end on the Board.</p>
-<p>You must have Python 3.9 or higher and Claude Code. You do not use an account. The band and the Board need version 0.1.1 or later of the plugin, and Claude Code 2.1.290 or later.</p>
-<h2>1. Install the library and see one hold</h2>
-<pre>python3 -m pip install as-agreed
-python3 -m as_agreed demo --no-retry</pre>
-<p>If <code>pip</code> says that the environment is externally managed, make a virtual environment first:</p>
-<pre>python3 -m venv .venv
-. .venv/bin/activate</pre>
-<p>The demo uses an invented order: "up to 18,400 dollars". The step gives 19,800. One line starts with <code>gate: HOLD</code>: the step stops, and the demo does not call the payment system.</p>
-<h2>2. Add the plugin to Claude Code</h2>
-<p>In Claude Code, type:</p>
-<pre>/plugin marketplace add as-agreed/as-agreed
-/plugin install as-agreed@as-agreed</pre>
-<p>Then start Claude Code again in your project folder. The hook checks no call in a project that has no <code>.as-agreed</code> files.</p>
-<h2>3. Give your task to your agent</h2>
-<p>Copy the prompt below. Write your task in it, in your own words, and paste it. Your agent then does five things:</p>
-<ul><li>It breaks your task into numbered terms, in your words. For each term, it tells you how code can check it, or that only you can.</li><li>It writes <code>.as-agreed/record.json</code>: one commitment for each term, with your words beside it.</li><li>It writes <code>.as-agreed/binding.json</code>: the call that makes the task take effect.</li><li>It checks the two files with the library, and corrects them until the check passes.</li><li>It tests that the hook is on: the hook must stop a test write until you confirm the record.</li></ul>
-<p>Then it shows you a table: each term, your words, the value, how it is checked, and the output key.</p>
-<h2>4. Confirm the record, then let the agent work</h2>
-<p>If the table is correct, confirm the record. Only you confirm it. The hook stops each bound call until you do this.</p>
-<ul><li>If your plugin has the <code>confirm</code> command, run the line that your agent gives you, in your own terminal. It starts with <code>python3 -m as_agreed confirm</code>. It shows the terms and asks for your name. Then it writes your name, the time and two hashes in the record.</li><li>If your plugin has no <code>confirm</code> command, open <code>.as-agreed/record.json</code> and write your name in <code>confirmed_by</code>.</li></ul>
-<p>The hook stops an agent that runs <code>confirm</code>, and an agent's file tool (Edit or Write) that writes <code>confirmed_by</code>. It does not read shell commands. If you find a name there that you did not write, stop. With <code>confirm</code>, a name without the two hashes was not written by <code>confirm</code>.</p>
-<p>Then tell the agent to continue. Before the bound call runs, the hook compares it with the record. If a term changed or is missing, the hook stops the call and gives the reason. The agent corrects the output and does the call again.</p>
-<p>Above the prompt, the band shows the flag line: kept as agreed, held, and unchecked.</p>
-<h2>5. Open the Board</h2>
-<p>Click Board on the band. The button makes a new page from the records of the task. The page lists each term: what was agreed, what arrived, and the result. The page loads nothing and sends nothing.</p>
-<p>Then your agent gives you one row for each term: kept, held, unchecked, or not in the record. For each term that only you can check, it tells you what to read.</p>
-<h2>How to read the result</h2>
-<ul><li>Kept: the value in the call agrees with the record. It does not tell you that the work is good.</li><li>Held: the hook stopped the call, and gave the reason.</li><li>Unchecked: code could not decide. Read that term yourself.</li><li>Not checked by code (0.1.2): fields that no step declares, for example the act. Read them yourself.</li><li>The band counts the values of the terms, not the terms. A term with two limits counts two times.</li><li>If the call was stopped, its kept rows show what the call carried. No file was written.</li><li>A term "by a script" is as correct as its script. Run the command yourself, and compare the hash.</li></ul>
-<h2>What each version gives you</h2>
-<table><thead><tr><th></th><th>0.1.0</th><th>0.1.1</th><th>0.1.2</th></tr></thead><tbody><tr><td>Steps 1 to 4</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td>The stop, with its reason</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td>The flag line</td><td>in the message of the hook</td><td>in the band, above the prompt</td><td>in the band, above the prompt</td></tr><tr><td>What the flag line counts</td><td>each field of a binding term</td><td>each field of a binding term</td><td>only the fields that code can check; the other fields are on a line "Not checked by code"</td></tr><tr><td>The Board</td><td>no</td><td>yes: one page for each task, on your machine</td><td>yes</td></tr><tr><td>What the hook writes</td><td><code>.as-agreed/hook.jsonl</code>: each decision, with no values</td><td>also <code>.as-agreed/runs/&lt;session&gt;/</code>: <code>ledger.jsonl</code>, <code>band.json</code> and <code>board.html</code>, with the values</td><td>as 0.1.1</td></tr></tbody></table>
-<p><code>python3 -m as_agreed --version</code> shows the version of the library. The installs in steps 1 and 2 give you the band and the Board.</p>
-<h2>Its limits</h2>
-<p>The hook compares only the keys that you declare. It does not read text. It checks only the calls that the binding names. It does not read shell commands, and an agent with a shell can change the files in <code>.as-agreed/</code>. After <code>confirm</code>, such a change stops every call until you confirm again. What code cannot decide does not stop the call: the Board marks it unchecked. The band counts every checked call of a session, so use one session for each task. A task over more than one session has one Board for each session. A script is not frozen: only its hash in the record is. For work that is not JSON, for example code, the hook checks the summary of your agent, not the work. Read the work yourself. The files in <code>.as-agreed/runs/</code> stay on your machine until you delete them. The commands in the prompt are for macOS and Linux.</p>
+<p>As-Agreed checks the call that makes your task take effect, against a record of what you agreed. Five steps: you paste into a terminal and into Claude Code, and each block says which.</p>
+<div id="steps">
+<h2 id="step-1">1. Add the plugin, in a terminal</h2>
+<p>Open a terminal (on a Mac, the Terminal app) and paste these two lines:</p>
+<p class="where">In a terminal</p>
+<pre data-run="terminal">claude plugin marketplace add as-agreed/as-agreed
+claude plugin install as-agreed@as-agreed</pre>
+<p>The plugin carries the library. You do not install anything else.</p>
+<h2 id="step-2">2. Start Claude Code in a new empty folder</h2>
+<p>In the same terminal:</p>
+<p class="where">In a terminal</p>
+<pre data-run="terminal">mkdir -p my-task
+cd my-task
+claude</pre>
+<p>The last line opens Claude Code. Step 3 happens inside it.</p>
+<h2 id="step-3">3. Paste the prompt, with your task in it</h2>
+<p>Copy <a href="#prompt-h">the prompt below</a>. Replace <code>&lt;write your task here, in your own words&gt;</code> with a small real task that has a limit, an amount or a date. Paste it into Claude Code. Your agent breaks your task into numbered terms, in your words. It writes the record of what you agreed. Then it shows you a table: each term, your words, the value and how it is checked.</p>
+<h2 id="step-4">4. Confirm the record, in a terminal</h2>
+<p>If the table is correct, confirm the record. Only you confirm it. Your agent gives you a line that ends with <code>python3 -m as_agreed confirm</code>. Open a second terminal, <code>cd</code> into the same folder, paste the line and write your name when it asks. Then tell the agent to continue.</p>
+<p>The hook stops each bound call until you confirm. After that, it stops the call only when a term changed or is missing, and gives the reason.</p>
+<h2 id="step-5">5. Open the Board</h2>
+<p>Above the prompt in Claude Code, the band shows the flag line: kept as agreed, held, and unchecked. Click Board on the band. The page lists each term: what was agreed, what arrived, and the result. The page loads nothing and sends nothing.</p>
+</div>
 <h2 id="prompt-h">The prompt</h2>
-<p>Paste this prompt into Claude Code, in your project folder. Write your task where the prompt asks for it, in your own words.</p>
+<p class="where">Inside Claude Code</p>
+<p>Write your task where the prompt asks for it, in your own words. Then paste the whole prompt into Claude Code.</p>
 <button class="btn" id="copy" type="button" hidden>Copy the prompt</button>
-<pre class="prompt" id="prompt" tabindex="0">Do my task below with As-Agreed. As-Agreed is an open library and a Claude Code plugin.
+<pre class="prompt" id="prompt" data-run="claude-code" tabindex="0">Do my task below with As-Agreed. As-Agreed is an open library and a Claude Code plugin.
 Its hook checks the call that makes my task take effect, against a record of what I agreed.
 It stops that call when a term that I agreed is missing or changed.
 Do these steps in this sequence. Do not skip a step.
@@ -352,9 +344,30 @@ If the hook gave an error, show me the error, word for word, and stop.
 If there is no error and no `.as-agreed/runs/` folder, look at the `version` of step 1.
 Version 0.1.0 has no band and no Board. Then read the last lines of `.as-agreed/hook.jsonl`,
 and tell me the decision for each call.</pre>
-<h2>The result</h2>
+<details><summary>See a stop first, 1 minute (optional)</summary>
+<p>An invented order says: pay at most 18,400 dollars. The agent's step asks for 19,800. As-Agreed stops the step before the payment system is called.</p>
+<p>The demo then runs a scripted retry that asks for 18,400, and the payment runs once. You do not need this for steps 1 to 5.</p>
+<p class="where">In a terminal</p>
+<pre data-run="terminal">python3 -m venv as-agreed-demo
+. as-agreed-demo/bin/activate
+python3 -m pip install as-agreed
+python3 -m as_agreed demo</pre>
+<p>It prints about 35 lines. The line with <code>WIDENED</code> is the stop. The line that starts with <code>gate: pass</code> is the retry, inside the limit.</p>
+</details>
+<details><summary>The result</summary>
 <ul><li>Your task as numbered terms, in your words, each with how it is checked.</li><li>Before you confirm: a check of the two files with the library, and a test of the hook.</li><li>A record that only you confirm. After you confirm it, a file tool cannot change it.</li><li>With <code>confirm</code>: your name, the time and two hashes in the record. After that, a change by any program stops every call until you confirm again.</li><li>A stop, with the reason, when the bound call does not carry a term as agreed.</li><li>The flag line: kept, held, unchecked. The Board: one page on your machine, for this task.</li><li>One row for each of your terms. The terms that code cannot check are in it too.</li></ul>
-<div id="example"><h2>A worked example: one of our own orders</h2>
+</details>
+<details><summary>How to read the result</summary>
+<ul><li>Kept: the value in the call agrees with the record. It does not tell you that the work is good.</li><li>Held: the hook stopped the call, and gave the reason.</li><li>Unchecked: code could not decide. Read that term yourself.</li><li>Not checked by code (0.1.2): fields that no step declares, for example the act. Read them yourself.</li><li>The band counts the values of the terms, not the terms. A term with two limits counts two times.</li><li>If the call was stopped, its kept rows show what the call carried. No file was written.</li><li>A term "by a script" is as correct as its script. Run the command yourself, and compare the hash.</li></ul>
+</details>
+<details><summary>Versions</summary>
+<p>This page is for version 0.2.1 of the plugin. It needs Claude Code 2.1.290 or later and Python 3.9 or later. You do not use an account. <code>claude plugin list</code> shows the version of the plugin. What changed in each version is on <a href="../changelog/">the changelog</a>.</p>
+</details>
+<details><summary>Its limits</summary>
+<p>The hook compares only the keys that you declare. It does not read text. It checks only the calls that the binding names. It does not read shell commands, and an agent with a shell can change the files in <code>.as-agreed/</code>. After <code>confirm</code>, such a change stops every call until you confirm again. What code cannot decide does not stop the call: the Board marks it unchecked. The band counts every checked call of a session, so use one session for each task. A task over more than one session has one Board for each session. A script is not frozen: only its hash in the record is. For work that is not JSON, for example code, the hook checks the summary of your agent, not the work. Read the work yourself. The files in <code>.as-agreed/runs/</code> stay on your machine until you delete them. The commands in the prompt are for macOS and Linux.</p>
+</details>
+<details><summary>A worked example</summary>
+<div id="example"><h3>A worked example: one of our own orders</h3>
 <p>We use As-Agreed on our own long research orders. This page shows one of them, with counts and terms only.</p>
 <h3>One request, broken into terms</h3>
 <p>On 2026-11-22, the owner broke one long request into 12 terms. Here they are, shorter, with general nouns:</p>
@@ -372,6 +385,7 @@ and tell me the decision for each call.</pre>
 <h3>By version</h3>
 <table><thead><tr><th>version</th><th>what this order shows</th></tr></thead><tbody><tr><td>0.1.0</td><td>the counts of the check as one flag line, in text</td></tr><tr><td>0.1.1</td><td>the same counts on the Board, one row for each field, and in the band above the prompt</td></tr></tbody></table>
 <p>The counts are from 2026-11-22. The second test run uses the counts of 2026-11-22 with a later date.</p></div>
+</details>
 </div></div></main>
 <footer class="foot"><div class="wrap"><p>As-Agreed is open source under the Apache-2.0 licence. Contact: <a href="mailto:hello@bizbuilderai.com">hello@bizbuilderai.com</a>.</p></div></footer>
 <script>(function(){var b=document.getElementById('copy'),p=document.getElementById('prompt');if(!b||!p)return;b.hidden=false;b.addEventListener('click',function(){var t=p.textContent;function ok(){b.textContent='Copied'}function fb(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');ok()}catch(e){b.textContent='Select the text and copy it'}}if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}})})();</script>
