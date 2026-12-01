@@ -198,14 +198,20 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
 <nav aria-label="Page"><a href="../">Back to the page</a></nav></div></header>
 <main id="main"><div class="wrap guide"><div class="prose" style="max-width:46rem">
 <h1>Try it with your agent</h1>
-<p>As-Agreed checks the call that makes your task take effect, against a record of what you agreed. Five steps: you paste into a terminal and into Claude Code, and each block says which.</p>
+<p>As-Agreed checks the call that makes your task take effect, against a record of what you agreed. Each block says where to paste it.</p>
 <div id="steps">
+<p>You need Claude Code 2.1.290 or later and Python 3.9 or later. You do not use an account.</p>
 <h2 id="step-1">1. Add the plugin, in a terminal</h2>
 <p>Open a terminal (on a Mac, the Terminal app) and paste these two lines:</p>
 <p class="where">In a terminal</p>
 <pre data-run="terminal">claude plugin marketplace add as-agreed/as-agreed
 claude plugin install as-agreed@as-agreed</pre>
 <p>The plugin carries the library. You do not install anything else.</p>
+<p>Had an earlier version of the plugin? Paste these three lines instead:</p>
+<p class="where">In a terminal</p>
+<pre data-run="terminal">claude plugin marketplace remove as-agreed
+claude plugin marketplace add as-agreed/as-agreed
+claude plugin install as-agreed@as-agreed</pre>
 <h2 id="step-2">2. Start Claude Code in a new empty folder</h2>
 <p>In the same terminal:</p>
 <p class="where">In a terminal</p>
@@ -214,7 +220,7 @@ cd my-task
 claude</pre>
 <p>The last line opens Claude Code. Step 3 happens inside it.</p>
 <h2 id="step-3">3. Paste the prompt, with your task in it</h2>
-<p>Copy <a href="#prompt-h">the prompt below</a>. Replace <code>&lt;write your task here, in your own words&gt;</code> with a small real task that has a limit, an amount or a date. Paste it into Claude Code. Your agent breaks your task into numbered terms, in your words. It writes the record of what you agreed. Then it shows you a table: each term, your words, the value and how it is checked.</p>
+<p>Copy <a href="#prompt-h">the prompt below</a>. Replace <code>&lt;write your task here, in your own words&gt;</code> with a small real task that has a limit, an amount or a date. Paste it into Claude Code. Your agent writes the record of what you agreed, and shows it to you as a table of terms.</p>
 <h2 id="step-4">4. Confirm the record, in a terminal</h2>
 <p>If the table is correct, confirm the record. Only you confirm it. Your agent gives you a line that ends with <code>python3 -m as_agreed confirm</code>. Open a second terminal, <code>cd</code> into the same folder, paste the line and write your name when it asks. Then tell the agent to continue.</p>
 <p>The hook stops each bound call until you confirm. After that, it stops the call only when a term changed or is missing, and gives the reason.</p>
@@ -358,7 +364,7 @@ python3 -m as_agreed demo</pre>
 <ul><li>Your task as numbered terms, in your words, each with how it is checked.</li><li>Before you confirm: a check of the two files with the library, and a test of the hook.</li><li>A record that only you confirm. After you confirm it, a file tool cannot change it.</li><li>With <code>confirm</code>: your name, the time and two hashes in the record. After that, a change by any program stops every call until you confirm again.</li><li>A stop, with the reason, when the bound call does not carry a term as agreed.</li><li>The flag line: kept, held, unchecked. The Board: one page on your machine, for this task.</li><li>One row for each of your terms. The terms that code cannot check are in it too.</li></ul>
 </details>
 <details><summary>How to read the result</summary>
-<ul><li>Kept: the value in the call agrees with the record. It does not tell you that the work is good.</li><li>Held: the hook stopped the call, and gave the reason.</li><li>Unchecked: code could not decide. Read that term yourself.</li><li>Not checked by code (0.1.2): fields that no step declares, for example the act. Read them yourself.</li><li>The band counts the values of the terms, not the terms. A term with two limits counts two times.</li><li>If the call was stopped, its kept rows show what the call carried. No file was written.</li><li>A term "by a script" is as correct as its script. Run the command yourself, and compare the hash.</li></ul>
+<ul><li>Kept: the value in the call agrees with the record. It does not tell you that the work is good.</li><li>Held: the hook stopped the call, and gave the reason.</li><li>Unchecked: code could not decide. Read that term yourself.</li><li>Not checked by code: fields that no step declares, for example the act. Read them yourself.</li><li>The band counts the values of the terms, not the terms. A term with two limits counts two times.</li><li>If the call was stopped, its kept rows show what the call carried. No file was written.</li><li>A term "by a script" is as correct as its script. Run the command yourself, and compare the hash.</li></ul>
 </details>
 <details><summary>Versions</summary>
 <p>This page is for version 0.2.1 of the plugin. It needs Claude Code 2.1.290 or later and Python 3.9 or later. You do not use an account. <code>claude plugin list</code> shows the version of the plugin. What changed in each version is on <a href="../changelog/">the changelog</a>.</p>
