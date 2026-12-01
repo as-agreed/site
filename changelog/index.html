@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <title>Changelog — As-Agreed</title>
-<meta name="description" content="Every As-Agreed release, newest first: what a reader can now do, and the engineer's notes. 7 public releases, 7 to 24 November 2026.">
+<meta name="description" content="Every As-Agreed release, newest first: what a reader can now do, and the engineer's notes. 8 public releases, 7 November to 1 December 2026.">
 <link rel="canonical" href="https://asagreed.dev/changelog/">
 <link rel="alternate" type="application/atom+xml" title="As-Agreed releases" href="feed.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='4' fill='none' stroke='%232D3A8C' stroke-width='4'/%3E%3Cpath d='M10 16.5l4.5 4.5 8-10' fill='none' stroke='%232D3A8C' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -117,7 +117,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
     <p class="prose">Every release, newest first. Each one is public before it appears here.</p>
     <p class="prose">Follow it: <a href="feed.xml">Atom feed</a> · <a href="https://github.com/as-agreed/as-agreed/releases.atom">GitHub releases</a></p>
     <ul class="facts">
-      <li><b>7</b>public releases, 7 to 24 November 2026</li>
+      <li><b>8</b>public releases, 7 November to 1 December 2026</li>
     </ul>
   </div>
 </section>
@@ -126,6 +126,10 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
   <div class="wrap grid">
       <nav class="rail" aria-label="Releases">
         <h2 class="vh" id="releases-h">Releases</h2>
+        <p>December 2026</p>
+        <ul>
+          <li><a href="#release-0-2-0">0.2.0</a></li>
+        </ul>
         <p>November 2026</p>
         <ul>
           <li><a href="#release-0-1-3">0.1.3</a></li>
@@ -137,6 +141,28 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
         </ul>
       </nav>
     <div class="entries">
+      <article id="release-0-2-0" aria-labelledby="h-release-0-2-0">
+        <h2 id="h-release-0-2-0"><span class="ver">0.2.0</span> <span class="hl">A receipt for every hand-off</span></h2>
+        <p class="asof"><time datetime="2026-12-01">1 December 2026</time> · <a href="#release-0-2-0" class="src">permalink</a></p>
+        <p class="prose">You can now see, at each hand-off between your agents, what was owed and what arrived, with its proof. Each term can carry the proof that counts for it, and a setting: hold, ask a person, or record. The Statement page shows what was owed, what was proven and what was not. One limit: the screen does not read a unit glued to a figure, as in &quot;120EUR&quot;.</p>
+        <details class="eng">
+          <summary>For the engineer</summary>
+          <ul>
+            <li>A term of the record may carry `setting`: `hold`, `ask` or `record`. It says what a shortfall on that term does. A term with no setting keeps its 0.1.x hash.</li>
+            <li>A criterion may carry `grade`, the least evidence the parties agreed for it. The grades are &quot;system of record&quot;, &quot;system entry&quot;, &quot;tool result&quot;, &quot;the agent&#x27;s own words&quot; and &quot;a person&#x27;s judgment&quot;. The text of a criterion may also open with `agreed grade: &lt;grade&gt;.`</li>
+            <li>A criterion may carry `check`, a check kind with its arguments. The library runs it, with no model and no network. The kinds are `path_exists`, `line_count`, `pattern_in_file`, `count_matches`, `sha256`, `command_exit` and `no_call_on_path`. A check that ran counts as a tool result.</li>
+            <li>`as_agreed.receipt` reads each hand-off against the terms of the parent&#x27;s record. It does not read the step before. Each hand-off gets a receipt. For each owed field, it gives the value owed, the value delivered, the evidence and the status. `where_lost` names the first hand-off where a term was lost.</li>
+            <li>`as_agreed.grade` checks each criterion&#x27;s evidence against its agreed grade. `as_agreed.evidence` runs a criterion&#x27;s check. `as_agreed.grades` holds the names of the grades, the settings and the check kinds.</li>
+            <li>`as_agreed.setting` gives one action for each line of a receipt: hold, ask a person, or record it. By default, proof below the agreed grade goes to a person only before an effect that cannot be undone. Elsewhere it is written on the receipt with its grade.</li>
+            <li>`as_agreed.hold_local` is the local Hold. It reads the delivery itself, not a receipt file that the agent can write. It stops before the effect when a must or must-not term is lost.</li>
+            <li>`as-agreed statement &lt;folder&gt;` runs the local Hold on a folder and writes the Statement, from `as_agreed.statement`. The page shows for each order what was owed, what was proven and what was not. It opens offline, loads nothing and sends nothing. Exit 0 lets the effect go ahead; any other exit stops it.</li>
+            <li>`as-agreed statement` needs `--irreversible` or `--reversible`: whether the effect after the hand-off can be undone. `--root` names the folder that the evidence and the checks are read under.</li>
+            <li>`as_agreed.screen` reads the step&#x27;s own text for a typed value of an owed term. A different value goes on the receipt, with its file and line. On its own, a screened line does not stop the step.</li>
+            <li>Known limit: the screen does not read a figure with its unit glued to it, as in &quot;120EUR&quot;. It also does not read a figure padded past 48 characters. A changed value in these forms is not written on the receipt. The screen does not stop a step, so no hold is lost.</li>
+          </ul>
+        </details>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.2.0/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.2.0">GitHub</a></p>
+      </article>
       <article id="release-0-1-3" aria-labelledby="h-release-0-1-3">
         <h2 id="h-release-0-1-3"><span class="ver">0.1.3</span> <span class="hl">See each term in your own words, then confirm once</span></h2>
         <p class="asof"><time datetime="2026-11-24">24 November 2026</time> · <a href="#release-0-1-3" class="src">permalink</a></p>
