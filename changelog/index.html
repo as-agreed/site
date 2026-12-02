@@ -128,6 +128,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
         <h2 class="vh" id="releases-h">Releases</h2>
         <p>December 2026</p>
         <ul>
+          <li><a href="#release-0-3-1">0.3.1</a></li>
           <li><a href="#release-0-2-3">0.2.3</a></li>
           <li><a href="#release-0-2-2">0.2.2</a></li>
           <li><a href="#release-0-2-1">0.2.1</a></li>
@@ -144,6 +145,25 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
         </ul>
       </nav>
     <div class="entries">
+      <article id="release-0-3-1" aria-labelledby="h-release-0-3-1">
+        <h2 id="h-release-0-3-1"><span class="ver">0.3.1</span> <span class="hl">You choose what happens at a break</span></h2>
+        <p class="asof"><time datetime="2026-12-02">2 December 2026</time> · <a href="#release-0-3-1" class="src">permalink</a></p>
+        <p class="prose">You confirm the terms once. You choose what happens when a step breaks one. At the end, you see what arrived as agreed and what was lost.</p>
+        <details class="eng">
+          <summary>For the engineer</summary>
+          <ul>
+            <li>Each term says how it is proven and which step owes it. `as-agreed confirm` does not confirm a must term that has no proof or no step.</li>
+            <li>Three modes: Watch, Ask me and Proactive. Watch is the default: nothing is stopped, and the band counts each break.</li>
+            <li>Ask me asks you at each break. Proactive stops the step and asks the agent to redo it. Only you change the mode.</li>
+            <li>A term owed at the end is compared by its value where a step gives it. If no step gave it, that is a break at the last step.</li>
+            <li>When Claude Code ends a turn, the hook writes the Statement. It says what you got as agreed and what was lost, and where.</li>
+            <li>Try it: `as-agreed demo --outcome`. The order in the demo is made up, and it is set to Proactive so you see a stop.</li>
+            <li>Known limit: a term owed at the end is compared where a step gives its value, and at the end. A step in the middle may change it without giving that value. If a later step puts it right, the page shows the term as kept. It does not show the change in the middle. To have it checked at one step, name that step before you confirm.</li>
+            <li>This release also holds 0.3.0, which was not published on its own, and the fixes of 0.2.4.</li>
+          </ul>
+        </details>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.3.1/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.3.1">GitHub</a></p>
+      </article>
       <article id="release-0-2-3" aria-labelledby="h-release-0-2-3">
         <h2 id="h-release-0-2-3"><span class="ver">0.2.3</span> <span class="hl">Start from a task like your own</span></h2>
         <p class="asof"><time datetime="2026-12-02">2 December 2026</time> · <a href="#release-0-2-3" class="src">permalink</a></p>

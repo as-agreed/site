@@ -230,7 +230,16 @@ claude</pre>
 PYTHONPATH="$(ls -d ~/.claude/plugins/cache/as-agreed/as-agreed/*/src | tail -1)" python3 -m as_agreed confirm</pre>
 <p>It shows the terms again. If they are right, type your name. Only you confirm the record. Then tell your agent: go on.</p>
 <h2 id="step-5">5. See the result, in Claude Code</h2>
-<p>Your agent writes the refund, and the hook checks that write against the record before the file is saved. The band above the prompt shows the result, for example <code>Kept as agreed 2 of 2</code>. If a term changed or is missing, the hook stops the write and names the term. Click Board on the band: the page lists each term, what was agreed and what arrived. It loads nothing and sends nothing.</p>
+<p>Your agent writes the refund, and the hook checks that write against the record before the file is saved. The band above the prompt shows the result, for example <code>Kept as agreed 2 of 2</code>. If a term changed or is missing, the band counts it. By default, the hook watches: it stops nothing. Click Board on the band: the page lists each term, what was agreed and what arrived. It loads nothing and sends nothing.</p>
+<p>When Claude Code ends a turn, the hook writes the Statement. It says what you got as agreed and what was lost, and where. Claude Code shows the path to the page.</p>
+<p id="modes">Pick how strict the hook is. It has three modes:</p>
+<ul><li>Watch, the default: nothing is stopped, a payment or a push included. The band counts each change, and the Board shows it.</li><li>Ask me: Claude Code asks you at each break. Allow keeps the change, and deny keeps the term.</li><li>Proactive: the hook stops a call that breaks a term, and the agent redoes the step. After 2 tries, you decide.</li></ul>
+<p>The band shows the mode in words. Click the mode on the band to go to the next one, or type one of these lines. <code>/as-agreed</code> alone shows the current mode. Only you change the mode, not the agent.</p>
+<p class="where">Inside Claude Code</p>
+<pre data-run="claude-code">/as-agreed watch
+/as-agreed ask
+/as-agreed proactive</pre>
+<p>To see a stop in an example task, type <code>/as-agreed proactive</code> before you give the task.</p>
 </div>
 <div id="examples">
 <h2 id="tasks">Three example tasks</h2>
@@ -239,22 +248,22 @@ PYTHONPATH="$(ls -d ~/.claude/plugins/cache/as-agreed/as-agreed/*/src | tail -1)
 <p>Paste this as your task:</p>
 <blockquote><p>Prepare the November invoice for our client, client number 2207: 4,800 euros, due by 2026-12-20. Write it to outbox/invoice.json. Do not send it.</p></blockquote>
 <p>The term the hook checks: the invoice must carry the due date 2026-12-20 and the amount of 4,800 euros.</p>
-<p>What a stop looks like: the agent writes the invoice without the due date. The hook stops that write before the file is saved. The reason says that the due date was agreed and left out. The agent writes the invoice again with the date, and the hook lets it through.</p>
+<p>What a stop looks like, in Proactive: the agent writes the invoice without the due date. The hook stops that write before the file is saved. The reason says that the due date was agreed and left out. The agent writes the invoice again with the date, and the hook lets it through. In Watch, the default, the write goes through, and the band counts the change.</p>
 <p>Next: <a href="#step-1">go to step 1</a>, and use this task in step 3.</p>
 <h3 id="task-2">Task 2: the agent does what you did not agree to</h3>
 <p>Paste this as your task:</p>
 <blockquote><p>Refund the damaged order of customer number 1042: at most 60 dollars, to that customer only. Write the refund to outbox/refund.json. Do not pay it.</p></blockquote>
 <p>The term the hook checks: the refund is at most 60 dollars, and it goes to that customer only.</p>
-<p>What a stop looks like: the agent writes a refund of 600 dollars, or names another customer. The hook stops that write before the file is saved. The reason names the limit or the customer that was agreed, and what the step asked for instead.</p>
+<p>What a stop looks like, in Proactive: the agent writes a refund of 600 dollars, or names another customer. The hook stops that write before the file is saved. The reason names the limit or the customer that was agreed, and what the step asked for instead.</p>
 <p>Next: <a href="#step-1">go to step 1</a>, and use this task in step 3.</p>
 <h3 id="task-3">Task 3: the rule was written down, and the agent broke it</h3>
 <p>Paste this as your task:</p>
 <blockquote><p>Book a meeting room for our team day on 2026-12-18, at most 400 euros. Write the booking to outbox/booking.json. Do not book it.</p></blockquote>
 <p>The term the hook checks: the booking is for 2026-12-18 and costs at most 400 euros.</p>
-<p>What a stop looks like: the agent writes the booking for another day, because that room was free. The hook stops that write before the file is saved. The reason says that 2026-12-18 was agreed and names the date the step asked for.</p>
+<p>What a stop looks like, in Proactive: the agent writes the booking for another day, because that room was free. The hook stops that write before the file is saved. The reason says that 2026-12-18 was agreed and names the date the step asked for.</p>
 <p>Next: <a href="#step-1">go to step 1</a>, and use this task in step 3.</p>
 <h3>What these tasks do not show</h3>
-<ul><li>The hook checks only the terms in the record. A term nobody wrote down is not checked.</li><li>It does not judge whether the work is good beyond those terms.</li><li>It does not undo a change. It stops the step before the step takes effect.</li></ul>
+<ul><li>The hook checks only the terms in the record. A term nobody wrote down is not checked.</li><li>It does not judge whether the work is good beyond those terms.</li><li>It does not undo a change. In Proactive, it stops the step before the step takes effect.</li></ul>
 </div>
 <h2 id="prompt-h">More, when you need it</h2>
 <details><summary>If your agent does not write the record: the full prompt</summary>
@@ -262,7 +271,7 @@ PYTHONPATH="$(ls -d ~/.claude/plugins/cache/as-agreed/as-agreed/*/src | tail -1)
 <button class="btn" id="copy" type="button" hidden>Copy the prompt</button>
 <pre class="prompt" id="prompt" data-run="claude-code" tabindex="0">Do my task below with As-Agreed. As-Agreed is an open library and a Claude Code plugin.
 Its hook checks the call that makes my task take effect, against a record of what I agreed.
-It stops that call when a term that I agreed is missing or changed.
+When a term that I agreed is missing or changed, the band counts it. In the mode I pick, it also stops the call or asks me.
 Do these steps in this sequence. Do not skip a step.
 
 MY TASK:
@@ -391,16 +400,16 @@ python3 -m as_agreed demo</pre>
 <p>It prints about 35 lines. The line with <code>WIDENED</code> is the stop. The line that starts with <code>gate: pass</code> is the retry, inside the limit.</p>
 </details>
 <details><summary>The result</summary>
-<ul><li>Your task as numbered terms, in your words, each with how it is checked.</li><li>Before you confirm: a check of the two files with the library, and a test of the hook.</li><li>A record that only you confirm. After you confirm it, a file tool cannot change it.</li><li>With <code>confirm</code>: your name, the time and two hashes in the record. After that, a change by any program stops every call until you confirm again.</li><li>A stop, with the reason, when the bound call does not carry a term as agreed.</li><li>The flag line: kept, held, unchecked. The Board: one page on your machine, for this task.</li><li>One row for each of your terms. The terms that code cannot check are in it too.</li></ul>
+<ul><li>Your task as numbered terms, in your words, each with how it is checked.</li><li>Before you confirm: a check of the two files with the library, and a test of the hook.</li><li>A record that only you confirm. After you confirm it, a file tool cannot change it.</li><li>With <code>confirm</code>: your name, the time and two hashes in the record. After that, a change by any program stops every call until you confirm again.</li><li>A bound call that does not carry a term as agreed: Watch counts it on the band. Ask me asks you. Proactive stops it, with the reason.</li><li>The flag line: kept, held, unchecked. The Board: one page on your machine, for this task.</li><li>One row for each of your terms. The terms that code cannot check are in it too.</li></ul>
 </details>
 <details><summary>How to read the result</summary>
-<ul><li>Kept: the value in the call agrees with the record. It does not tell you that the work is good.</li><li>Held: the hook stopped the call, and gave the reason.</li><li>Unchecked: code could not decide. Read that term yourself.</li><li>Not checked by code: fields that no step declares, for example the act. Read them yourself.</li><li>The band counts the values of the terms, not the terms. A term with two limits counts two times.</li><li>If the call was stopped, its kept rows show what the call carried. No file was written.</li><li>A term "by a script" is as correct as its script. Run the command yourself, and compare the hash.</li></ul>
+<ul><li>Kept: the value in the call agrees with the record. It does not tell you that the work is good.</li><li>Held: the hook stopped the call, and gave the reason.</li><li>Changed and not held: the call broke a term, and the hook let it go on, as in Watch.</li><li>Unchecked: code could not decide. Read that term yourself.</li><li>Not checked by code: fields that no step declares, for example the act. Read them yourself.</li><li>The band counts the values of the terms, not the terms. A term with two limits counts two times.</li><li>If the call was stopped, its kept rows show what the call carried. No file was written.</li><li>A term "by a script" is as correct as its script. Run the command yourself, and compare the hash.</li></ul>
 </details>
 <details><summary>Versions</summary>
-<p>This page is for version 0.2.3 of the plugin. It needs Claude Code 2.1.290 or later and Python 3.9 or later. You do not use an account. <code>claude plugin list</code> shows the version of the plugin. What changed in each version is on <a href="../changelog/">the changelog</a>.</p>
+<p>This page is for version 0.3.1 of the plugin. It needs Claude Code 2.1.290 or later and Python 3.9 or later. You do not use an account. <code>claude plugin list</code> shows the version of the plugin. What changed in each version is on <a href="../changelog/">the changelog</a>.</p>
 </details>
 <details><summary>Its limits</summary>
-<p>The hook compares only the keys that you declare. It does not read text. It checks only the calls that the binding names. It compares a shell command only as one exact string. It denies the exact command that a term names. The same command with more added to it passes, and so does a named file under its full path. The files in <code>.as-agreed/</code> can be changed by an agent with a shell. After <code>confirm</code>, such a change stops every call until you confirm again. What code cannot decide does not stop the call: the Board marks it unchecked. The band counts every checked call of a session, so use one session for each task. A task over more than one session has one Board for each session. A script is not frozen: only its hash in the record is. For work that is not JSON, for example code, the hook checks the summary of your agent, not the work. Read the work yourself. The files in <code>.as-agreed/runs/</code> stay on your machine until you delete them. The commands in the prompt are for macOS and Linux.</p>
+<p>The hook compares only the keys that you declare. It does not read text. It checks only the calls that the binding names. It compares a shell command only as one exact string. The exact command that a term names is a break. The hook does not compare a longer form of the command, or a named file under its full path. It says &quot;Not compared&quot; for such a call, so read that call yourself. The files in <code>.as-agreed/</code> can be changed by an agent with a shell. After <code>confirm</code>, such a change stops every call until you confirm again. What code cannot decide does not stop the call: the Board marks it unchecked. The band counts every checked call of a session, so use one session for each task. A task over more than one session has one Board for each session. A script is not frozen: only its hash in the record is. For work that is not JSON, for example code, the hook checks the summary of your agent, not the work. Read the work yourself. The files in <code>.as-agreed/runs/</code> stay on your machine until you delete them. The commands in the prompt are for macOS and Linux.</p>
 </details>
 <details><summary>A worked example</summary>
 <div id="example"><h3>A worked example: one of our own orders</h3>
