@@ -436,9 +436,18 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
 
 <section class="band tint" id="stack" aria-labelledby="stack-h">
   <div class="wrap"><div class="prose">
-    <h2 id="stack-h">Keep your tools</h2>
-    <p>As-Agreed runs with the tools that you use. A trace shows each step. Other tools examine one output at one point. Your tools try a step again when the step gives an error. A step can give no error, but change a term that you agreed. As-Agreed checks that term at each hand-off.</p>
-    <p>Today, adapters connect it to Python functions, LangGraph and Temporal. Since <time datetime="2026-11-07">2026-11-07</time>, release 0.0.1, one decorator will put it on a step.</p>
+    <h2 id="stack-h">Where it sits among your tools</h2>
+    <p>Evals, observability, tracing and guardrails watch outputs and score them. As-Agreed checks the proof of each owed term against the record of what was agreed. It runs beside those tools and does not replace them.</p>
+    <ul class="who-list" aria-label="Each kind of tool, and what it checks against">
+      <li><strong>Agent frameworks and orchestration</strong> run the steps.</li>
+      <li><strong>Tracing and observability</strong> record what happened at each step.</li>
+      <li><strong>Evals</strong> grade the output, with a metric or a judge.</li>
+      <li><strong>Guardrails and runtime security</strong> block one call against a general policy or a permission.</li>
+      <li><strong>Spec checkers and hand-off scorers</strong> compare a step with a spec, a ticket or the step before it.</li>
+      <li><strong style="color:var(--carbon)">As-Agreed</strong> checks each hand-off against what was agreed, before the step takes effect.</li>
+    </ul>
+    <p>A step can give no error and still change a term that you agreed. As-Agreed checks that term at each hand-off.</p>
+    <p class="asof">Each line is our reading of the public pages of tools of that kind, as of <time datetime="2026-12-02">2026-12-02</time>. It is not a test of any product.</p>
   </div></div>
 </section>
 
