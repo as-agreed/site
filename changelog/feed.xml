@@ -5,9 +5,23 @@
   <id>https://asagreed.dev/changelog/</id>
   <link rel="self" type="application/atom+xml" href="https://asagreed.dev/changelog/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://asagreed.dev/changelog/"/>
-  <updated>2026-12-01T00:00:00Z</updated>
+  <updated>2026-12-02T00:00:00Z</updated>
   <author><name>As-Agreed</name></author>
   <rights>Apache-2.0</rights>
+  <entry>
+    <id>https://asagreed.dev/changelog/#release-0-2-3</id>
+    <title>0.2.3 — Start from a task like your own</title>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://asagreed.dev/changelog/#release-0-2-3"/>
+    <summary type="text">You can now write a folder with an invented invoice, refund or booking task. Each folder has a confirmed record and two planted calls. The hook stops one call with its reason. In the refund, the agent refunds 600 dollars where at most 60 was agreed. The demo now tells of an invoice the agent says is done, with no due date.</summary>
+  </entry>
+  <entry>
+    <id>https://asagreed.dev/changelog/#release-0-2-2</id>
+    <title>0.2.2 — A demo you can read in 9 lines</title>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://asagreed.dev/changelog/#release-0-2-2"/>
+    <summary type="text">You can now read the demo in 9 lines. Its invented order agreed a payment of at most 18,400 USD, and the step gives 19,800 USD. The text tells you that As-Agreed stops the step before the payment system is called. Then it gives the file to open and the next step for Claude Code. The flag --verbose gives all the lines of 0.2.1.</summary>
+  </entry>
   <entry>
     <id>https://asagreed.dev/changelog/#release-0-2-1</id>
     <title>0.2.1 — The screen reads a unit glued to a figure</title>

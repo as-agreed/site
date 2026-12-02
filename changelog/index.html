@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <title>Changelog — As-Agreed</title>
-<meta name="description" content="Every As-Agreed release, newest first: what a reader can now do, and the engineer's notes. 9 public releases, 7 November to 1 December 2026.">
+<meta name="description" content="Every As-Agreed release, newest first: what a reader can now do, and the engineer's notes. 11 public releases, 7 November to 2 December 2026.">
 <link rel="canonical" href="https://asagreed.dev/changelog/">
 <link rel="alternate" type="application/atom+xml" title="As-Agreed releases" href="feed.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='4' fill='none' stroke='%232D3A8C' stroke-width='4'/%3E%3Cpath d='M10 16.5l4.5 4.5 8-10' fill='none' stroke='%232D3A8C' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -117,7 +117,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
     <p class="prose">Every release, newest first. Each one is public before it appears here.</p>
     <p class="prose">Follow it: <a href="feed.xml">Atom feed</a> · <a href="https://github.com/as-agreed/as-agreed/releases.atom">GitHub releases</a></p>
     <ul class="facts">
-      <li><b>9</b>public releases, 7 November to 1 December 2026</li>
+      <li><b>11</b>public releases, 7 November to 2 December 2026</li>
     </ul>
   </div>
 </section>
@@ -128,6 +128,8 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
         <h2 class="vh" id="releases-h">Releases</h2>
         <p>December 2026</p>
         <ul>
+          <li><a href="#release-0-2-3">0.2.3</a></li>
+          <li><a href="#release-0-2-2">0.2.2</a></li>
           <li><a href="#release-0-2-1">0.2.1</a></li>
           <li><a href="#release-0-2-0">0.2.0</a></li>
         </ul>
@@ -142,6 +144,38 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
         </ul>
       </nav>
     <div class="entries">
+      <article id="release-0-2-3" aria-labelledby="h-release-0-2-3">
+        <h2 id="h-release-0-2-3"><span class="ver">0.2.3</span> <span class="hl">Start from a task like your own</span></h2>
+        <p class="asof"><time datetime="2026-12-02">2 December 2026</time> · <a href="#release-0-2-3" class="src">permalink</a></p>
+        <p class="prose">You can now write a folder with an invented invoice, refund or booking task. Each folder has a confirmed record and two planted calls. The hook stops one call with its reason. In the refund, the agent refunds 600 dollars where at most 60 was agreed. The demo now tells of an invoice the agent says is done, with no due date.</p>
+        <details class="eng">
+          <summary>For the engineer</summary>
+          <ul>
+            <li>`as-agreed example invoice`, `refund` and `booking` each write a folder with an invented task. Each folder has a confirmed record, its binding and two planted calls. In the folder, the hook stops the call in `events/breaks.json` with its reason. It lets the call in `events/faithful.json` go ahead.</li>
+            <li>`invoice`: the agent says done, and a term is missing. The invoice has no due date.</li>
+            <li>`refund`: the agent does what you did not agree to. The refund is 600 dollars, and at most 60 was agreed.</li>
+            <li>`booking`: the rule was written down, and the agent broke it. The room is booked for another day.</li>
+            <li>`as-agreed example &lt;name&gt;` with no folder writes the folder `./&lt;name&gt;`.</li>
+            <li>`as-agreed demo` now tells of an invoice that the agent says is done, with no due date. As-Agreed stops the step before the invoice is saved. `--fixture widened` gives the story of 0.2.2, a payment over its limit. Its lines are the same as in 0.2.2.</li>
+          </ul>
+        </details>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.2.3/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.2.3">GitHub</a></p>
+      </article>
+      <article id="release-0-2-2" aria-labelledby="h-release-0-2-2">
+        <h2 id="h-release-0-2-2"><span class="ver">0.2.2</span> <span class="hl">A demo you can read in 9 lines</span></h2>
+        <p class="asof"><time datetime="2026-12-02">2 December 2026</time> · <a href="#release-0-2-2" class="src">permalink</a></p>
+        <p class="prose">You can now read the demo in 9 lines. Its invented order agreed a payment of at most 18,400 USD, and the step gives 19,800 USD. The text tells you that As-Agreed stops the step before the payment system is called. Then it gives the file to open and the next step for Claude Code. The flag --verbose gives all the lines of 0.2.1.</p>
+        <details class="eng">
+          <summary>For the engineer</summary>
+          <ul>
+            <li>`as-agreed demo` gives a short text of at most 10 lines. The text tells you that the order in the demo is an example. We made up its companies and its payment. It gives the limit of the order and the value that the step gives. It tells you if As-Agreed stops the step, or if the step runs one more time. It gives the file to open and the next step for `Claude Code`.</li>
+            <li>`as-agreed demo --verbose` gives all the lines of 0.2.1, with the exit code of 0.2.1.</li>
+            <li>`as-agreed demo` gives exit 0 when it shows the result that it is for. With `--no-retry`, that result is the stop. Without `--no-retry`, it is the correct step after one more run. If not, it gives exit 1. `run_demo()` gives the codes of 0.2.1.</li>
+            <li>`as_agreed.demo` has 2 new names. `run_short()` runs the demo and gives the short text. `summary_lines()` makes the short text from the result of a run.</li>
+          </ul>
+        </details>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.2.2/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.2.2">GitHub</a></p>
+      </article>
       <article id="release-0-2-1" aria-labelledby="h-release-0-2-1">
         <h2 id="h-release-0-2-1"><span class="ver">0.2.1</span> <span class="hl">The screen reads a unit glued to a figure</span></h2>
         <p class="asof"><time datetime="2026-12-01">1 December 2026</time> · <a href="#release-0-2-1" class="src">permalink</a></p>
