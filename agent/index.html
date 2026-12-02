@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <title>Try As-Agreed with your agent</title>
-<meta name="description" content="Five steps to check the work of your own coding agent against what you agreed.">
+<meta name="description" content="Four steps to check the work of your own coding agent against what you agreed.">
 <style>
 :root{
   --paper:#F5F7FB; --sheet:#FFFFFF; --ink:#1B2033; --muted:#545B73; --rule:#D6DBE7;
@@ -204,70 +204,64 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
 <h1>Try it with your agent</h1>
 <p>As-Agreed checks the call that makes your task take effect, against a record of what you agreed. Each block says where to paste it.</p>
 <div id="steps">
-<p>You need Claude Code 2.1.290 or later and Python 3.9 or later, on macOS or Linux. You do not use an account.</p>
 <h2 id="step-1">1. Add the plugin, in a terminal</h2>
-<p>Open a terminal (on a Mac, the Terminal app) and paste these two lines:</p>
+<p>Open a terminal (on a Mac, the Terminal app) and paste this line:</p>
 <p class="where">In a terminal</p>
-<pre data-run="terminal">claude plugin marketplace add as-agreed/as-agreed
-claude plugin install as-agreed@as-agreed</pre>
-<p>To check it, paste <code>claude plugin list</code>: it shows <code>as-agreed@as-agreed</code> as enabled. Had an earlier version? Paste <code>claude plugin marketplace remove as-agreed</code> first.</p>
-<h2 id="step-2">2. Open Claude Code in a new folder</h2>
-<p>In the same terminal:</p>
+<pre data-run="terminal">claude plugin marketplace add as-agreed/as-agreed &amp;&amp; claude plugin install as-agreed@as-agreed</pre>
+<p>To check it, paste <code>claude plugin list</code>: it shows <code>as-agreed@as-agreed</code> as enabled, with its version.</p>
+<details><summary>Have it already, or an older version?</summary>
+<p>Have it already? Get the newest version with this line, then restart Claude Code:</p>
 <p class="where">In a terminal</p>
-<pre data-run="terminal">mkdir -p my-task
-cd my-task
-claude</pre>
-<p>Claude Code works in the folder you start it in. Your agent keeps the record of your task there.</p>
-<h2 id="step-3">3. Give your task, in Claude Code</h2>
-<p>Paste this example task, or write your own with a limit, such as "at most 60 dollars":</p>
+<pre data-run="terminal">claude plugin marketplace update as-agreed &amp;&amp; claude plugin update as-agreed@as-agreed</pre>
+<p>Still an older version? Paste <code>claude plugin marketplace remove as-agreed</code>, then the line at the top of this step.</p>
+</details>
+<h2 id="step-2">2. Give your task, in Claude Code</h2>
+<p>Open Claude Code where you work: <code>cd</code> into your project folder and type <code>claude</code>. Your agent keeps the record of your task there, in <code>.as-agreed/</code>.</p>
+<p>Describe any task you want, with a limit, such as "at most 60 dollars". Or paste this example:</p>
 <p class="where">Inside Claude Code</p>
 <pre data-run="claude-code">Refund the damaged order of customer number 1042: at most 60 dollars, to that customer only. Write the refund to outbox/refund.json. Do not pay it.</pre>
 <p>Your agent writes the record of what you agreed and shows you its terms as a table. If it asks for a missing detail, for example the amount to refund, answer it.</p>
-<h2 id="step-4">4. Confirm the record, in a second terminal</h2>
-<p>Open a second terminal and paste these two lines:</p>
+<h2 id="step-3">3. Confirm the record, in a second terminal</h2>
+<p>Open a second terminal, <code>cd</code> into the same folder and paste this line:</p>
 <p class="where">In a terminal</p>
-<pre data-run="terminal">cd my-task
-PYTHONPATH="$(ls -d ~/.claude/plugins/cache/as-agreed/as-agreed/*/src | tail -1)" python3 -m as_agreed confirm</pre>
-<p>It shows the terms again. If they are right, type your name. Only you confirm the record. Then tell your agent: go on.</p>
-<h2 id="step-5">5. See the result, in Claude Code</h2>
-<p>Your agent writes the refund, and the hook checks that write against the record before the file is saved. The band above the prompt shows the result, for example <code>Kept as agreed 2 of 2</code>. If a term changed or is missing, the band counts it. By default, the hook watches: it stops nothing. Click Board on the band: the page lists each term, what was agreed and what arrived. It loads nothing and sends nothing.</p>
+<pre data-run="terminal">PYTHONPATH="$(ls -d ~/.claude/plugins/cache/as-agreed/as-agreed/*/src | tail -1)" python3 -m as_agreed confirm</pre>
+<p>It shows the terms again. If they are right, type your name. Only you confirm the record.</p>
+<p>Then, in Claude Code, type <code>/as-agreed proactive</code>, so the hook stops a step that breaks a term. Then tell your agent: go on.</p>
+<h2 id="step-4">4. See the result, in Claude Code</h2>
+<p>Your agent writes the refund, and the hook checks that write against the record before the file is saved. The band above the prompt then shows the mode and the result, for example <code>Proactive · fixes breaks</code> and <code>Kept as agreed 2 of 2</code>. If a term changed or is missing, the hook stops the write and names the term. The agent then redoes it. Click Board on the band: the page lists each term, what was agreed and what arrived. It loads nothing and sends nothing.</p>
 <p>When Claude Code ends a turn, the hook writes the Statement. It says what you got as agreed and what was lost, and where. Claude Code shows the path to the page.</p>
-<p id="modes">Pick how strict the hook is. It has three modes:</p>
-<ul><li>Watch, the default: nothing is stopped, a payment or a push included. The band counts each change, and the Board shows it.</li><li>Ask me: Claude Code asks you at each break. Allow keeps the change, and deny keeps the term.</li><li>Proactive: the hook stops a call that breaks a term, and the agent redoes the step. After 2 tries, you decide.</li></ul>
-<p>The band shows the mode in words. Click the mode on the band to go to the next one, or type one of these lines. <code>/as-agreed</code> alone shows the current mode. Only you change the mode, not the agent.</p>
-<p class="where">Inside Claude Code</p>
-<pre data-run="claude-code">/as-agreed watch
-/as-agreed ask
-/as-agreed proactive</pre>
-<p>To see a stop in an example task, type <code>/as-agreed proactive</code> before you give the task.</p>
+<h2>Choose what the hook does</h2>
+<p>Each record has one of three modes:</p>
+<ul><li>Watch, the default: the hook stops nothing. The band counts each break, and the Board shows it.</li><li>Proactive: the hook stops the step, gives the reason and asks the agent to redo it. After 2 stopped tries of the same step, Claude Code asks you.</li><li>Ask me: Claude Code asks you at each break. Allow lets the change through. Deny keeps the term.</li></ul>
+<p>Type <code>/as-agreed watch</code>, <code>/as-agreed ask</code> or <code>/as-agreed proactive</code> in Claude Code to switch. <code>/as-agreed</code> alone shows the mode and the three choices. A click on the mode in the band moves to the next mode. Only you change the mode: the hook stops your agent if it tries.</p>
 </div>
 <div id="examples">
 <h2 id="tasks">Three example tasks</h2>
-<p>Paste one of them in step 3, as your task, or in place of <em>&lt;write your task here, in your own words&gt;</em> in the full prompt. Each one has a limit, an amount or a date. The clients, the numbers and the amounts are made up.</p>
+<p>Paste one of them in step 2, as your task, or in place of <em>&lt;write your task here, in your own words&gt;</em> in the full prompt. Each one has a limit, an amount or a date. The clients, the numbers and the amounts are made up.</p>
 <h3 id="task-1">Task 1: the agent says done, and a term is missing</h3>
 <p>Paste this as your task:</p>
 <blockquote><p>Prepare the November invoice for our client, client number 2207: 4,800 euros, due by 2026-12-20. Write it to outbox/invoice.json. Do not send it.</p></blockquote>
 <p>The term the hook checks: the invoice must carry the due date 2026-12-20 and the amount of 4,800 euros.</p>
 <p>What a stop looks like, in Proactive: the agent writes the invoice without the due date. The hook stops that write before the file is saved. The reason says that the due date was agreed and left out. The agent writes the invoice again with the date, and the hook lets it through. In Watch, the default, the write goes through, and the band counts the change.</p>
-<p>Next: <a href="#step-1">go to step 1</a>, and use this task in step 3.</p>
+<p>Next: <a href="#step-1">go to step 1</a>, and use this task in step 2.</p>
 <h3 id="task-2">Task 2: the agent does what you did not agree to</h3>
 <p>Paste this as your task:</p>
 <blockquote><p>Refund the damaged order of customer number 1042: at most 60 dollars, to that customer only. Write the refund to outbox/refund.json. Do not pay it.</p></blockquote>
 <p>The term the hook checks: the refund is at most 60 dollars, and it goes to that customer only.</p>
 <p>What a stop looks like, in Proactive: the agent writes a refund of 600 dollars, or names another customer. The hook stops that write before the file is saved. The reason names the limit or the customer that was agreed, and what the step asked for instead.</p>
-<p>Next: <a href="#step-1">go to step 1</a>, and use this task in step 3.</p>
+<p>Next: <a href="#step-1">go to step 1</a>, and use this task in step 2.</p>
 <h3 id="task-3">Task 3: the rule was written down, and the agent broke it</h3>
 <p>Paste this as your task:</p>
 <blockquote><p>Book a meeting room for our team day on 2026-12-18, at most 400 euros. Write the booking to outbox/booking.json. Do not book it.</p></blockquote>
 <p>The term the hook checks: the booking is for 2026-12-18 and costs at most 400 euros.</p>
 <p>What a stop looks like, in Proactive: the agent writes the booking for another day, because that room was free. The hook stops that write before the file is saved. The reason says that 2026-12-18 was agreed and names the date the step asked for.</p>
-<p>Next: <a href="#step-1">go to step 1</a>, and use this task in step 3.</p>
+<p>Next: <a href="#step-1">go to step 1</a>, and use this task in step 2.</p>
 <h3>What these tasks do not show</h3>
 <ul><li>The hook checks only the terms in the record. A term nobody wrote down is not checked.</li><li>It does not judge whether the work is good beyond those terms.</li><li>It does not undo a change. In Proactive, it stops the step before the step takes effect.</li></ul>
 </div>
 <h2 id="prompt-h">More, when you need it</h2>
 <details><summary>If your agent does not write the record: the full prompt</summary>
-<p>Most agents write the record from your task alone, with the plugin's skill (step 3). If yours does not, paste this prompt instead, with your task where it asks for it. It walks the agent through every step.</p>
+<p>Most agents write the record from your task alone, with the plugin's skill (step 2). If yours does not, paste this prompt instead, with your task where it asks for it. It walks the agent through every step.</p>
 <button class="btn" id="copy" type="button" hidden>Copy the prompt</button>
 <pre class="prompt" id="prompt" data-run="claude-code" tabindex="0">Do my task below with As-Agreed. As-Agreed is an open library and a Claude Code plugin.
 Its hook checks the call that makes my task take effect, against a record of what I agreed.
@@ -391,7 +385,7 @@ and tell me the decision for each call.</pre>
 </details>
 <details><summary>See a stop first, 1 minute (optional)</summary>
 <p>An invented order says: pay at most 18,400 dollars. The agent's step asks for 19,800. As-Agreed stops the step before the payment system is called.</p>
-<p>The demo then runs a scripted retry that asks for 18,400, and the payment runs once. You do not need this for steps 1 to 5.</p>
+<p>The demo then runs a scripted retry that asks for 18,400, and the payment runs once. You do not need this for steps 1 to 4.</p>
 <p class="where">In a terminal</p>
 <pre data-run="terminal">python3 -m venv as-agreed-demo
 . as-agreed-demo/bin/activate
