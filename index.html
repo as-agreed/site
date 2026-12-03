@@ -386,9 +386,10 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
     <div class="gains">
       <div class="reveal"><h3>One shared record.</h3><p>Across your repositories, agents and people, the same terms over time.</p></div>
       <div class="reveal"><h3>Who changed what, and when.</h3><p>Approvals, and the history of who changed which term.</p></div>
-      <div class="reveal"><h3>Proof you can hand over.</h3><p>Signed proof that the person who answers for the result can hand to the other side.</p></div>
+      <div class="reveal"><h3>Proof for the other side.</h3><p>Your client reads what was agreed, what arrived, and the step where a term changed.</p></div>
     </div>
-    <div class="ctas" style="margin-top:48px"><a class="btn primary" href="mailto:hello@bizbuilderai.com?subject=Pilot%20request">Talk to us about a team pilot</a></div>
+    <p class="center" style="margin:40px auto 0;max-width:640px;color:var(--muted)">For a team: one record across your runs and partners, and signed proof for the other side. We build it with our first pilot teams.</p>
+    <div class="ctas" style="margin-top:24px"><a class="btn primary" href="mailto:hello@bizbuilderai.com?subject=Pilot%20request">Talk to us about a team pilot</a></div>
   </div>
 </section>
 
@@ -437,11 +438,19 @@ as-agreed demo --no-retry</pre>
     <p class="eyebrow">Questions</p>
     <h2>Before you try it.</h2>
     <div class="faq">
-      <details><summary>Does my data leave my machine?</summary><p>For one person, no account is needed. The library and the plugin run on your machine, and the record is a file on your disk. This page loads nothing from other computers either.</p></details>
-      <details><summary>Is this another eval, or a model grading my agents?</summary><p>No. Evals, observability and tracing tools watch outputs and score them. As-Agreed checks each owed term against the record, at each hand-off, by code. A term code cannot check, such as "keep the note polite", is left for a person to decide.</p></details>
-      <details><summary>Do I have to change my stack?</summary><p>No. There are adapters for Python functions, LangGraph and Temporal, and it reads traces from Langfuse, LangSmith and OpenTelemetry. As of 2026-12-04, there is no Braintrust adapter. Tell us if you need one.</p></details>
-      <details><summary>What if a change is fine?</summary><p>In Ask me, you decide at each break: Allow lets the change through, Deny keeps the term. In Watch, nothing stops, and the Board shows every change.</p></details>
-      <details><summary>Personal or company?</summary><p>One person uses the open library and the plugin for free. A team gets a pilot: one shared record, approvals, and signed proof for the other side.</p></details>
+      <details><summary>My agent says "done" and it isn't. Can this catch that?</summary><p>Yes, for the terms you agreed. Each owed term needs its evidence before the step counts as kept. As of 0.3.7, a "done" without evidence for an agreed term reads as not kept. The Board shows the step. We check the agreed terms. Whether the work is good beyond them is still your call.</p></details>
+      <details><summary>Can it stop an agent from doing something I said it must not do?</summary><p>Yes, if you wrote it down as a must-not term and picked Ask me or Proactive. The hook checks the tool call against the record before it runs. A deletion nobody wrote down as a term is not caught, so keep your backups and version control.</p></details>
+      <details><summary>I wrote the rules in CLAUDE.md. The agent ignores them half the time.</summary><p>Rules in a file are words the model may or may not follow. A term in the record is checked by code at every step. Put the few rules that cost you money in the record, and leave the long style guide where it is.</p></details>
+      <details><summary>I can't see what my agents actually did, step by step.</summary><p>The Board shows what was agreed, each step, and what arrived, in one local file. Since 0.3.7 it opens from the first screen. Already keep traces in Langfuse, LangSmith or OpenTelemetry? As-Agreed reads them after the run. It names the hand-off where a term changed.</p></details>
+      <details><summary>My agents loop and burn money.</summary><p>A budget you agreed can be a must term, and each step is checked against it. Token counting stays with your provider, and its limits stay your first guard.</p></details>
+      <details><summary>After compaction my agent forgets what we decided.</summary><p>What you approve is kept by code outside the chat, so a compaction cannot erase it. Each later step is still checked against it.</p></details>
+      <details><summary>One agent hands work to another and something gets lost.</summary><p>That is the case As-Agreed was built for. The record travels with the work, and each hand-off is checked against it. Since 0.3.6, a break shows at the step that made it.</p></details>
+      <details><summary>The agent does more than I asked.</summary><p>A limit you agreed, on scope or size, can be a must term. A step that goes past it reads as a break. Work outside every term is not checked.</p></details>
+      <details><summary>Isn't a better model the real fix?</summary><p>A better model makes fewer breaks. It still does not show which step broke which term, and you cannot hand its good behaviour to a client. Use the best model you can, and keep the record anyway.</p></details>
+      <details><summary>We review everything by hand and it works.</summary><p>Keep reviewing. As-Agreed tells you where to look: the step where a term changed, instead of every line of every step.</p></details>
+      <details><summary>How does it sit with LangChain, LangGraph, LangSmith, Langfuse, Braintrust?</summary><p>Beside them. Evals, observability, tracing and guardrails watch outputs and score them. As-Agreed checks each agreed term against the record of what was agreed.</p><p>LangGraph and Temporal: adapters run inside your graph or workflow.</p><p>Langfuse, LangSmith, OpenTelemetry: As-Agreed reads your traces after the run.</p><p>Braintrust and other evals ask how good the output was. As-Agreed asks whether the agreed term arrived. Keep both.</p><p>LangChain agent middleware, CrewAI, OpenAI Agents SDK: no adapter yet. Want to write one? The code is open.</p></details>
+      <details><summary>Is it free? Can my company use it?</summary><p>The plugin and the library are free and open source (Apache-2.0). They are for one person of any role, at home or at work. A team may want one record across people, runs and partners, with signed proof for the other side. That team runs a pilot with us.</p></details>
+      <details><summary>Does my data leave my machine?</summary><p>As of 2026-12-03, the plugin and the library send no data. The record is a file on your disk.</p></details>
     </div>
   </div>
 </section>
@@ -462,7 +471,7 @@ as-agreed demo --no-retry</pre>
 
 <section class="closing">
   <div class="wrap reveal">
-    <h2>Hand it off.<br><span class="grad">It arrives as agreed.</span></h2>
+    <h2>Hand it off.<br><span class="grad">Know if it arrived as agreed.</span></h2>
     <div class="ctas" style="margin-top:40px"><a class="btn primary" href="agent/">Start free</a><a class="btn ghost" href="mailto:hello@bizbuilderai.com?subject=Pilot%20request">Talk to us</a></div>
   </div>
 </section>
