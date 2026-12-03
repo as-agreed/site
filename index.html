@@ -194,6 +194,19 @@ pre{background:var(--term);color:var(--term-ink);font:15px/1.7 var(--mono);paddi
 .founder blockquote p{margin:0 0 .6em}
 .founder .by{margin:22px 0 0;color:var(--muted);font-size:16px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .founder .by b{color:var(--ink)}
+.steps3{counter-reset:k;display:grid;gap:18px;margin:48px auto 0;max-width:860px;padding:0;list-style:none}
+.steps3 li{counter-increment:k;display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start;background:var(--sheet);border:1px solid var(--rule);border-radius:22px;padding:24px 26px;text-align:left}
+.steps3 li::before{content:counter(k);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:1.2rem}
+.steps3 h3{font-size:1.25rem;margin:8px 0 6px}
+.steps3 p{margin:0;color:var(--muted)}
+.steps3 pre{margin:12px 0 0;font-size:13.5px;white-space:pre-wrap;word-break:break-word;user-select:all;-webkit-user-select:all}
+.steps-after{margin-top:28px;color:var(--muted);text-align:center}
+.steps-after code{background:var(--soft);padding:2px 8px;border-radius:6px;color:var(--ink)}
+.founder{max-width:880px;margin:0 auto;padding:0;background:none;border:0;box-shadow:none;text-align:center}
+.founder blockquote{font-size:clamp(1.5rem,3.2vw,2.3rem);line-height:1.3;letter-spacing:-.02em;font-weight:600}
+.founder blockquote p:first-child{color:var(--ink)}
+.founder blockquote p+p{color:var(--muted);font-weight:500;font-size:.72em;line-height:1.5;margin-top:1em}
+.founder .by{justify-content:center}
 .closing{padding:clamp(90px,14vw,170px) 0;text-align:center}
 
 footer{border-top:1px solid var(--rule);padding:40px 0 60px;color:var(--muted);font-size:14px}
@@ -236,7 +249,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
       <li class="opt"><a href="#company">For teams</a></li>
       <li class="opt"><a href="changelog/">Changelog</a></li>
       <li class="opt"><a href="https://github.com/as-agreed/as-agreed">GitHub</a></li>
-      <li><a class="btn primary small" href="agent/">Start free</a></li>
+      <li><a class="btn primary small" href="#start3">Start free</a></li>
     </ul>
   </div>
 </nav>
@@ -248,12 +261,25 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
     <h1>Hand it off.<br><span class="grad">Sleep well.</span></h1>
     <p class="lede">You set the terms once: the limit, the date, the must-not. Every step of your multi-agent workflow is checked against them, and you see the step where a term changed.</p>
     <div class="ctas">
-      <a class="btn primary" href="agent/">Start free</a>
+      <a class="btn primary" href="#start3">Start free</a>
       <a class="btn ghost" href="#company">Talk to us about your team</a>
     </div>
     <p class="facts">Open source · runs on your machine · a plugin for Claude Code and a Python library</p>
     <picture><source media="(max-width:700px)" srcset="drawings/band-tall.svg"><img class="cascade" src="drawings/band.svg" width="1120" height="470" alt="Three agreed terms pass the hand-offs of a multi-agent system: an amount, a due date and a payee. The amount, at most 4,800 EUR, splits across three agents and comes back whole. The due date thins out and is lost at the formatter. As-Agreed holds there: the due date is missing, nothing is sent. Without a check, 7,200 EUR is sent with no due date."></picture>
     <p class="cascade-cap">Three terms, five agents, one lost date.</p>
+  </div>
+</section>
+
+<section id="start3" style="background:var(--sheet)">
+  <div class="wrap center">
+    <p class="eyebrow">Start in three steps</p>
+    <h2>Your first check, in three steps.</h2>
+    <ol class="steps3">
+      <li><div><h3>Add it to Claude Code.</h3><p>In a terminal, paste:</p><pre>claude plugin marketplace add as-agreed/as-agreed &amp;&amp; claude plugin install as-agreed@as-agreed</pre></div></li>
+      <li><div><h3>Give your agent a task with a limit.</h3><p>Open a new Claude Code session in an empty folder, and paste:</p><pre>Refund the damaged order of customer number 1042: at most 60 dollars, to that customer only. Write the refund to outbox/refund.json. Do not pay it.</pre></div></li>
+      <li><div><h3>Say Yes to the terms, then watch the band.</h3><p>Click Board to see what was agreed and what arrived.</p></div></li>
+    </ol>
+    <p class="steps-after">Want it to stop a broken step? Type <code>/as-agreed proactive</code>. &nbsp;·&nbsp; <a href="agent/">The full guide →</a></p>
   </div>
 </section>
 
@@ -418,7 +444,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
       <h2>Start alone. Grow into a team.</h2>
     </div>
     <div class="cards">
-      <div class="card"><h3>Free, for one person</h3><p>The open library and the plugin for Claude Code run on your own machine. You need no account. The record is a file on your disk.</p><a class="btn primary small" href="agent/">Start free</a></div>
+      <div class="card"><h3>Free, for one person</h3><p>The open library and the plugin for Claude Code run on your own machine. You need no account. The record is a file on your disk.</p><a class="btn primary small" href="#start3">Start free</a></div>
       <div class="card hi"><h3>For a team, a pilot</h3><p>The same record for all your runs and teams, over time. We set it up in your pipelines together with your team.</p><a class="btn ghost small" href="mailto:hello@bizbuilderai.com?subject=Pilot%20request">Talk to us</a></div>
       <div class="card"><h3>Works with what you run</h3><p>Adapters for Python functions, LangGraph and Temporal. It reads traces from Langfuse, LangSmith and OpenTelemetry.</p><a class="btn ghost small" href="https://github.com/as-agreed/as-agreed">See the code</a></div>
     </div>
@@ -480,7 +506,7 @@ as-agreed demo --no-retry</pre>
       <h2>Built in the open, with the people who need it first.</h2>
     </div>
     <div class="doors">
-      <a class="door" href="agent/"><span class="k">Entrepreneurs</span><h3>You already hand real work to agents.</h3><p>Try it on one task, and tell us where it held.</p><span class="go">Start free →</span></a>
+      <a class="door" href="#start3"><span class="k">Entrepreneurs</span><h3>You already hand real work to agents.</h3><p>Try it on one task, and tell us where it held.</p><span class="go">Start free →</span></a>
       <a class="door" href="https://github.com/as-agreed/as-agreed"><span class="k">Technologists</span><h3>You build the pipelines.</h3><p>Read the code, open an issue, write an adapter.</p><span class="go">GitHub →</span></a>
       <a class="door" href="why/#research"><span class="k">Scientists</span><h3>You study how agreements hold.</h3><p>The research and its open questions are public.</p><span class="go">Research →</span></a>
     </div>
@@ -490,7 +516,7 @@ as-agreed demo --no-retry</pre>
 <section class="closing">
   <div class="wrap reveal">
     <h2>Hand it off.<br><span class="grad">Know if it arrived as agreed.</span></h2>
-    <div class="ctas" style="margin-top:40px"><a class="btn primary" href="agent/">Start free</a><a class="btn ghost" href="mailto:hello@bizbuilderai.com?subject=Pilot%20request">Talk to us</a></div>
+    <div class="ctas" style="margin-top:40px"><a class="btn primary" href="#start3">Start free</a><a class="btn ghost" href="mailto:hello@bizbuilderai.com?subject=Pilot%20request">Talk to us</a></div>
   </div>
 </section>
 </main>
@@ -498,7 +524,7 @@ as-agreed demo --no-retry</pre>
 <footer>
   <div class="wrap cols">
     <div><a class="logo" href="./"><b aria-hidden="true">✓</b>As-Agreed</a><p>Open source under the Apache-2.0 licence.</p></div>
-    <div><strong>Product</strong><ul><li><a href="agent/">Guide</a></li><li><a href="changelog/">Changelog</a></li><li><a href="why/">Why</a></li></ul></div>
+    <div><strong>Product</strong><ul><li><a href="#start3">Start in three steps</a></li><li><a href="agent/">The full guide</a></li><li><a href="changelog/">Changelog</a></li><li><a href="why/">Why</a></li></ul></div>
     <div><strong>Code</strong><ul><li><a href="https://github.com/as-agreed/as-agreed">GitHub</a></li><li><a href="https://github.com/as-agreed/as-agreed/issues">Issues</a></li></ul></div>
     <div><strong>Contact</strong><ul><li><a href="mailto:hello@bizbuilderai.com">hello@bizbuilderai.com</a></li><li><a href="https://www.linkedin.com/in/yurimotin/">Yuri Motin on LinkedIn</a></li><li><a href="https://x.com/YuriMotin/">Yuri Motin on X</a></li></ul></div>
   </div>
