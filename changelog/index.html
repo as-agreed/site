@@ -7,125 +7,113 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <title>Changelog — As-Agreed</title>
-<meta name="description" content="Every As-Agreed release, newest first: what a reader can now do, and the engineer's notes. 11 public releases, 7 November to 2 December 2026.">
+<meta name="description" content="Every As-Agreed release, newest first: what a reader can now do, and the engineer's notes.">
 <link rel="canonical" href="https://asagreed.dev/changelog/">
 <link rel="alternate" type="application/atom+xml" title="As-Agreed releases" href="feed.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='4' fill='none' stroke='%232D3A8C' stroke-width='4'/%3E%3Cpath d='M10 16.5l4.5 4.5 8-10' fill='none' stroke='%232D3A8C' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{
-  --paper:#F5F7FB; --sheet:#FFFFFF; --ink:#1B2033; --muted:#545B73; --rule:#D6DBE7;
-  --carbon:#2D3A8C; --on-carbon:#FFFFFF; --danger:#B42318; --absent:#8A5A00; --ok:#2F6B4F;
-  --hedge:#FBEFD5; --code-bg:#1B2033; --code-ink:#E7E9F3; --code-dim:#9AA2BD;
-  --code-danger:#FF9B8E; --code-absent:#F2C26B;
-  --serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+  --paper:#FBFBFD; --sheet:#FFFFFF; --ink:#1D1D1F; --muted:#6E6E73; --rule:#E3E4EA;
+  --accent:#2D3A8C; --on-accent:#FFFFFF; --ok:#2F6B4F; --held:#B7791F; --danger:#B42318; --soft:#F2F3F8;
+  --term:#14161F; --term-ink:#E7E9F3; --term-dim:#8C93AD;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",system-ui,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
-  color-scheme:light dark;
+  --wide:1120px; --text:720px;
 }
 @media (prefers-color-scheme:dark){
-  :root{
-    --paper:#141933; --sheet:#1C2244; --ink:#E7E9F3; --muted:#A3AAC4; --rule:#2E365C;
-    --carbon:#AEB8FF; --on-carbon:#141933; --danger:#FF8F80; --absent:#EDBB5F; --ok:#86D9AE;
-    --hedge:#3A3524; --code-bg:#0D1026; --code-ink:#E7E9F3; --code-dim:#8F97B3;
-  }
+  :root{--paper:#0E1017;--sheet:#161925;--ink:#F2F3F7;--muted:#A1A6B8;--rule:#2A2E3D;--accent:#8EA2FF;--on-accent:#0E1017;--soft:#1A1D2A;--ok:#6CC49A;--held:#E2A84B}
 }
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.62 var(--serif);font-kerning:normal;font-variant-numeric:oldstyle-nums}
-@media (min-width:48rem){body{font-size:1.125rem}}
-a{color:var(--carbon);text-underline-offset:.18em;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--absent);outline-offset:3px;border-radius:2px}
-h1,h2,h3{font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
-p{margin:0 0 1rem}
-p:last-child{margin-bottom:0}
-time{white-space:nowrap}
-code,pre{font-family:var(--mono)}
-.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;left:1rem;top:-3rem;background:var(--carbon);color:var(--on-carbon);padding:.5rem .8rem;z-index:2}
-.skip:focus{top:.5rem}
-.wrap{max-width:72rem;margin:0 auto;padding:0 1rem}
-@media (min-width:48rem){.wrap{padding:0 2rem}}
-.prose{max-width:40rem}
-.top{padding:1rem 0}
-.bar{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem 1.5rem}
-.brand{display:flex;align-items:baseline;gap:.6rem;margin-right:auto}
-.mark{font-size:1.2rem;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.005em}
-.mark::before{content:"";display:inline-block;width:.6em;height:.6em;border:.14em solid var(--carbon);border-radius:.12em;margin-right:.4em;vertical-align:-.02em}
-.top nav{display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;font-size:.95rem}
-.top nav a{color:var(--ink);text-decoration:none}
-.top nav a:hover{color:var(--carbon);text-decoration:underline}
-.top nav a[aria-current=page]{font-weight:700;color:var(--carbon)}
-section.band{padding:3rem 0}
-@media (min-width:48rem){section.band{padding:4.25rem 0}}
-.tint{background:var(--sheet);border-block:1px solid var(--rule)}
-h1{font-size:clamp(2rem,1.25rem + 3.4vw,3.3rem);line-height:1.07;letter-spacing:-.012em;margin-bottom:1.25rem}
-h2{font-size:clamp(1.5rem,1.15rem + 1.3vw,2.05rem);letter-spacing:-.006em;margin-bottom:1rem}
-h3{font-size:1.15rem;margin-bottom:.45rem}
-.lede{font-size:1.125em;max-width:36rem}
-.asof{color:var(--muted)}
-.src{color:var(--muted);font-size:.9rem}
-.foot{padding:2rem 0 2.5rem;color:var(--muted);font-size:.9rem}
-.facts{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));max-width:26rem}
-.facts li{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem}
-.facts b{display:block;font-size:1.9rem;line-height:1.1;color:var(--carbon);font-variant-numeric:lining-nums tabular-nums}
-.grid{display:grid;gap:2.5rem}
-@media (min-width:60rem){.grid{grid-template-columns:12rem minmax(0,44rem);gap:3rem;align-items:start}.rail{position:sticky;top:1.5rem}}
-.rail p{color:var(--muted);font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin:0 0 .4rem}
-.rail ul{list-style:none;margin:0 0 1.4rem;padding:0;font-variant-numeric:lining-nums tabular-nums}
-.rail li{margin:0 0 .3rem}
-.rail a{text-decoration:none}
-.rail a:hover{text-decoration:underline}
-.entries article{padding:0 0 2.25rem;margin:0 0 2.25rem;border-bottom:1px solid var(--rule)}
-.entries article:last-child{padding-bottom:0;margin-bottom:0;border-bottom:0}
-.entries article:target .ver{color:var(--carbon)}
-.entries article:target{background:var(--paper);border-radius:8px;padding:1rem 1.1rem 2.25rem;margin-left:-1.1rem;margin-right:-1.1rem}
-.ver{font-variant-numeric:lining-nums tabular-nums;margin-right:.5rem}
-.hl{font-weight:400}
-.eng{margin:0 0 1rem;font-size:.95rem}
-.eng summary{cursor:pointer;color:var(--carbon);font-size:.9rem}
-.eng ul{margin:.7rem 0 0;padding-left:1.15rem;max-width:40rem}
-.eng li{margin:0 0 .4rem}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:var(--wide);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:var(--sheet);padding:8px 12px;z-index:9}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 82%,transparent);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--rule)}
+nav.top .wrap{display:flex;align-items:center;gap:24px;height:56px}
+.logo{font-weight:700;color:var(--ink);text-decoration:none;display:flex;gap:8px;align-items:center}
+.logo b{display:inline-grid;place-items:center;width:22px;height:22px;border:3px solid var(--accent);border-radius:5px;font-size:12px;color:var(--accent)}
+nav.top ul{display:flex;align-items:center;gap:22px;list-style:none;margin:0 0 0 auto;padding:0;font-size:15px}
+nav.top ul a{color:var(--muted);text-decoration:none}nav.top ul a:hover,nav.top ul a[aria-current]{color:var(--ink)}
+@media (max-width:760px){nav.top ul li.opt{display:none}}
+.btn{display:inline-flex;align-items:center;padding:8px 16px;border-radius:980px;font-weight:600;text-decoration:none;font-size:15px}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.hero{padding:clamp(64px,10vw,120px) 0 40px}
+.eyebrow{font:600 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+h1{font-size:clamp(2.8rem,7vw,5.2rem);letter-spacing:-.03em;line-height:1.04;margin:0}
+.lede{font-size:clamp(1.1rem,2vw,1.35rem);color:var(--muted);max-width:640px;margin:20px 0 0}
+.follow{margin-top:18px;color:var(--muted);font-size:15px}
+.facts{list-style:none;padding:0;margin:26px 0 0;display:flex;gap:28px;flex-wrap:wrap;color:var(--muted);font-size:15px}
+.facts b{display:block;font-size:2rem;color:var(--ink);letter-spacing:-.02em;line-height:1.1}
+.grid{display:grid;grid-template-columns:200px 1fr;gap:56px;padding:40px 24px 120px;align-items:start}
+.rail{position:sticky;top:80px;max-height:calc(100vh - 100px);overflow:auto;border-right:1px solid var(--rule);padding-right:16px}
+.rail p{font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+.rail p:first-child{margin-top:0}
+.rail ul{list-style:none;margin:0;padding:0}
+.rail a{display:block;padding:5px 10px;border-radius:8px;color:var(--muted);text-decoration:none;font:500 15px var(--mono)}
+.rail a:hover{background:var(--soft);color:var(--ink)}
+.rail ul:first-of-type li:first-child a{color:var(--accent);font-weight:700}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+article{background:var(--sheet);border:1px solid var(--rule);border-radius:22px;padding:clamp(22px,3.4vw,40px);margin:0 0 26px;box-shadow:0 24px 48px -40px rgba(20,22,40,.4)}
+article:target{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+article h2{margin:0;font-size:clamp(1.4rem,2.6vw,1.9rem);letter-spacing:-.02em;line-height:1.2}
+article h2 .ver{display:inline-block;font:700 .62em var(--mono);color:var(--accent);background:var(--soft);border-radius:8px;padding:4px 10px;margin:0 10px 6px 0;vertical-align:middle;letter-spacing:0}
+article .asof{color:var(--muted);font-size:14px;margin:10px 0 14px}
+article .asof a{color:var(--muted)}
+article p,article li{max-width:70ch}
+article img{max-width:100%;height:auto;display:block;margin:18px 0;border-radius:12px}
+article figure{margin:18px 0}
+article figcaption{color:var(--muted);font-size:14px}
+article .src{color:var(--muted);font-size:14px}
+details.eng{margin:14px 0;border-top:1px solid var(--rule);padding-top:12px}
+details.eng summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details.eng li{color:var(--muted);font-size:15.5px;margin:6px 0}
+code,pre{font-family:var(--mono);font-size:.92em}
+pre{background:var(--term);color:var(--term-ink);padding:16px 18px;border-radius:12px;overflow-x:auto}
+table{border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid var(--rule);padding:6px 10px;text-align:left}
+footer{border-top:1px solid var(--rule);padding:40px 0 60px;color:var(--muted);font-size:14px}
+footer .cols{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between}
+footer ul{list-style:none;margin:8px 0 0;padding:0;line-height:2}
+footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)}
+@media (max-width:820px){.grid{grid-template-columns:1fr;gap:20px}.rail{position:static;max-height:none;border-right:0;padding:0}.rail ul{display:flex;flex-wrap:wrap;gap:4px}}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  article{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+  @keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<!-- the why line: D-192 -->
-<a class="skip" href="#main">Go to the releases</a>
-
-<header class="top">
-  <div class="wrap bar">
-    <div class="brand"><a class="mark" href="/">As-Agreed</a></div>
-    <nav aria-label="Sections">
-      <a href="/#news">What&#x27;s new</a>
-      <a href="/#story">Why</a>
-      <a href="/#how">How it works</a>
-      <a href="/#open">Free and sold</a>
-      <a href="/#research">Research</a>
-      <a href="/#roadmap">Roadmap</a>
-      <a href="/changelog/" aria-current="page">Changelog</a>
-      <a href="https://github.com/as-agreed/as-agreed">Code</a>
-      <a href="mailto:hello@bizbuilderai.com">Contact</a>
-    </nav>
-  </div>
-</header>
-
-<main id="main">
-
-<section class="band" id="why" aria-labelledby="why-h">
+<a class="skip" href="#releases">Go to the releases</a>
+<nav class="top" aria-label="Main">
   <div class="wrap">
-    <h1 id="why-h">Changelog</h1>
-    <p class="prose lede">We believe that what you agreed is what should arrive, at every hand-off. That holds between people and between agents.</p>
-    <p class="prose">Every release, newest first. Each one is public before it appears here.</p>
-    <p class="prose">Follow it: <a href="feed.xml">Atom feed</a> · <a href="https://github.com/as-agreed/as-agreed/releases.atom">GitHub releases</a></p>
-    <ul class="facts">
-      <li><b>11</b>public releases, 7 November to 2 December 2026</li>
+    <a class="logo" href="../"><b aria-hidden="true">✓</b>As-Agreed</a>
+    <ul>
+      <li class="opt"><a href="../#how">How it works</a></li>
+      <li class="opt"><a href="../#company">For teams</a></li>
+      <li class="opt"><a href="./" aria-current="page">Changelog</a></li>
+      <li class="opt"><a href="https://github.com/as-agreed/as-agreed">GitHub</a></li>
+      <li><a class="btn primary small" href="../agent/">Start free</a></li>
     </ul>
   </div>
-</section>
-
-<section class="band tint" id="releases" aria-labelledby="releases-h">
-  <div class="wrap grid">
-      <nav class="rail" aria-label="Releases">
-        <h2 class="vh" id="releases-h">Releases</h2>
+</nav>
+<main id="main">
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Changelog</p>
+    <h1>What shipped, newest first.</h1>
+    <p class="lede">We believe that what you agreed is what should arrive, at every hand-off. Each release below moves that a step. Each one is public before it appears here.</p>
+    <p class="follow">Follow it: <a href="feed.xml">Atom feed</a> · <a href="https://github.com/as-agreed/as-agreed/releases.atom">GitHub releases</a></p>
+    <ul class="facts">
+      <li><b>17</b>entries on this page</li>
+      <li><b>0.3.7</b>the newest</li>
+    </ul>
+  </div>
+</header>
+<div class="wrap grid" id="releases">
+  <nav class="rail" aria-label="Releases">
+        
         <p>December 2026</p>
         <ul>
           <li><a href="#release-0-3-7">0.3.7</a></li>
@@ -150,8 +138,9 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
           <li><a href="#release-0-0-1">0.0.1</a></li>
         </ul>
       </nav>
-    <div class="entries">
-      <article id="release-0-3-7" aria-labelledby="h-release-0-3-7">
+  <div class="list">
+    <h2 class="vh">Releases</h2>
+    <article id="release-0-3-7" aria-labelledby="h-release-0-3-7">
         <h2 id="h-release-0-3-7"><span class="ver">0.3.7</span> <span class="hl">Board opens from the first screen, and a script's input file is checked too</span></h2>
         <p class="asof"><time datetime="2026-12-04">4 December 2026</time> · <a href="#release-0-3-7" class="src">permalink</a></p>
         <p class="prose">Board opens from the first screen. One local file on your computer shows what you agreed, each step and what arrived. Before your first task, it shows the demo, named as the demo.</p>
@@ -172,7 +161,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
         </details>
         <p class="src"><a href="https://pypi.org/project/as-agreed/0.3.7/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.3.7">GitHub</a></p>
       </article>
-      <article id="release-0-3-6" aria-labelledby="h-release-0-3-6">
+    <article id="release-0-3-6" aria-labelledby="h-release-0-3-6">
         <h2 id="h-release-0-3-6"><span class="ver">0.3.6</span> <span class="hl">Switch modes before your first task, and see each break at the step that made it</span></h2>
         <p class="asof"><time datetime="2026-12-03">3 December 2026</time> · <a href="#release-0-3-6" class="src">permalink</a></p>
         <p class="prose">The mode switches before the first record. In a folder without a record, /as-agreed watch, ask or proactive or a click on the band sets the mode. /as-agreed alone is the help: the version, the mode, how to switch, and where Board and the Statement are. The slash menu and the band's idle line show them too.</p>
@@ -191,7 +180,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
         </details>
         <p class="src"><a href="https://pypi.org/project/as-agreed/0.3.6/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.3.6">GitHub</a></p>
       </article>
-      <article id="release-0-3-5" aria-labelledby="h-release-0-3-5">
+    <article id="release-0-3-5" aria-labelledby="h-release-0-3-5">
         <h2 id="h-release-0-3-5"><span class="ver">0.3.5</span> <span class="hl">Kept as agreed now means a checked result</span></h2>
         <p class="asof"><time datetime="2026-12-03">3 December 2026</time> · <a href="#release-0-3-5" class="src">permalink</a></p>
         <p class="prose">"Kept as agreed" now means a checked result. A brief that passes the agreed values on to a subagent is counted apart, as "passed on". A result written as a list of rows is checked row by row.</p>
@@ -209,7 +198,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
         </details>
         <p class="src"><a href="https://pypi.org/project/as-agreed/0.3.5/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.3.5">GitHub</a></p>
       </article>
-      <article id="release-0-3-4" aria-labelledby="h-release-0-3-4">
+    <article id="release-0-3-4" aria-labelledby="h-release-0-3-4">
         <h2 id="h-release-0-3-4"><span class="ver">0.3.4</span> <span class="hl">You confirm once, and the question is short</span></h2>
         <p class="asof"><time datetime="2026-12-03">3 December 2026</time> · <a href="#release-0-3-4" class="src">permalink</a></p>
         <p class="prose">You confirm once. The agent may start several calls at once before your confirm, for example five subagents. Claude Code then asks you at the first call. The other calls stop and wait for your answer. The agent repeats them after it. When the agent runs `as-agreed show`, it asks you too.</p>
@@ -228,7 +217,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
         </details>
         <p class="src"><a href="https://pypi.org/project/as-agreed/0.3.4/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.3.4">GitHub</a></p>
       </article>
-      <article id="release-0-3-3" aria-labelledby="h-release-0-3-3">
+    <article id="release-0-3-3" aria-labelledby="h-release-0-3-3">
         <h2 id="h-release-0-3-3"><span class="ver">0.3.3</span> <span class="hl">Claude Code shows As-Agreed before your first task</span></h2>
         <p class="asof"><time datetime="2026-12-02">2 December 2026</time> · <a href="#release-0-3-3" class="src">permalink</a></p>
         <p class="prose">In a folder without a record, Claude Code shows As-Agreed and its mode. It names the next step: give your task with its limit or date.</p>
@@ -244,7 +233,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
         </details>
         <p class="src"><a href="https://pypi.org/project/as-agreed/0.3.3/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.3.3">GitHub</a></p>
       </article>
-      <article id="release-0-3-2" aria-labelledby="h-release-0-3-2">
+    <article id="release-0-3-2" aria-labelledby="h-release-0-3-2">
         <h2 id="h-release-0-3-2"><span class="ver">0.3.2</span> <span class="hl">Confirm the terms with one Allow click</span></h2>
         <p class="asof"><time datetime="2026-12-02">2 December 2026</time> · <a href="#release-0-3-2" class="src">permalink</a></p>
         <p class="prose">You confirm the terms with one Allow click in Claude Code. While the record is not confirmed, Claude Code asks you at the agent's first checked call. It also asks when the agent runs `as-agreed show`. The question shows what `as-agreed show` prints.</p>
@@ -269,7 +258,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
         </details>
         <p class="src"><a href="https://pypi.org/project/as-agreed/0.3.2/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.3.2">GitHub</a></p>
       </article>
-      <article id="release-0-3-1" aria-labelledby="h-release-0-3-1">
+    <article id="release-0-3-1" aria-labelledby="h-release-0-3-1">
         <h2 id="h-release-0-3-1"><span class="ver">0.3.1</span> <span class="hl">You choose what happens at a break</span></h2>
         <p class="asof"><time datetime="2026-12-02">2 December 2026</time> · <a href="#release-0-3-1" class="src">permalink</a></p>
         <p class="prose">You confirm the terms once. You choose what happens when a step breaks one. At the end, you see what arrived as agreed and what was lost.</p>
@@ -288,7 +277,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
         </details>
         <p class="src"><a href="https://pypi.org/project/as-agreed/0.3.1/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.3.1">GitHub</a></p>
       </article>
-      <article id="release-0-2-3" aria-labelledby="h-release-0-2-3">
+    <article id="release-0-2-3" aria-labelledby="h-release-0-2-3">
         <h2 id="h-release-0-2-3"><span class="ver">0.2.3</span> <span class="hl">Start from a task like your own</span></h2>
         <p class="asof"><time datetime="2026-12-02">2 December 2026</time> · <a href="#release-0-2-3" class="src">permalink</a></p>
         <p class="prose">You can now write a folder with an invented invoice, refund or booking task. Each folder has a confirmed record and two planted calls. The hook stops one call with its reason. In the refund, the agent refunds 600 dollars where at most 60 was agreed. The demo now tells of an invoice the agent says is done, with no due date.</p>
@@ -305,7 +294,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
         </details>
         <p class="src"><a href="https://pypi.org/project/as-agreed/0.2.3/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.2.3">GitHub</a></p>
       </article>
-      <article id="release-0-2-2" aria-labelledby="h-release-0-2-2">
+    <article id="release-0-2-2" aria-labelledby="h-release-0-2-2">
         <h2 id="h-release-0-2-2"><span class="ver">0.2.2</span> <span class="hl">A demo you can read in 9 lines</span></h2>
         <p class="asof"><time datetime="2026-12-02">2 December 2026</time> · <a href="#release-0-2-2" class="src">permalink</a></p>
         <p class="prose">You can now read the demo in 9 lines. Its invented order agreed a payment of at most 18,400 USD, and the step gives 19,800 USD. The text tells you that As-Agreed stops the step before the payment system is called. Then it gives the file to open and the next step for Claude Code. The flag --verbose gives all the lines of 0.2.1.</p>
@@ -320,7 +309,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
         </details>
         <p class="src"><a href="https://pypi.org/project/as-agreed/0.2.2/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.2.2">GitHub</a></p>
       </article>
-      <article id="release-0-2-1" aria-labelledby="h-release-0-2-1">
+    <article id="release-0-2-1" aria-labelledby="h-release-0-2-1">
         <h2 id="h-release-0-2-1"><span class="ver">0.2.1</span> <span class="hl">The screen reads a unit glued to a figure</span></h2>
         <p class="asof"><time datetime="2026-12-01">1 December 2026</time> · <a href="#release-0-2-1" class="src">permalink</a></p>
         <p class="prose">You can now see on the receipt a changed value written as &quot;120EUR&quot; or &quot;5kg&quot;, with its file and line. The screen also reads a figure padded with spaces, zero-width characters or leading zeros. The screen still does not stop a step on its own.</p>
@@ -334,7 +323,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
         </details>
         <p class="src"><a href="https://pypi.org/project/as-agreed/0.2.1/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.2.1">GitHub</a></p>
       </article>
-      <article id="release-0-2-0" aria-labelledby="h-release-0-2-0">
+    <article id="release-0-2-0" aria-labelledby="h-release-0-2-0">
         <h2 id="h-release-0-2-0"><span class="ver">0.2.0</span> <span class="hl">A receipt for every hand-off</span></h2>
         <p class="asof"><time datetime="2026-12-01">1 December 2026</time> · <a href="#release-0-2-0" class="src">permalink</a></p>
         <p class="prose">You can now see, at each hand-off between your agents, what was owed and what arrived, with its proof. Each term can carry the proof that counts for it, and a setting: hold, ask a person, or record. The Statement page shows what was owed, what was proven and what was not. One limit: the screen does not read a unit glued to a figure, as in &quot;120EUR&quot;.</p>
@@ -356,7 +345,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
         </details>
         <p class="src"><a href="https://pypi.org/project/as-agreed/0.2.0/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.2.0">GitHub</a></p>
       </article>
-      <article id="release-0-1-3" aria-labelledby="h-release-0-1-3">
+    <article id="release-0-1-3" aria-labelledby="h-release-0-1-3">
         <h2 id="h-release-0-1-3"><span class="ver">0.1.3</span> <span class="hl">See each term in your own words, then confirm once</span></h2>
         <p class="asof"><time datetime="2026-11-24">24 November 2026</time> · <a href="#release-0-1-3" class="src">permalink</a></p>
         <p class="prose">You can now read the record your agent wrote, in your own words. It marks each term whose value does not match what you said. Until 0.1.3 you put your name in by hand, and nothing showed you a value that had moved. One limit: the hook watches your agent&#x27;s tool calls. A program that rewrites the two hashes itself is not stopped.</p>
@@ -378,7 +367,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
         </details>
         <p class="src"><a href="https://pypi.org/project/as-agreed/0.1.3/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.1.3">GitHub</a> · <a href="https://github.com/as-agreed/as-agreed/blob/v0.1.3/docs/AGENT-SETUP.md">Set up your agent</a></p>
       </article>
-      <article id="release-0-1-2" aria-labelledby="h-release-0-1-2">
+    <article id="release-0-1-2" aria-labelledby="h-release-0-1-2">
         <h2 id="h-release-0-1-2"><span class="ver">0.1.2</span> <span class="hl">A term lost in the middle of a run is held</span></h2>
         <p class="asof"><time datetime="2026-11-24">24 November 2026</time> · <a href="#release-0-1-2" class="src">permalink</a></p>
         <p class="prose">You can now see a term that a middle step changed or lost. It stays held even when a later step gives it back. Until 0.1.2 only the last check of each field was kept, so that loss passed. One limit: the hook checks each call alone. It does not hold a term that an earlier call lost.</p>
@@ -401,41 +390,41 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
         </details>
         <p class="src"><a href="https://pypi.org/project/as-agreed/0.1.2/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.1.2">GitHub</a> · <a href="https://github.com/as-agreed/as-agreed/blob/v0.1.2/docs/FIRST-RUN.md">First run</a></p>
       </article>
-      <article id="release-0-1-1" aria-labelledby="h-release-0-1-1">
+    <article id="release-0-1-1" aria-labelledby="h-release-0-1-1">
         <h2 id="h-release-0-1-1"><span class="ver">0.1.1</span></h2>
         <p class="asof"><time datetime="2026-11-23">23 November 2026</time> · <a href="#release-0-1-1" class="src">permalink</a></p>
         <p class="prose">The band and the Board for Claude Code. A quantity in number words counts as its number.</p>
         <p class="src"><a href="https://pypi.org/project/as-agreed/0.1.1/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.1.1">GitHub</a></p>
       </article>
-      <article id="release-0-1-0" aria-labelledby="h-release-0-1-0">
+    <article id="release-0-1-0" aria-labelledby="h-release-0-1-0">
         <h2 id="h-release-0-1-0"><span class="ver">0.1.0</span></h2>
         <p class="asof"><time datetime="2026-11-18">18 November 2026</time> · <a href="#release-0-1-0" class="src">permalink</a></p>
         <p class="prose">Each step can say which agreed terms it must carry. A must term that is missing stops the step, by code. A plugin for Claude Code.</p>
         <p class="src"><a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.1.0">GitHub</a> · <a href="https://pypi.org/project/as-agreed/0.1.0/">PyPI</a></p>
       </article>
-      <article id="release-0-0-2-and-0-0-3" aria-labelledby="h-release-0-0-2-and-0-0-3">
+    <article id="release-0-0-2-and-0-0-3" aria-labelledby="h-release-0-0-2-and-0-0-3">
         <h2 id="h-release-0-0-2-and-0-0-3"><span class="ver">0.0.2 and 0.0.3</span></h2>
         <p class="asof"><time datetime="2026-11-10">10 November 2026</time> · <a href="#release-0-0-2-and-0-0-3" class="src">permalink</a></p>
         <p class="prose">Importers for Langfuse traces, LangSmith runs and OpenTelemetry spans.</p>
         <p class="src"><a href="https://pypi.org/project/as-agreed/0.0.3/">PyPI 0.0.3</a> · <a href="https://pypi.org/project/as-agreed/0.0.2/">PyPI 0.0.2</a></p>
       </article>
-      <article id="release-0-0-1" aria-labelledby="h-release-0-0-1">
+    <article id="release-0-0-1" aria-labelledby="h-release-0-0-1">
         <h2 id="h-release-0-0-1"><span class="ver">0.0.1</span></h2>
         <p class="asof"><time datetime="2026-11-07">7 November 2026</time> · <a href="#release-0-0-1" class="src">permalink</a></p>
         <p class="prose">The first public release: the check of declared fields at each hand-off, and the hold on must terms.</p>
         <p class="src"><a href="https://pypi.org/project/as-agreed/0.0.1/">PyPI</a></p>
       </article>
-    </div>
   </div>
-</section>
-
+</div>
 </main>
-
-<footer class="foot">
-  <div class="wrap">
-    <p>As-Agreed is open source under the Apache-2.0 licence. Contact: <a href="mailto:hello@bizbuilderai.com">hello@bizbuilderai.com</a>.</p>
-    <p>As of 2026-11-07, this file gets no data from other computers on the network. As of 2026-11-07, the library also sends no data: the record is a file on your disk.</p>
+<footer>
+  <div class="wrap cols">
+    <div><a class="logo" href="../"><b aria-hidden="true">✓</b>As-Agreed</a><p>Open source under the Apache-2.0 licence.</p></div>
+    <div><strong>Product</strong><ul><li><a href="../agent/">Guide</a></li><li><a href="../changelog/">Changelog</a></li><li><a href="../why/">Why</a></li></ul></div>
+    <div><strong>Code</strong><ul><li><a href="https://github.com/as-agreed/as-agreed">GitHub</a></li><li><a href="https://github.com/as-agreed/as-agreed/issues">Issues</a></li></ul></div>
+    <div><strong>Contact</strong><ul><li><a href="mailto:hello@bizbuilderai.com">hello@bizbuilderai.com</a></li></ul></div>
   </div>
+  <div class="wrap"><p style="margin-top:28px">This page loads nothing from other computers. As of 2026-12-03, the plugin and the library send no data: the record is a file on your disk.</p></div>
 </footer>
 </body>
 </html>
