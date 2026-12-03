@@ -236,7 +236,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
 <h2>Choose what the hook does</h2>
 <p>Each record has one of three modes:</p>
 <ul><li>Watch, the default: the hook stops nothing. The band counts each break, and the Board shows it.</li><li>Proactive: the hook stops the step, gives the reason and asks the agent to redo it. After 2 stopped tries of the same step, Claude Code asks you.</li><li>Ask me: Claude Code asks you at each break. Allow lets the change through. Deny keeps the term.</li></ul>
-<p>Type <code>/as-agreed watch</code>, <code>/as-agreed ask</code> or <code>/as-agreed proactive</code> in Claude Code to switch. <code>/as-agreed</code> alone shows the mode and the three choices. A click on the mode in the band moves to the next mode. Only you change the mode: the hook stops your agent if it tries.</p>
+<p>Watch is on by default. Switch after your first record. Type <code>/as-agreed watch</code>, <code>/as-agreed ask</code> or <code>/as-agreed proactive</code> in Claude Code, or click the mode in the band. As of 2026-12-03, they answer "no record found" before the first record. In plugin 0.3.5, <code>/as-agreed</code> alone prints no help. Only you change the mode: the hook stops your agent if it tries.</p>
 </div>
 <div id="examples">
 <h2 id="tasks">Three example tasks</h2>

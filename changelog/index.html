@@ -128,6 +128,10 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
         <h2 class="vh" id="releases-h">Releases</h2>
         <p>December 2026</p>
         <ul>
+          <li><a href="#release-0-3-5">0.3.5</a></li>
+          <li><a href="#release-0-3-4">0.3.4</a></li>
+          <li><a href="#release-0-3-3">0.3.3</a></li>
+          <li><a href="#release-0-3-2">0.3.2</a></li>
           <li><a href="#release-0-3-1">0.3.1</a></li>
           <li><a href="#release-0-2-3">0.2.3</a></li>
           <li><a href="#release-0-2-2">0.2.2</a></li>
@@ -145,6 +149,84 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
         </ul>
       </nav>
     <div class="entries">
+      <article id="release-0-3-5" aria-labelledby="h-release-0-3-5">
+        <h2 id="h-release-0-3-5"><span class="ver">0.3.5</span> <span class="hl">Kept as agreed now means a checked result</span></h2>
+        <p class="asof"><time datetime="2026-12-03">3 December 2026</time> · <a href="#release-0-3-5" class="src">permalink</a></p>
+        <p class="prose">"Kept as agreed" now means a checked result. A brief that passes the agreed values on to a subagent is counted apart, as "passed on". A result written as a list of rows is checked row by row.</p>
+        <details class="eng">
+          <summary>For the engineer</summary>
+          <ul>
+            <li>What you approve is kept by code, on this machine, outside the project folder. The confirm question lists each item you approved that holds a number, a date, a limit or a must word. It lists the ones that no term of the record holds.</li>
+            <li>A drafted record reaches the confirm. Where code can fill in a missing proof route, it does, and the confirm shows it. `as-agreed show` names each term that is not secured and the field to add.</li>
+            <li>No dead end after Allow. The record or the binding may change after your confirm. Then the next call asks you again, with what changed shown first. Every call is asked until you answer. Deny keeps the stop. Receipts and the Statement say "kept" only for a checked result, as the band does.</li>
+            <li>Known limit: a term due at the end is checked at the end. To have it checked at a step, name the step that owes it.</li>
+            <li>Known limit: a step may not hand over the proof of a criterion. Then the criterion reads short.</li>
+            <li>Known limit: the agent can write to your file of approved words too. So an item listed as your answer on the confirm does not prove you said it. The list only shows; it decides nothing.</li>
+            <li>Known limit: on the confirm question, Claude Code may offer "Yes, and don't ask again" for a tool. As of 2026-12-03, we have not checked if that choice skips a later question for this tool. Until then, pick "Yes".</li>
+          </ul>
+        </details>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.3.5/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.3.5">GitHub</a></p>
+      </article>
+      <article id="release-0-3-4" aria-labelledby="h-release-0-3-4">
+        <h2 id="h-release-0-3-4"><span class="ver">0.3.4</span> <span class="hl">You confirm once, and the question is short</span></h2>
+        <p class="asof"><time datetime="2026-12-03">3 December 2026</time> · <a href="#release-0-3-4" class="src">permalink</a></p>
+        <p class="prose">You confirm once. The agent may start several calls at once before your confirm, for example five subagents. Claude Code then asks you at the first call. The other calls stop and wait for your answer. The agent repeats them after it. When the agent runs `as-agreed show`, it asks you too.</p>
+        <details class="eng">
+          <summary>For the engineer</summary>
+          <ul>
+            <li>The confirm question is short. It names the folder. Then it gives each term in one line: its value, the step that owes it, and how it is proven. Then come the marks, in plain words. The order comes last, cut short. `as-agreed show` prints it whole.</li>
+            <li>Board opens before the first checked call. The page says that no term was checked yet.</li>
+            <li>Words in another language than the record's values are not marked as different. The code still compares their digits, and dates written as 2026-12-10. `as-agreed show` names each term it did not compare. You read those yourself.</li>
+            <li>Known limit: a term due at the end is checked at the end. To have it checked at a step, name the step that owes it.</li>
+            <li>Known limit: a step may not hand over the proof of a criterion. Then the criterion reads short. In Ask me or Proactive, a step that takes effect then asks you.</li>
+            <li>Known limit: one question for several calls works when they reach the hook within 30 seconds of each other. A later call asks you again.</li>
+            <li>Known limit: board before the first checked call was tested without the live app.</li>
+            <li>Known limit: on the confirm question, Claude Code may offer "Yes, and don't ask again" for a tool. As of 2026-12-03, we have not checked if that choice skips a later question for this tool. Until then, pick "Yes".</li>
+          </ul>
+        </details>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.3.4/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.3.4">GitHub</a></p>
+      </article>
+      <article id="release-0-3-3" aria-labelledby="h-release-0-3-3">
+        <h2 id="h-release-0-3-3"><span class="ver">0.3.3</span> <span class="hl">Claude Code shows As-Agreed before your first task</span></h2>
+        <p class="asof"><time datetime="2026-12-02">2 December 2026</time> · <a href="#release-0-3-3" class="src">permalink</a></p>
+        <p class="prose">In a folder without a record, Claude Code shows As-Agreed and its mode. It names the next step: give your task with its limit or date.</p>
+        <details class="eng">
+          <summary>For the engineer</summary>
+          <ul>
+            <li>With a record, it shows the same as in 0.3.2.</li>
+            <li>Each prompt asks the agent to draft the record before the work, if your order has must terms. This holds when other skills load first. The ask stops once you confirm the record. The hook does not read your prompt.</li>
+            <li>When a term is not clear, the agent asks you in Claude Code's question box. You click an answer or write your own. It asks at most 4 questions at a time, the most important first.</li>
+            <li>Known limit: a term due at the end is checked at the end. To have it checked at a step, name the step that owes it.</li>
+            <li>Known limit: a step may not hand over the proof of a criterion. Then the criterion reads short. In Ask me or Proactive, a step that takes effect then asks you.</li>
+          </ul>
+        </details>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.3.3/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.3.3">GitHub</a></p>
+      </article>
+      <article id="release-0-3-2" aria-labelledby="h-release-0-3-2">
+        <h2 id="h-release-0-3-2"><span class="ver">0.3.2</span> <span class="hl">Confirm the terms with one Allow click</span></h2>
+        <p class="asof"><time datetime="2026-12-02">2 December 2026</time> · <a href="#release-0-3-2" class="src">permalink</a></p>
+        <p class="prose">You confirm the terms with one Allow click in Claude Code. While the record is not confirmed, Claude Code asks you at the agent's first checked call. It also asks when the agent runs `as-agreed show`. The question shows what `as-agreed show` prints.</p>
+        <details class="eng">
+          <summary>For the engineer</summary>
+          <ul>
+            <li>Allow writes the confirm after that same call ran. The record and the binding must still be what you were shown. Deny writes nothing, and the call does not run.</li>
+            <li>`as-agreed confirm` in your own terminal works as before. The agent still cannot confirm.</li>
+            <li>Confirm refuses a MUST or MUST_NOT term with no proof route or no due step. It names what each term lacks. Confirm run again on the same record keeps the first confirm.</li>
+            <li>The hook reads the text a checked step leaves. A line that states another value for a term is shown on that step's receipt.</li>
+            <li>The hook grades the proof that a step hands over. The grade is shown on the receipt.</li>
+            <li>Watch is the default mode, and it stops nothing. The Statement uses the mode of the record.</li>
+            <li>Each checked hand-off writes one line on the receipt. A delivery that cannot be read writes its terms as not checked, with the reason.</li>
+            <li>A list of records is compared item by item. A record with its keys in another order is not a change.</li>
+            <li>A hand-off to a subagent is checked when its prompt is in plain words. End the prompt with a `json` block that holds the key of each term. A prompt with no block runs, and its terms read not proven.</li>
+            <li>A step for the tool `Task` also checks the tool `Agent`. Claude Code now uses the name `Agent`.</li>
+            <li>`as-agreed show` says "step 1", not "the step step 1".</li>
+            <li>The plugin now runs the hook after each tool call, too. In a project with a record, this is where the confirm is written. It writes nothing else.</li>
+            <li>Known limit: a term due at the end is checked at the end. To have it checked at a step, name the step that owes it.</li>
+            <li>Known limit: a step may not hand over the proof of a criterion. Then the criterion reads short. In Ask me or Proactive, a step that takes effect then asks you.</li>
+          </ul>
+        </details>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.3.2/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.3.2">GitHub</a></p>
+      </article>
       <article id="release-0-3-1" aria-labelledby="h-release-0-3-1">
         <h2 id="h-release-0-3-1"><span class="ver">0.3.1</span> <span class="hl">You choose what happens at a break</span></h2>
         <p class="asof"><time datetime="2026-12-02">2 December 2026</time> · <a href="#release-0-3-1" class="src">permalink</a></p>

@@ -5,9 +5,37 @@
   <id>https://asagreed.dev/changelog/</id>
   <link rel="self" type="application/atom+xml" href="https://asagreed.dev/changelog/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://asagreed.dev/changelog/"/>
-  <updated>2026-12-02T00:00:00Z</updated>
+  <updated>2026-12-03T00:00:00Z</updated>
   <author><name>As-Agreed</name></author>
   <rights>Apache-2.0</rights>
+  <entry>
+    <id>https://asagreed.dev/changelog/#release-0-3-5</id>
+    <title>0.3.5 — Kept as agreed now means a checked result</title>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://asagreed.dev/changelog/#release-0-3-5"/>
+    <summary type="text">"Kept as agreed" now means a checked result. A brief that passes the agreed values on to a subagent is counted apart, as "passed on". A result written as a list of rows is checked row by row.</summary>
+  </entry>
+  <entry>
+    <id>https://asagreed.dev/changelog/#release-0-3-4</id>
+    <title>0.3.4 — You confirm once, and the question is short</title>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://asagreed.dev/changelog/#release-0-3-4"/>
+    <summary type="text">You confirm once. The agent may start several calls at once before your confirm, for example five subagents. Claude Code then asks you at the first call. The other calls stop and wait for your answer. The agent repeats them after it. When the agent runs as-agreed show, it asks you too.</summary>
+  </entry>
+  <entry>
+    <id>https://asagreed.dev/changelog/#release-0-3-3</id>
+    <title>0.3.3 — Claude Code shows As-Agreed before your first task</title>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://asagreed.dev/changelog/#release-0-3-3"/>
+    <summary type="text">In a folder without a record, Claude Code shows As-Agreed and its mode. It names the next step: give your task with its limit or date.</summary>
+  </entry>
+  <entry>
+    <id>https://asagreed.dev/changelog/#release-0-3-2</id>
+    <title>0.3.2 — Confirm the terms with one Allow click</title>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://asagreed.dev/changelog/#release-0-3-2"/>
+    <summary type="text">You confirm the terms with one Allow click in Claude Code. While the record is not confirmed, Claude Code asks you at the agent's first checked call. It also asks when the agent runs as-agreed show. The question shows what as-agreed show prints.</summary>
+  </entry>
   <entry>
     <id>https://asagreed.dev/changelog/#release-0-3-1</id>
     <title>0.3.1 — You choose what happens at a break</title>

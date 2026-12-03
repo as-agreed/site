@@ -254,11 +254,31 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
     <h2 id="news-h">What's new</h2>
     <p class="prose">What we shipped and what we tested, newest first.</p>
     <ul class="facts">
-      <li><b>11</b>public releases, 7 November to 2 December 2026</li>
+      <li><b>16</b>public releases, 7 November to 3 December 2026</li>
       <li><b>12 of 12</b>claims about 0.1.0 held, done as a new user on a fresh install</li>
       <li><b>3</b>trace formats it reads: Langfuse, LangSmith, OpenTelemetry</li>
     </ul>
     <ol class="news">
+      <li><time datetime="2026-12-03">2026-12-03</time><span class="kind">Release</span>
+        <h3>0.3.5 is on PyPI: kept as agreed now means a checked result</h3>
+        <p>"Kept as agreed" now means a checked result. A brief that passes the agreed values on to a subagent is counted apart, as "passed on". A result written as a list of rows is checked row by row.</p>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.3.5/">PyPI 0.3.5</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.3.5">GitHub</a></p></li>
+      <li><time datetime="2026-12-03">2026-12-03</time><span class="kind">Release</span>
+        <h3>0.3.4 is on PyPI: you confirm once, and the question is short</h3>
+        <p>You confirm once. The agent may start several calls at once before your confirm, for example five subagents. Claude Code then asks you at the first call. The other calls stop and wait for your answer. The agent repeats them after it. When the agent runs as-agreed show, it asks you too.</p>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.3.4/">PyPI 0.3.4</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.3.4">GitHub</a></p></li>
+      <li><time datetime="2026-12-02">2026-12-02</time><span class="kind">Release</span>
+        <h3>0.3.3 is on PyPI: claude Code shows As-Agreed before your first task</h3>
+        <p>In a folder without a record, Claude Code shows As-Agreed and its mode. It names the next step: give your task with its limit or date.</p>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.3.3/">PyPI 0.3.3</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.3.3">GitHub</a></p></li>
+      <li><time datetime="2026-12-02">2026-12-02</time><span class="kind">Release</span>
+        <h3>0.3.2 is on PyPI: confirm the terms with one Allow click</h3>
+        <p>You confirm the terms with one Allow click in Claude Code. While the record is not confirmed, Claude Code asks you at the agent's first checked call. It also asks when the agent runs as-agreed show. The question shows what as-agreed show prints.</p>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.3.2/">PyPI 0.3.2</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.3.2">GitHub</a></p></li>
+      <li><time datetime="2026-12-02">2026-12-02</time><span class="kind">Release</span>
+        <h3>0.3.1 is on PyPI: you choose what happens at a break</h3>
+        <p>You confirm the terms once. You choose what happens when a step breaks one. At the end, you see what arrived as agreed and what was lost.</p>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.3.1/">PyPI 0.3.1</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.3.1">GitHub</a></p></li>
       <li><time datetime="2026-12-02">2026-12-02</time><span class="kind">Release</span>
         <h3>0.2.3 is on PyPI: start from a task like your own</h3>
         <p>The command as-agreed example refund writes a folder with an invented refund task. It holds a confirmed record and two planted calls. At most 60 dollars was agreed, and one call refunds 600. The hook stops that call with its reason, and lets the other go ahead. The same works for an invoice and a booking.</p>
