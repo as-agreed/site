@@ -189,6 +189,11 @@ details p{color:var(--muted)}
 @media (max-width:900px){.doors{grid-template-columns:1fr}}
 
 pre{background:var(--term);color:var(--term-ink);font:15px/1.7 var(--mono);padding:22px 24px;border-radius:16px;overflow-x:auto;margin:0}
+.founder{max-width:760px;margin:0 auto;background:var(--sheet);border:1px solid var(--rule);border-radius:28px;padding:clamp(28px,5vw,56px);box-shadow:0 30px 60px -40px rgba(20,22,40,.35)}
+.founder blockquote{margin:0;font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.45;letter-spacing:-.01em}
+.founder blockquote p{margin:0 0 .6em}
+.founder .by{margin:22px 0 0;color:var(--muted);font-size:16px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.founder .by b{color:var(--ink)}
 .closing{padding:clamp(90px,14vw,170px) 0;text-align:center}
 
 footer{border-top:1px solid var(--rule);padding:40px 0 60px;color:var(--muted);font-size:14px}
@@ -283,6 +288,19 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
       <li><div class="yr">2026</div><div class="who">As-Agreed</div><p>Each step of an agent pipeline is checked against what was agreed.</p></li>
     </ol>
     <p class="center" style="margin-top:40px"><a href="why/#story">The full story, with its sources →</a></p>
+  </div>
+</section>
+
+<section id="founder" aria-label="Why I built it">
+  <div class="wrap">
+    <figure class="founder reveal" style="margin:0 auto">
+      <p class="eyebrow">Why I built it</p>
+      <blockquote>
+        <p>For 15 years as a COO, I checked the results of work we had agreed with someone. Then I checked them again.</p>
+        <p>I built As-Agreed so that I can stop rechecking, whether the work comes from people or from agents. What we agreed is what arrives, and if it does not, I see the step where it changed.</p>
+      </blockquote>
+      <figcaption class="by"><span><b>Yuri Motin</b>, founder</span><a href="https://www.linkedin.com/in/yurimotin/">LinkedIn</a><a href="https://x.com/YuriMotin/">X</a></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -482,7 +500,7 @@ as-agreed demo --no-retry</pre>
     <div><a class="logo" href="./"><b aria-hidden="true">✓</b>As-Agreed</a><p>Open source under the Apache-2.0 licence.</p></div>
     <div><strong>Product</strong><ul><li><a href="agent/">Guide</a></li><li><a href="changelog/">Changelog</a></li><li><a href="why/">Why</a></li></ul></div>
     <div><strong>Code</strong><ul><li><a href="https://github.com/as-agreed/as-agreed">GitHub</a></li><li><a href="https://github.com/as-agreed/as-agreed/issues">Issues</a></li></ul></div>
-    <div><strong>Contact</strong><ul><li><a href="mailto:hello@bizbuilderai.com">hello@bizbuilderai.com</a></li></ul></div>
+    <div><strong>Contact</strong><ul><li><a href="mailto:hello@bizbuilderai.com">hello@bizbuilderai.com</a></li><li><a href="https://www.linkedin.com/in/yurimotin/">Yuri Motin on LinkedIn</a></li><li><a href="https://x.com/YuriMotin/">Yuri Motin on X</a></li></ul></div>
   </div>
   <div class="wrap"><p style="margin-top:28px">This page loads nothing from other computers. As of 2026-12-03, the plugin and the library send no data: the record is a file on your disk.</p></div>
 </footer>
