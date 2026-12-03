@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>More: Try As-Agreed with your agent</title>
+<meta name="description" content="Four steps to check the work of your own coding agent against what you agreed.">
+<style>
+:root{
+  --paper:#F5F7FB; --sheet:#FFFFFF; --ink:#1B2033; --muted:#545B73; --rule:#D6DBE7;
+  --carbon:#2D3A8C; --on-carbon:#FFFFFF; --danger:#B42318; --absent:#8A5A00; --ok:#2F6B4F;
+  --hedge:#FBEFD5; --code-bg:#1B2033; --code-ink:#E7E9F3; --code-dim:#9AA2BD;
+  --code-danger:#FF9B8E; --code-absent:#F2C26B;
+  --serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#141933; --sheet:#1C2244; --ink:#E7E9F3; --muted:#A3AAC4; --rule:#2E365C;
+    --carbon:#AEB8FF; --on-carbon:#141933; --danger:#FF8F80; --absent:#EDBB5F; --ok:#86D9AE;
+    --hedge:#3A3524; --code-bg:#0D1026; --code-ink:#E7E9F3; --code-dim:#8F97B3;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.62 var(--serif);font-kerning:normal;font-variant-numeric:oldstyle-nums}
+@media (min-width:48rem){body{font-size:1.125rem}}
+a{color:var(--carbon);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--absent);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0 0 1rem}
+p:last-child{margin-bottom:0}
+time{white-space:nowrap}
+code,pre{font-family:var(--mono)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:1rem;top:-3rem;background:var(--carbon);color:var(--on-carbon);padding:.5rem .8rem;z-index:2}
+.skip:focus{top:.5rem}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1rem}
+@media (min-width:48rem){.wrap{padding:0 2rem}}
+.prose{max-width:40rem}
+
+/* header */
+.top{padding:1rem 0}
+.bar{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem 1.5rem}
+.brand{display:flex;align-items:baseline;gap:.6rem;margin-right:auto}
+.mark{font-size:1.2rem;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.005em}
+.mark::before{content:"";display:inline-block;width:.6em;height:.6em;border:.14em solid var(--carbon);border-radius:.12em;margin-right:.4em;vertical-align:-.02em}
+.by{color:var(--muted);font-size:.9rem}
+.top nav{display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;font-size:.95rem}
+.top nav a{color:var(--ink);text-decoration:none}
+.top nav a:hover{color:var(--carbon);text-decoration:underline}
+
+/* hero */
+.hero{padding:2rem 0 3.25rem}
+.hero-grid{display:grid;gap:2.5rem}
+@media (min-width:60rem){.hero{padding:3.5rem 0 4.5rem}.hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:4rem;align-items:start}}
+h1{font-size:clamp(2rem,1.25rem + 3.4vw,3.3rem);line-height:1.07;letter-spacing:-.012em;margin-bottom:1.25rem}
+.due{font-size:1.125em;max-width:36rem;margin-bottom:.75rem}
+.elide{color:var(--muted);line-height:1}
+.lede{font-size:1.125em;max-width:36rem}
+.multi{max-width:36rem}
+.problems{max-width:36rem;padding-left:1.2rem;margin:0 0 1rem}.problems li{margin:0 0 .5rem}.scope{max-width:36rem}
+.now{color:var(--muted);max-width:36rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.btn{display:inline-block;padding:.65rem 1.15rem;border:2px solid var(--carbon);border-radius:6px;color:var(--carbon);font-weight:700;text-decoration:none;line-height:1.3}
+.btn:hover{background:var(--sheet)}
+.btn.primary{background:var(--carbon);color:var(--on-carbon)}
+.btn.primary:hover{filter:brightness(1.12)}
+
+/* the slips */
+.slips{margin:0}
+.slips ol{list-style:none;margin:0;padding:0}
+.slip{position:relative;background:var(--sheet);border:1px solid var(--rule);border-radius:3px;padding:.9rem 1.05rem 1rem;font-size:.95rem;line-height:1.5;box-shadow:0 1px 0 var(--rule),0 2px 0 var(--sheet),0 3px 0 var(--rule)}
+.slip+.slip{margin-top:1.6rem}
+.slip+.slip::before{content:"";position:absolute;left:1.6rem;top:-1.6rem;height:1.6rem;border-left:2px dotted var(--muted)}
+@media (min-width:36rem){.slip:nth-child(2){margin-left:1.25rem}.slip:nth-child(3){margin-left:2.5rem}}
+.slip-h{display:flex;justify-content:space-between;gap:1rem;color:var(--muted);font-size:.85rem;margin-bottom:.45rem}
+.verdict{font-family:var(--mono);font-size:.78rem;white-space:nowrap}
+.verdict.pass{color:var(--ok)}
+.verdict.fail{color:var(--danger);font-weight:700}
+.slip p{margin-bottom:.45rem}
+.field{display:inline-block;min-width:5.6rem;font-family:var(--mono);font-size:.82em;color:var(--muted)}
+.slip p:last-child{margin-bottom:0}
+.tag{font-family:var(--mono);font-size:.85em;color:var(--carbon);font-weight:700}
+.flag{display:inline-block;font-family:var(--mono);font-size:.74rem;line-height:1.35;padding:.05rem .4rem;border:1px solid currentColor;border-radius:3px;margin:.2rem 0 0;white-space:normal}
+.flag.danger{color:var(--danger)}
+.flag.absent{color:var(--absent)}
+.ghost{border:1px dashed var(--absent);border-radius:3px;padding:.35rem .5rem;color:var(--muted)}
+.ghost s{text-decoration-color:var(--absent)}
+.stamp{display:inline-block;margin-top:.6rem!important;padding:.2rem .6rem;border:3px double var(--danger);border-radius:4px;color:var(--danger);font-weight:700;font-size:1.05rem;letter-spacing:.01em;transform:rotate(-4deg);transform-origin:left center}
+.slips figcaption{color:var(--muted);font-size:.875rem;line-height:1.5;margin-top:1.1rem;max-width:34rem}
+
+/* sections */
+section.band{padding:3rem 0}
+@media (min-width:48rem){section.band{padding:4.25rem 0}}
+h2{font-size:clamp(1.5rem,1.15rem + 1.3vw,2.05rem);letter-spacing:-.006em;margin-bottom:1rem}
+h3{font-size:1.15rem;margin-bottom:.45rem}
+.tint{background:var(--sheet);border-block:1px solid var(--rule)}
+
+/* what exists today */
+.asof{color:var(--muted)}
+.dates{margin:1.75rem 0 0;display:grid;gap:1.25rem}
+.dates>div{display:grid;gap:.2rem}
+@media (min-width:44rem){.dates>div{grid-template-columns:11rem minmax(0,40rem);gap:1.5rem}}
+.dates h3{font-size:1em;margin:0;font-variant-numeric:lining-nums tabular-nums}
+.dates p{margin:0 0 .5rem}
+
+/* how */
+.steps{list-style:none;margin:1.75rem 0 0;padding:0;display:grid;gap:2rem;counter-reset:step}
+@media (min-width:60rem){.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:2.75rem}}
+.steps li{counter-increment:step}
+.steps li::before{content:counter(step);display:block;font-size:2.4rem;line-height:1;font-weight:700;color:var(--carbon);font-variant-numeric:lining-nums;margin-bottom:.6rem}
+
+
+/* open and sold */
+.cols{display:grid;gap:2.25rem;margin-top:2rem}
+@media (min-width:52rem){.cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}.cols article+article{border-left:1px solid var(--rule);padding-left:2.5rem}.cols article:first-child{padding-right:2.5rem}}
+.who{color:var(--muted)}
+.cols ul{margin:0 0 1rem;padding-left:1.15rem}
+.cols li{margin-bottom:.4rem}
+
+/* who */
+.who-list{list-style:none;margin:1.5rem 0 0;padding:0;max-width:44rem}
+.who-list li{padding:.85rem 0;border-top:1px solid var(--rule)}
+.who-list li:last-child{border-bottom:1px solid var(--rule)}
+
+/* closing */
+.cta{background:var(--carbon);color:var(--on-carbon)}
+.cta h2{color:var(--on-carbon)}
+.cta a{color:var(--on-carbon)}
+.cta .btn{border-color:var(--on-carbon);color:var(--on-carbon)}
+.cta .btn:hover{background:transparent;text-decoration:underline}
+.cta .btn.primary{background:var(--on-carbon);color:var(--carbon)}
+.cta :focus-visible{outline-color:var(--on-carbon)}
+
+/* footer */
+.foot{padding:2rem 0 2.5rem;color:var(--muted);font-size:.9rem}
+.foot p{max-width:44rem;margin-bottom:.5rem}
+
+/* the story band (2026-11-15): a horizontal line of points, one panel below; radio inputs, no script */
+.story{border-top:1px solid var(--rule)}
+.tl{margin:2rem 0 2.75rem}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(8.75rem,1fr);gap:.75rem;overflow-x:auto;padding:.25rem .25rem .75rem;scroll-snap-type:x proximity}
+.mk{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;padding:.75rem .7rem .9rem;border-radius:6px;cursor:pointer;scroll-snap-align:start;font-size:.875rem;line-height:1.4}
+.mk::before{content:"";position:absolute;left:0;right:-.75rem;top:2.5rem;border-top:2px solid var(--rule)}
+.mk:first-child::before{left:.7rem}
+.mk:last-child::before{right:auto;width:2.5rem}
+.face{position:relative;width:3.5rem;height:3.5rem;border-radius:50%;object-fit:cover;background:var(--paper);border:1px solid var(--rule);margin-bottom:.5rem;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted)}
+@media (prefers-color-scheme:dark){img.face{filter:invert(1)}}
+.mark-face{border:.3rem solid var(--carbon);border-radius:.55rem}
+.yr{font-weight:700;color:var(--carbon);font-variant-numeric:lining-nums tabular-nums;font-size:1rem}
+.pt-who{font-weight:700}
+.hl{color:var(--muted)}
+.ours .pt-who{color:var(--carbon)}
+.mk:hover{background:var(--sheet)}
+.mk:has(input:checked){background:var(--sheet);box-shadow:inset 0 -3px 0 var(--carbon)}
+.mk:has(input:checked) .hl{color:var(--ink)}
+.mk:has(input:checked) .face{border:2px solid var(--carbon)}
+.mk:has(input:focus-visible){outline:3px solid var(--absent);outline-offset:2px}
+.pn{max-width:46rem;margin:.75rem 0 0;padding:1.25rem 1.4rem;background:var(--sheet);border:1px solid var(--rule);border-radius:6px}
+.pn p{margin-bottom:.65rem}
+.tl:has(input:checked) .pn{display:none}
+#story:has(#pt-1932:checked) #pn-1932,#story:has(#pt-1945:checked) #pn-1945,#story:has(#pt-1948:checked) #pn-1948,#story:has(#pt-1956:checked) #pn-1956,#story:has(#pt-1963:checked) #pn-1963,#story:has(#pt-2016:checked) #pn-2016,#story:has(#pt-2026:checked) #pn-2026{display:block}
+.src{color:var(--muted);font-size:.9rem}
+.shipped{margin-top:.5rem}
+.ship{list-style:none;margin:1rem 0 0;padding:1.1rem 0 0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(12rem,1fr);gap:1.5rem;overflow-x:auto;border-top:2px solid var(--rule)}
+.ship li{position:relative}
+.ship li::before{content:"";position:absolute;top:calc(-1.1rem - 7px);left:0;width:12px;height:12px;border-radius:50%;background:var(--carbon)}
+.ship time{display:block;font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+.releases{list-style:none;margin:1rem 0 0;padding:0}.releases li{margin:0 0 .8rem}.releases time{font-weight:700;margin-right:.6rem;font-variant-numeric:lining-nums tabular-nums}
+/*news*/.facts{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}.facts li{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem}.facts b{display:block;font-size:1.9rem;line-height:1.1;color:var(--carbon);font-variant-numeric:lining-nums tabular-nums}.news{list-style:none;margin:2rem 0 0;padding:0 0 0 1.4rem;border-left:2px solid var(--rule);max-width:44rem}.news li{position:relative;margin:0 0 1.6rem}.news li::before{content:"";position:absolute;left:calc(-1.4rem - 7px);top:.35rem;width:12px;height:12px;border-radius:50%;background:var(--carbon)}.news time{font-weight:700;font-variant-numeric:lining-nums tabular-nums;margin-right:.6rem}.news .kind{font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}.news h3{margin:.3rem 0 .3rem}.news p{margin:0 0 .3rem}/*/news*/
+
+.guide{padding:2rem 0 3rem}
+.guide h1{font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:1rem}
+.guide h2{font-size:1.5rem;margin:2.25rem 0 .75rem}
+.guide p,.guide ul{margin:0 0 .9rem}
+.guide ul{padding-left:1.3rem}
+.guide pre{background:var(--code-bg);color:var(--code-ink);padding:1rem 1.1rem;border-radius:6px;overflow:auto;font-size:.85rem;line-height:1.5;margin:0 0 1rem}
+.guide pre.prompt{white-space:pre-wrap;max-height:34rem}
+.guide code{font-size:.9em}
+.guide table{border-collapse:collapse;width:100%;margin:0 0 1.2rem;font-size:.95rem}
+.guide th,.guide td{border:1px solid var(--rule);padding:.45rem .6rem;text-align:left;vertical-align:top}
+.guide th{background:var(--sheet)}
+.guide button.btn{font:inherit;cursor:pointer;background:var(--paper);margin:0 0 .75rem}
+.guide p.where{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;margin:0 0 .3rem;opacity:.75}
+.guide details{border-top:1px solid var(--rule);padding:.6rem 0}
+.guide details summary{cursor:pointer;font-weight:600}
+.tryit ol{padding-left:1.3rem;margin:.75rem 0 1.1rem}
+.guide blockquote{border-left:4px solid var(--rule);margin:0 0 1rem;padding:.4rem 0 .4rem 1rem;background:var(--sheet)}
+.guide blockquote p{margin:0}
+.guide h3{font-size:1.15rem;margin:1.75rem 0 .5rem;scroll-margin-top:1rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Go to the text</a>
+<header class="top"><div class="wrap bar"><div class="brand"><a class="mark" href="../../">As-Agreed</a></div>
+<nav aria-label="Page"><a href="../">Back to the guide</a></nav></div></header>
+<main id="main"><div class="wrap guide"><div class="prose" style="max-width:46rem">
+<h1>More, when you need it</h1>
+<p>Moved here from <a href="../">the guide</a>, which has the four steps and the full prompt.</p>
+<details><summary>See a stop first, 1 minute (optional)</summary>
+<p>An invented order says: pay at most 18,400 dollars. The agent's step asks for 19,800. As-Agreed stops the step before the payment system is called.</p>
+<p>The demo then runs a scripted retry that asks for 18,400, and the payment runs once. You do not need this for steps 1 to 4.</p>
+<p class="where">In a terminal</p>
+<pre data-run="terminal">python3 -m venv as-agreed-demo
+. as-agreed-demo/bin/activate
+python3 -m pip install as-agreed
+python3 -m as_agreed demo</pre>
+<p>It prints about 35 lines. The line with <code>WIDENED</code> is the stop. The line that starts with <code>gate: pass</code> is the retry, inside the limit.</p>
+</details>
+<details><summary>The result</summary>
+<ul><li>Your task as numbered terms, in your words, each with how it is checked.</li><li>Before you confirm: a check of the two files with the library, and a test of the hook.</li><li>A record that only you confirm. After you confirm it, a file tool cannot change it.</li><li>With <code>confirm</code>: your name, the time and two hashes in the record. After that, a change by any program stops every call until you confirm again.</li><li>A bound call that does not carry a term as agreed: Watch counts it on the band. Ask me asks you. Proactive stops it, with the reason.</li><li>The flag line: kept, held, unchecked. The Board: one page on your machine, for this task.</li><li>One row for each of your terms. The terms that code cannot check are in it too.</li></ul>
+</details>
+<details><summary>How to read the result</summary>
+<ul><li>Kept: the value in the call agrees with the record. It does not tell you that the work is good.</li><li>Held: the hook stopped the call, and gave the reason.</li><li>Changed and not held: the call broke a term, and the hook let it go on, as in Watch.</li><li>Unchecked: code could not decide. Read that term yourself.</li><li>Not checked by code: fields that no step declares, for example the act. Read them yourself.</li><li>The band counts the values of the terms, not the terms. A term with two limits counts two times.</li><li>If the call was stopped, its kept rows show what the call carried. No file was written.</li><li>A term "by a script" is as correct as its script. Run the command yourself, and compare the hash.</li></ul>
+</details>
+
+
+<details><summary>A worked example</summary>
+<div id="example"><h3>A worked example: one of our own orders</h3>
+<p>We use As-Agreed on our own long research orders. This page shows one of them, with counts and terms only.</p>
+<h3>One request, broken into terms</h3>
+<p>On 2026-11-22, the owner broke one long request into 12 terms. Here they are, shorter, with general nouns:</p>
+<table><thead><tr><th>#</th><th>term</th><th>how it can be checked</th></tr></thead><tbody><tr><td>1</td><td>every place listed</td><td>by a script: a count against the full list</td></tr><tr><td>2</td><td>every offer at those places listed</td><td>by a script: a count for each place</td></tr><tr><td>3</td><td>only offers open in the next two years, at no cost to the owner</td><td>by a script: two fields in each row</td></tr><tr><td>4</td><td>every field of interest defined</td><td>by you, one time: you confirm the list</td></tr><tr><td>5</td><td>every offer compared with those fields, to find the fits</td><td>by a script: a decision row for each offer; by you: the fit</td></tr><tr><td>6</td><td>two named regions first, then the others</td><td>by a script: the order of the rows</td></tr><tr><td>7</td><td>named places and warm contacts first</td><td>by a script, after the names are in the record</td></tr><tr><td>8</td><td>sorted by deadline</td><td>by a script: the order of the rows</td></tr><tr><td>9</td><td>every contact at those offers listed</td><td>by a script: a count for each offer</td></tr><tr><td>10</td><td>contacts ranked by fit</td><td>by a script: a rank for each row; by you: the fit</td></tr><tr><td>11</td><td>a public link for each contact</td><td>by a script: a link in each row</td></tr><tr><td>12</td><td>a plan for each day: new contacts, and second and third touches</td><td>by a script: a dated next touch for each contact</td></tr></tbody></table>
+<p>Thus a script can check 9 terms. You check 1 term one time. A script and you check 2 terms together. No term is left out because code cannot check it. A script of ours prints a value for each of these 12 terms. On 2026-11-22, 6 of 12 are met.</p>
+<h3>The first five terms, counted</h3>
+<p>Before the 12 terms, the owner gave five terms in one sentence. Here they are by number, with their counts:</p>
+<table><thead><tr><th>term</th><th>count on 2026-11-22</th><th>due</th><th>result on 2026-11-22</th></tr></thead><tbody><tr><td>Term 1</td><td>54 of 384 items listed</td><td>2026-11-23</td><td>unchecked: not due yet</td></tr><tr><td>Term 2</td><td>113 of 198 items rated</td><td>2026-11-24</td><td>unchecked: not due yet</td></tr><tr><td>Term 3</td><td>8 of 8 covered</td><td>2026-11-25</td><td>kept</td></tr><tr><td>Term 4</td><td>0 of 3</td><td>2026-12-03</td><td>unchecked: not due yet</td></tr><tr><td>Term 5</td><td>0 of 6</td><td>2026-11-27</td><td>unchecked: not due yet</td></tr></tbody></table>
+<p>A short script of ours counts each term from the files of the order, on our machine. Before the due date of a term, the script gives no value to As-Agreed. Thus the Board shows that term unchecked, with its count. After the due date, the script gives the count. If the count is short, the term is held.</p>
+<h3>Before and after</h3>
+<table><thead><tr><th></th><th>the record before</th><th>five terms, each with a count</th></tr></thead><tbody><tr><td>binding terms on the Board</td><td>119</td><td>31</td></tr><tr><td>kept as agreed, held, unchecked (2026-11-22)</td><td>18, 0, 101</td><td>2, 0, 29</td></tr><tr><td>the same counts, with a date after each due date</td><td>not run</td><td>2, 8, 25 (of 35)</td></tr><tr><td>one row for each term (our script)</td><td>no</td><td>kept 1, held 0, unchecked 4</td></tr><tr><td>the same, with a date after each due date</td><td>no</td><td>kept 1, held 4, unchecked 0</td></tr></tbody></table>
+<p>The Board gives one row for each field of a term, for example the act and the date. Thus 5 terms show as 31 rows.</p>
+<h3>What we changed, and what you can copy</h3>
+<p>1. Write the terms that the owner gave, in the words of the owner, and no more. With 101 unchecked rows, no person reads the page. 2. Mark each term with how it is checked. Keep a term that only a person can check on the list, as "by you". 3. Give each term a number that code counts from a file, and an output key that carries it. Then code decides: kept or held. 4. Before its date, let a term stay unchecked, with its count. After its date, a short count is held. 5. On the Board, read the flag line first. Then read the rows that are held, then the rows that are unchecked.</p>
+<h3>By version</h3>
+<table><thead><tr><th>version</th><th>what this order shows</th></tr></thead><tbody><tr><td>0.1.0</td><td>the counts of the check as one flag line, in text</td></tr><tr><td>0.1.1</td><td>the same counts on the Board, one row for each field, and in the band above the prompt</td></tr></tbody></table>
+<p>The counts are from 2026-11-22. The second test run uses the counts of 2026-11-22 with a later date.</p></div>
+</details>
+</div></div></main>
+<footer class="foot"><div class="wrap"><p>As-Agreed is open source under the Apache-2.0 licence. Contact: <a href="mailto:hello@bizbuilderai.com">hello@bizbuilderai.com</a>.</p></div></footer>
+</body>
+</html>

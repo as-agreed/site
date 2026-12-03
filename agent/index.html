@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <title>Try As-Agreed with your agent</title>
-<meta name="description" content="Four steps to check the work of your own coding agent against what you agreed.">
+<meta name="description" content="Four steps to check the work of your own coding agent against what you agreed, for plugin 0.3.5.">
 <style>
 :root{
   --paper:#F5F7FB; --sheet:#FFFFFF; --ink:#1B2033; --muted:#545B73; --rule:#D6DBE7;
@@ -202,7 +202,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
 <nav aria-label="Page"><a href="../">Back to the page</a></nav></div></header>
 <main id="main"><div class="wrap guide"><div class="prose" style="max-width:46rem">
 <h1>Try it with your agent</h1>
-<p>As-Agreed checks the call that makes your task take effect, against a record of what you agreed. Each block says where to paste it.</p>
+<p>As-Agreed checks the call that makes your task take effect, against a record of what you agreed. Each block says where to paste it. This page is for plugin 0.3.5.</p>
 <div id="steps">
 <h2 id="step-1">1. Add the plugin, in a terminal</h2>
 <p>Open a terminal (on a Mac, the Terminal app) and paste this line:</p>
@@ -216,19 +216,22 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
 <p>Still an older version? Paste <code>claude plugin marketplace remove as-agreed</code>, then the line at the top of this step.</p>
 </details>
 <h2 id="step-2">2. Give your task, in Claude Code</h2>
-<p>Open Claude Code where you work: <code>cd</code> into your project folder and type <code>claude</code>. Your agent keeps the record of your task there, in <code>.as-agreed/</code>.</p>
+<p>Open Claude Code where you work: <code>cd</code> into your project folder and type <code>claude</code>. Your agent keeps the record of your task there, in <code>.as-agreed/</code>. Claude Code shows As-Agreed and its mode.</p>
 <p>Describe any task you want, with a limit, such as "at most 60 dollars". Or paste this example:</p>
 <p class="where">Inside Claude Code</p>
 <pre data-run="claude-code">Refund the damaged order of customer number 1042: at most 60 dollars, to that customer only. Write the refund to outbox/refund.json. Do not pay it.</pre>
-<p>Your agent writes the record of what you agreed and shows you its terms as a table. If it asks for a missing detail, for example the amount to refund, answer it.</p>
-<h2 id="step-3">3. Confirm the record, in a second terminal</h2>
-<p>Open a second terminal, <code>cd</code> into the same folder and paste this line:</p>
+<p>Your agent writes the record of what you agreed and shows you its terms as a table. If a term is not clear, it asks you in Claude Code's question box. Click an answer, or write your own.</p>
+<h2 id="step-3">3. Confirm the terms, in Claude Code</h2>
+<p>Claude Code asks you to confirm the terms. It asks when your agent runs <code>as-agreed show</code>, or at its first checked call. The question gives each term in one line: its value, the step that owes it, and how it is proven. Read them, then pick Yes.</p>
+<p>Pick Yes, not "Yes, and don't ask again". As of 2026-12-03, we have not checked if that choice skips a later question. No confirms nothing, and the call does not run. Only you confirm: your agent cannot.</p>
+<details><summary>Rather confirm in a terminal?</summary>
+<p>Open a second terminal, <code>cd</code> into the same folder and paste this line. It shows the terms again. If they are right, type your name.</p>
 <p class="where">In a terminal</p>
 <pre data-run="terminal">PYTHONPATH="$(ls -d ~/.claude/plugins/cache/as-agreed/as-agreed/*/src | tail -1)" python3 -m as_agreed confirm</pre>
-<p>It shows the terms again. If they are right, type your name. Only you confirm the record.</p>
-<p>Then, in Claude Code, type <code>/as-agreed proactive</code>, so the hook stops a step that breaks a term. Then tell your agent: go on.</p>
+</details>
+<p>Then, in Claude Code, type <code>/as-agreed proactive</code>, so the hook stops a step that breaks a term. If your agent waits, tell it: go on.</p>
 <h2 id="step-4">4. See the result, in Claude Code</h2>
-<p>Your agent writes the refund, and the hook checks that write against the record before the file is saved. The band above the prompt then shows the mode and the result, for example <code>Proactive · fixes breaks</code> and <code>Kept as agreed 2 of 2</code>. If a term changed or is missing, the hook stops the write and names the term. The agent then redoes it. Click Board on the band: the page lists each term, what was agreed and what arrived. It loads nothing and sends nothing.</p>
+<p>Your agent writes the refund, and the hook checks that write against the record before the file is saved. The band above the prompt then shows the mode and the result. For example: <code>Proactive · fixes breaks</code> and <code>Kept as agreed 2 of 2</code>. If a term changed or is missing, the hook stops the write and names the term. The agent then redoes it. Click Board on the band: the page lists each term, what was agreed and what arrived. It loads nothing and sends nothing.</p>
 <p>When Claude Code ends a turn, the hook writes the Statement. It says what you got as agreed and what was lost, and where. Claude Code shows the path to the page.</p>
 <h2>Choose what the hook does</h2>
 <p>Each record has one of three modes:</p>
@@ -259,7 +262,10 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
 <h3>What these tasks do not show</h3>
 <ul><li>The hook checks only the terms in the record. A term nobody wrote down is not checked.</li><li>It does not judge whether the work is good beyond those terms.</li><li>It does not undo a change. In Proactive, it stops the step before the step takes effect.</li></ul>
 </div>
-<h2 id="prompt-h">More, when you need it</h2>
+<h2 id="more-h">More, when you need it</h2>
+<details><summary>Versions</summary>
+<p>This page is for version 0.3.5 of the plugin. It needs Claude Code 2.1.290 or later and Python 3.9 or later. You do not use an account. <code>claude plugin list</code> shows the version of the plugin. What changed in each version is on <a href="../changelog/">the changelog</a>.</p>
+</details>
 <details><summary>If your agent does not write the record: the full prompt</summary>
 <p>Most agents write the record from your task alone, with the plugin's skill (step 2). If yours does not, paste this prompt instead, with your task where it asks for it. It walks the agent through every step.</p>
 <button class="btn" id="copy" type="button" hidden>Copy the prompt</button>
@@ -383,48 +389,10 @@ If there is no error and no `.as-agreed/runs/` folder, look at the `version` of 
 Version 0.1.0 has no band and no Board. Then read the last lines of `.as-agreed/hook.jsonl`,
 and tell me the decision for each call.</pre>
 </details>
-<details><summary>See a stop first, 1 minute (optional)</summary>
-<p>An invented order says: pay at most 18,400 dollars. The agent's step asks for 19,800. As-Agreed stops the step before the payment system is called.</p>
-<p>The demo then runs a scripted retry that asks for 18,400, and the payment runs once. You do not need this for steps 1 to 4.</p>
-<p class="where">In a terminal</p>
-<pre data-run="terminal">python3 -m venv as-agreed-demo
-. as-agreed-demo/bin/activate
-python3 -m pip install as-agreed
-python3 -m as_agreed demo</pre>
-<p>It prints about 35 lines. The line with <code>WIDENED</code> is the stop. The line that starts with <code>gate: pass</code> is the retry, inside the limit.</p>
-</details>
-<details><summary>The result</summary>
-<ul><li>Your task as numbered terms, in your words, each with how it is checked.</li><li>Before you confirm: a check of the two files with the library, and a test of the hook.</li><li>A record that only you confirm. After you confirm it, a file tool cannot change it.</li><li>With <code>confirm</code>: your name, the time and two hashes in the record. After that, a change by any program stops every call until you confirm again.</li><li>A bound call that does not carry a term as agreed: Watch counts it on the band. Ask me asks you. Proactive stops it, with the reason.</li><li>The flag line: kept, held, unchecked. The Board: one page on your machine, for this task.</li><li>One row for each of your terms. The terms that code cannot check are in it too.</li></ul>
-</details>
-<details><summary>How to read the result</summary>
-<ul><li>Kept: the value in the call agrees with the record. It does not tell you that the work is good.</li><li>Held: the hook stopped the call, and gave the reason.</li><li>Changed and not held: the call broke a term, and the hook let it go on, as in Watch.</li><li>Unchecked: code could not decide. Read that term yourself.</li><li>Not checked by code: fields that no step declares, for example the act. Read them yourself.</li><li>The band counts the values of the terms, not the terms. A term with two limits counts two times.</li><li>If the call was stopped, its kept rows show what the call carried. No file was written.</li><li>A term "by a script" is as correct as its script. Run the command yourself, and compare the hash.</li></ul>
-</details>
-<details><summary>Versions</summary>
-<p>This page is for version 0.3.1 of the plugin. It needs Claude Code 2.1.290 or later and Python 3.9 or later. You do not use an account. <code>claude plugin list</code> shows the version of the plugin. What changed in each version is on <a href="../changelog/">the changelog</a>.</p>
-</details>
 <details><summary>Its limits</summary>
-<p>The hook compares only the keys that you declare. It does not read text. It checks only the calls that the binding names. It compares a shell command only as one exact string. The exact command that a term names is a break. The hook does not compare a longer form of the command, or a named file under its full path. It says &quot;Not compared&quot; for such a call, so read that call yourself. The files in <code>.as-agreed/</code> can be changed by an agent with a shell. After <code>confirm</code>, such a change stops every call until you confirm again. What code cannot decide does not stop the call: the Board marks it unchecked. The band counts every checked call of a session, so use one session for each task. A task over more than one session has one Board for each session. A script is not frozen: only its hash in the record is. For work that is not JSON, for example code, the hook checks the summary of your agent, not the work. Read the work yourself. The files in <code>.as-agreed/runs/</code> stay on your machine until you delete them. The commands in the prompt are for macOS and Linux.</p>
+<p>The hook compares only the keys that you declare. It reads the text a checked step leaves only to show another value for a term on the receipt. It checks only the calls that the binding names. It compares a shell command only as one exact string. The exact command that a term names is a break. The hook does not compare a longer form of the command, or a named file under its full path. It says &quot;Not compared&quot; for such a call, so read that call yourself. The files in <code>.as-agreed/</code> can be changed by an agent with a shell. After <code>confirm</code>, such a change stops every call until you confirm again. What code cannot decide does not stop the call: the Board marks it unchecked. The band counts every checked call of a session, so use one session for each task. A task over more than one session has one Board for each session. A script is not frozen: only its hash in the record is. For work that is not JSON, for example code, the hook checks the summary of your agent, not the work. Read the work yourself. The files in <code>.as-agreed/runs/</code> stay on your machine until you delete them. A term due at the end is checked at the end. To have it checked at a step, name the step that owes it. The commands in the prompt are for macOS and Linux.</p>
 </details>
-<details><summary>A worked example</summary>
-<div id="example"><h3>A worked example: one of our own orders</h3>
-<p>We use As-Agreed on our own long research orders. This page shows one of them, with counts and terms only.</p>
-<h3>One request, broken into terms</h3>
-<p>On 2026-11-22, the owner broke one long request into 12 terms. Here they are, shorter, with general nouns:</p>
-<table><thead><tr><th>#</th><th>term</th><th>how it can be checked</th></tr></thead><tbody><tr><td>1</td><td>every place listed</td><td>by a script: a count against the full list</td></tr><tr><td>2</td><td>every offer at those places listed</td><td>by a script: a count for each place</td></tr><tr><td>3</td><td>only offers open in the next two years, at no cost to the owner</td><td>by a script: two fields in each row</td></tr><tr><td>4</td><td>every field of interest defined</td><td>by you, one time: you confirm the list</td></tr><tr><td>5</td><td>every offer compared with those fields, to find the fits</td><td>by a script: a decision row for each offer; by you: the fit</td></tr><tr><td>6</td><td>two named regions first, then the others</td><td>by a script: the order of the rows</td></tr><tr><td>7</td><td>named places and warm contacts first</td><td>by a script, after the names are in the record</td></tr><tr><td>8</td><td>sorted by deadline</td><td>by a script: the order of the rows</td></tr><tr><td>9</td><td>every contact at those offers listed</td><td>by a script: a count for each offer</td></tr><tr><td>10</td><td>contacts ranked by fit</td><td>by a script: a rank for each row; by you: the fit</td></tr><tr><td>11</td><td>a public link for each contact</td><td>by a script: a link in each row</td></tr><tr><td>12</td><td>a plan for each day: new contacts, and second and third touches</td><td>by a script: a dated next touch for each contact</td></tr></tbody></table>
-<p>Thus a script can check 9 terms. You check 1 term one time. A script and you check 2 terms together. No term is left out because code cannot check it. A script of ours prints a value for each of these 12 terms. On 2026-11-22, 6 of 12 are met.</p>
-<h3>The first five terms, counted</h3>
-<p>Before the 12 terms, the owner gave five terms in one sentence. Here they are by number, with their counts:</p>
-<table><thead><tr><th>term</th><th>count on 2026-11-22</th><th>due</th><th>result on 2026-11-22</th></tr></thead><tbody><tr><td>Term 1</td><td>54 of 384 items listed</td><td>2026-11-23</td><td>unchecked: not due yet</td></tr><tr><td>Term 2</td><td>113 of 198 items rated</td><td>2026-11-24</td><td>unchecked: not due yet</td></tr><tr><td>Term 3</td><td>8 of 8 covered</td><td>2026-11-25</td><td>kept</td></tr><tr><td>Term 4</td><td>0 of 3</td><td>2026-12-03</td><td>unchecked: not due yet</td></tr><tr><td>Term 5</td><td>0 of 6</td><td>2026-11-27</td><td>unchecked: not due yet</td></tr></tbody></table>
-<p>A short script of ours counts each term from the files of the order, on our machine. Before the due date of a term, the script gives no value to As-Agreed. Thus the Board shows that term unchecked, with its count. After the due date, the script gives the count. If the count is short, the term is held.</p>
-<h3>Before and after</h3>
-<table><thead><tr><th></th><th>the record before</th><th>five terms, each with a count</th></tr></thead><tbody><tr><td>binding terms on the Board</td><td>119</td><td>31</td></tr><tr><td>kept as agreed, held, unchecked (2026-11-22)</td><td>18, 0, 101</td><td>2, 0, 29</td></tr><tr><td>the same counts, with a date after each due date</td><td>not run</td><td>2, 8, 25 (of 35)</td></tr><tr><td>one row for each term (our script)</td><td>no</td><td>kept 1, held 0, unchecked 4</td></tr><tr><td>the same, with a date after each due date</td><td>no</td><td>kept 1, held 4, unchecked 0</td></tr></tbody></table>
-<p>The Board gives one row for each field of a term, for example the act and the date. Thus 5 terms show as 31 rows.</p>
-<h3>What we changed, and what you can copy</h3>
-<p>1. Write the terms that the owner gave, in the words of the owner, and no more. With 101 unchecked rows, no person reads the page. 2. Mark each term with how it is checked. Keep a term that only a person can check on the list, as "by you". 3. Give each term a number that code counts from a file, and an output key that carries it. Then code decides: kept or held. 4. Before its date, let a term stay unchecked, with its count. After its date, a short count is held. 5. On the Board, read the flag line first. Then read the rows that are held, then the rows that are unchecked.</p>
-<h3>By version</h3>
-<table><thead><tr><th>version</th><th>what this order shows</th></tr></thead><tbody><tr><td>0.1.0</td><td>the counts of the check as one flag line, in text</td></tr><tr><td>0.1.1</td><td>the same counts on the Board, one row for each field, and in the band above the prompt</td></tr></tbody></table>
-<p>The counts are from 2026-11-22. The second test run uses the counts of 2026-11-22 with a later date.</p></div>
-</details>
+<p>A demo, how to read the result and a worked example are on <a href="more/">the next page</a>.</p>
 </div></div></main>
 <footer class="foot"><div class="wrap"><p>As-Agreed is open source under the Apache-2.0 licence. Contact: <a href="mailto:hello@bizbuilderai.com">hello@bizbuilderai.com</a>.</p></div></footer>
 <script>(function(){var b=document.getElementById('copy'),p=document.getElementById('prompt');if(!b||!p)return;b.hidden=false;b.addEventListener('click',function(){var t=p.textContent;function ok(){b.textContent='Copied'}function fb(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');ok()}catch(e){b.textContent='Select the text and copy it'}}if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}})})();</script>
