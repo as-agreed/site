@@ -5,9 +5,23 @@
   <id>https://asagreed.dev/changelog/</id>
   <link rel="self" type="application/atom+xml" href="https://asagreed.dev/changelog/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://asagreed.dev/changelog/"/>
-  <updated>2026-12-03T00:00:00Z</updated>
+  <updated>2026-12-04T00:00:00Z</updated>
   <author><name>As-Agreed</name></author>
   <rights>Apache-2.0</rights>
+  <entry>
+    <id>https://asagreed.dev/changelog/#release-0-3-7</id>
+    <title>0.3.7 — Board opens from the first screen, and a script's input file is checked too</title>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://asagreed.dev/changelog/#release-0-3-7"/>
+    <summary type="text">Board opens from the first screen. One local file on your computer shows what you agreed, each step and what arrived. Before your first task, it shows the demo, named as the demo.</summary>
+  </entry>
+  <entry>
+    <id>https://asagreed.dev/changelog/#release-0-3-6</id>
+    <title>0.3.6 — Switch modes before your first task, and see each break at the step that made it</title>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://asagreed.dev/changelog/#release-0-3-6"/>
+    <summary type="text">The mode switches before the first record. In a folder without a record, /as-agreed watch, ask or proactive or a click on the band sets the mode. /as-agreed alone is the help: the version, the mode, how to switch, and where Board and the Statement are. The slash menu and the band's idle line show them too.</summary>
+  </entry>
   <entry>
     <id>https://asagreed.dev/changelog/#release-0-3-5</id>
     <title>0.3.5 — Kept as agreed now means a checked result</title>

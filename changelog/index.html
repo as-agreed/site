@@ -128,6 +128,8 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
         <h2 class="vh" id="releases-h">Releases</h2>
         <p>December 2026</p>
         <ul>
+          <li><a href="#release-0-3-7">0.3.7</a></li>
+          <li><a href="#release-0-3-6">0.3.6</a></li>
           <li><a href="#release-0-3-5">0.3.5</a></li>
           <li><a href="#release-0-3-4">0.3.4</a></li>
           <li><a href="#release-0-3-3">0.3.3</a></li>
@@ -149,6 +151,46 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
         </ul>
       </nav>
     <div class="entries">
+      <article id="release-0-3-7" aria-labelledby="h-release-0-3-7">
+        <h2 id="h-release-0-3-7"><span class="ver">0.3.7</span> <span class="hl">Board opens from the first screen, and a script's input file is checked too</span></h2>
+        <p class="asof"><time datetime="2026-12-04">4 December 2026</time> · <a href="#release-0-3-7" class="src">permalink</a></p>
+        <p class="prose">Board opens from the first screen. One local file on your computer shows what you agreed, each step and what arrived. Before your first task, it shows the demo, named as the demo.</p>
+        <details class="eng">
+          <summary>For the engineer</summary>
+          <ul>
+            <li>A script run on a file is checked on the file. For python3 pay.py work/instruction.json, the values in that JSON file are checked. A value the hook cannot find there reads unchecked, not lost.</li>
+            <li>A step serves a term only when its result writes every value of that term. A correct check result bound to the amount term no longer reads its currency as lost.</li>
+            <li>A result written inside your project is not asked about. Proof below the agreed grade at such a write goes on the receipt, because the write can be undone. A command, a hand-off to a subagent and a write outside the project still ask.</li>
+            <li>"At most once" and "check first" are checked at the call that runs the script. A check that fails before that call reads lost there, and the mode decides.</li>
+            <li>Known limit: a term due at the end is checked at the end. To have it checked at a step, name the step that owes it.</li>
+            <li>Known limit: a step may not hand over the proof of a criterion. Then the criterion reads short.</li>
+            <li>Known limit: the agent can write to your file of approved words too. So an item listed as your answer on the confirm does not prove you said it. The list only shows; it decides nothing.</li>
+            <li>Known limit: "Covered by" and "replaced" are matched by code on numbers and the words next to them. A key word is its first five letters, so two words with the same start meet. You decide.</li>
+            <li>Known limit: a result changed outside a file tool is checked after the change took effect. So it is shown, not stopped.</li>
+            <li>Known limit: on the confirm question, Claude Code may offer "Yes, and don't ask again" for a tool. As of 2026-12-03, we have not checked if that choice skips a later question for this tool. Until then, pick "Yes".</li>
+          </ul>
+        </details>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.3.7/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.3.7">GitHub</a></p>
+      </article>
+      <article id="release-0-3-6" aria-labelledby="h-release-0-3-6">
+        <h2 id="h-release-0-3-6"><span class="ver">0.3.6</span> <span class="hl">Switch modes before your first task, and see each break at the step that made it</span></h2>
+        <p class="asof"><time datetime="2026-12-03">3 December 2026</time> · <a href="#release-0-3-6" class="src">permalink</a></p>
+        <p class="prose">The mode switches before the first record. In a folder without a record, /as-agreed watch, ask or proactive or a click on the band sets the mode. /as-agreed alone is the help: the version, the mode, how to switch, and where Board and the Statement are. The slash menu and the band's idle line show them too.</p>
+        <details class="eng">
+          <summary>For the engineer</summary>
+          <ul>
+            <li>"Approved, not in the record" lists only what is really missing. Text that Claude Code puts around your words is no longer listed. An item that a term already carries reads "covered by" that term. An item you changed later reads "replaced by your later answer" or "replaced by your later prompt". You are asked once: a call that runs as-agreed show with other commands is stopped, with the reason.</li>
+            <li>A break shows at the step that made it. A result that a later step uses is checked when it is written. A wrong value in it is shown there, not one step later. At a step that does not owe the term, it is written on the receipt only.</li>
+            <li>Known limit: a term due at the end is checked at the end. To have it checked at a step, name the step that owes it.</li>
+            <li>Known limit: a step may not hand over the proof of a criterion. Then the criterion reads short.</li>
+            <li>Known limit: the agent can write to your file of approved words too. So an item listed as your answer on the confirm does not prove you said it. The list only shows; it decides nothing.</li>
+            <li>Known limit: "Covered by" and "replaced" are matched by code on numbers and the words next to them. A key word is its first five letters, so two words with the same start meet. You decide.</li>
+            <li>Known limit: a result changed outside a file tool is checked after the change took effect. So it is shown, not stopped.</li>
+            <li>Known limit: on the confirm question, Claude Code may offer "Yes, and don't ask again" for a tool. As of 2026-12-03, we have not checked if that choice skips a later question for this tool. Until then, pick "Yes".</li>
+          </ul>
+        </details>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.3.6/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.3.6">GitHub</a></p>
+      </article>
       <article id="release-0-3-5" aria-labelledby="h-release-0-3-5">
         <h2 id="h-release-0-3-5"><span class="ver">0.3.5</span> <span class="hl">Kept as agreed now means a checked result</span></h2>
         <p class="asof"><time datetime="2026-12-03">3 December 2026</time> · <a href="#release-0-3-5" class="src">permalink</a></p>
