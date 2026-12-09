@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <title>Try As-Agreed with your agent</title>
-<meta name="description" content="Four steps to check the work of your own coding agent against what you agreed, for plugin 0.3.5.">
+<meta name="description" content="Four steps to check the work of your own coding agent against what you agreed.">
 <style>
 :root{
   --paper:#F5F7FB; --sheet:#FFFFFF; --ink:#1B2033; --muted:#545B73; --rule:#D6DBE7;
@@ -202,7 +202,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
 <nav aria-label="Page"><a href="../">Back to the page</a></nav></div></header>
 <main id="main"><div class="wrap guide"><div class="prose" style="max-width:46rem">
 <h1>Try it with your agent</h1>
-<p>As-Agreed checks the call that makes your task take effect, against a record of what you agreed. Each block says where to paste it. This page is for plugin 0.3.5.</p>
+<p>As-Agreed checks the call that makes your task take effect, against a record of what you agreed. Each block says where to paste it.</p>
 <div id="steps">
 <h2 id="step-1">1. Add the plugin, in a terminal</h2>
 <p>Open a terminal (on a Mac, the Terminal app) and paste this line:</p>
@@ -236,7 +236,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
 <h2>Choose what the hook does</h2>
 <p>Each record has one of three modes:</p>
 <ul><li>Watch, the default: the hook stops nothing. The band counts each break, and the Board shows it.</li><li>Proactive: the hook stops the step, gives the reason and asks the agent to redo it. After 2 stopped tries of the same step, Claude Code asks you.</li><li>Ask me: Claude Code asks you at each break. Allow lets the change through. Deny keeps the term.</li></ul>
-<p>Watch is on by default. Type <code>/as-agreed watch</code>, <code>/as-agreed ask</code> or <code>/as-agreed proactive</code> in Claude Code, or click the mode in the band. Since plugin 0.3.6, this works before your first record too. <code>/as-agreed</code> alone shows the version, the mode and how to switch. Only you change the mode: the hook stops your agent if it tries.</p>
+<p>Watch is on by default. Type <code>/as-agreed watch</code>, <code>/as-agreed ask</code> or <code>/as-agreed proactive</code> in Claude Code, or click the mode in the band. This works before your first record too. <code>/as-agreed</code> alone shows the version, the mode and how to switch. Only you change the mode: the hook stops your agent if it tries.</p>
 </div>
 <div id="examples">
 <h2 id="tasks">Three example tasks</h2>
@@ -264,7 +264,7 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
 </div>
 <h2 id="more-h">More, when you need it</h2>
 <details><summary>Versions</summary>
-<p>This page is for version 0.3.5 of the plugin. It needs Claude Code 2.1.290 or later and Python 3.9 or later. You do not use an account. <code>claude plugin list</code> shows the version of the plugin. What changed in each version is on <a href="../changelog/">the changelog</a>.</p>
+<p>This page is for version 0.3.8 of the plugin. It needs Claude Code 2.1.290 or later and Python 3.9 or later. You do not use an account. <code>claude plugin list</code> shows the version of the plugin. What changed in each version is on <a href="../changelog/">the changelog</a>.</p>
 </details>
 <details><summary>If your agent does not write the record: the full prompt</summary>
 <p>Most agents write the record from your task alone, with the plugin's skill (step 2). If yours does not, paste this prompt instead, with your task where it asks for it. It walks the agent through every step.</p>
