@@ -116,6 +116,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
         
         <p>December 2026</p>
         <ul>
+          <li><a href="#release-0-4-0">0.4.0</a></li>
           <li><a href="#release-0-3-9">0.3.9</a></li>
           <li><a href="#release-0-3-8">0.3.8</a></li>
           <li><a href="#release-0-3-7">0.3.7</a></li>
@@ -142,6 +143,54 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
       </nav>
   <div class="list">
     <h2 class="vh">Releases</h2>
+    <article id="release-0-4-0" aria-labelledby="h-release-0-4-0">
+        <h2 id="h-release-0-4-0"><span class="ver">0.4.0</span> <span class="hl">See that As-Agreed is on and what it does; a term without proof reads not proven</span></h2>
+        <p class="asof"><time datetime="2026-12-10">10 December 2026</time> · <a href="#release-0-4-0" class="src">permalink</a></p>
+        <p class="prose">One count on every surface. The Board, its drawing, the band, the close line, the run report and the hook line give the same count. A term whose only proof is the agent's own words reads not proven there too. So you may see fewer terms kept than in 0.3.9. A change the person allowed reads changed.</p>
+        <details class="eng">
+          <summary>For the engineer</summary>
+          <ul>
+            <li>A change the person refused reads kept after a hold. The Board draws the refused call as stopped. It no longer says the refused value went out.</li>
+            <li>A file the record names is read on disk at the close. When it holds every kept value at its key, the term reads kept, measured on disk. Another value, a missing key or no project folder leaves it not proven.</li>
+            <li>The Board's drawing counts terms, not values. It draws every term, a must-not included. "What waits on you" lists every term that reads not proven.</li>
+            <li>A binding path written relative to the project folder now matches. In 0.3.9, such a path matched no file. The step stayed unchecked, and <code>show</code> still counted the term as secured.</li>
+            <li>The hook reads a relative path from the project root, as it reads a call's file path. This holds in the check before a call and in the finder at the end of a turn. A project folder named like <code>app [v2]</code> matches too.</li>
+            <li><code>show</code> and <code>confirm</code> mark a step whose path cannot match a project file. Such a path holds <code>...</code>, or is an absolute path outside the project. A term only such steps owe is not shown as secured. The confirm refuses it until the path is fixed.</li>
+            <li>The map says what its counts are. The page on sending a map and the text gate in <code>docs/reference.md</code> carry a label. A word list reads each claim's status, and no second reader has checked that list. So the counts show where to look; they are not a measurement. The page's sentences are shorter, to pass the public word check.</li>
+            <li>A term the record forbids is named as a prohibition wherever it shows. The band and the Board read "Pay the refund (must not)". So does the line the Board offers to type. The walk had found a must-not shown as its opposite. The Statement's wording is now the one wording.</li>
+            <li>The close keeps the version, update and two-copies lines in band.json. The band redraws when the turn ends. So the close's own line, such as "Nothing waits on you", shows without the person typing first.</li>
+            <li>The two-copies line wraps instead of being cut. At 130 columns, the update commands can be read in full.</li>
+            <li>A close with holds reads "Done. Held 2 of 4". It adds that the steps stopped before the change took effect, and nothing went through. It no longer reads "Of 1 terms, none finished kept".</li>
+            <li>A headless session's <code>show</code> offers no confirm. It says the session cannot ask a person and runs as Watch. The record is confirmed in a session that can ask.</li>
+            <li>The verdicts measure what was owed, not what the agent said. Each verdict carries a grade of its evidence. A self-report with no grade reads not proven, not kept.</li>
+            <li>A value left out reads not proven, or held where the step was stopped. It stays lost when an earlier call delivered it.</li>
+            <li>A file is found only under its exact name, letter case included. A folder that cannot be listed grades unchecked. A link with the right name that leads nowhere is not the file.</li>
+            <li>The claim gate's counts are hidden, with a flag, while its rate of firing says nothing. Every ledger row carries the release version.</li>
+            <li>The band does not go blank. When idle, it says As-Agreed is on. With a record, it reads "Watching N agreed terms". When the library does not answer, it says it is not checking and names <code>/as-agreed:update</code>. A band file it cannot read gets its own line.</li>
+            <li><code>/as-agreed:help</code> lists every command and the two buttons on the band. <code>/as-agreed:update</code> gives the update steps, the restart and how to turn on auto-update. Each hook names As-Agreed in its status message.</li>
+            <li>To update, run two lines in a terminal, in this order: <code>claude plugin marketplace update as-agreed</code>, then <code>claude plugin update as-agreed</code>. The second line alone answers "already at the latest version" and updates nothing. Earlier entries name only the second line.</li>
+            <li>The receipt page people forward. <code>as-agreed board &lt;ledger&gt;</code> writes it from a run's close. Its headline is the summary counts. It shows a bar for the verdicts and a bar for the grades of proof. Each term has one row, with its call and its grade. Values stay hidden until you choose them.</li>
+            <li><code>as-agreed board &lt;ledger&gt; --share &lt;file&gt;</code> writes the copy a person forwards. A value its sender did not choose is left out of the file. <code>--show</code> names the terms whose values the copy holds.</li>
+            <li>Updating works the same way every time. Every release changes the plugin's version, so Claude Code hands you the new copy. A test in the release refuses a kit whose plugin version differs from the package version.</li>
+            <li><code>docs/UPDATING.md</code> gives the steps by hand. It names the one switch that lets Claude Code update the plugin for you. That switch is off by default for a marketplace outside Anthropic's. It also gives the settings a team admin applies to everyone. After an update, <code>/reload-plugins</code> loads it without a restart.</li>
+            <li>Two copies of As-Agreed on one Mac at different versions are named. The confirm names the terminal copy and gives the line that aligns them. <code>show</code> and <code>confirm</code> stop with that line when the plugin ran a newer copy here. The terminal copy's version is read from its own files. Nothing is run, and nothing goes over the network.</li>
+            <li>The promise screen checks an outgoing text against the record. It lists each line that states a duty or a value the record does not carry. A value here is a date or a price. Run it as <code>as-agreed screen &lt;text-file&gt; --record &lt;record.json&gt;</code>. It exits non-zero when it finds one. The craft gate's promise layer calls it. A hit marks the text for the person; it does not block the text.</li>
+            <li>At every step, you can see that As-Agreed is on, what it is doing now and what it did.</li>
+            <li>The band names a second copy of As-Agreed at another version from the first screen. The idle band reads the align line from the <code>mode --stage --json</code> call it already makes. The band and the Board draw the line the library writes into <code>band.json</code>.</li>
+            <li>When the person sends a prompt, the band redraws at once. So "task received" shows before the agent's first call.</li>
+            <li>The confirm's first line says what a mark is: "3 terms; 2 values have no words of yours (marked)".</li>
+            <li>The drafted line names the act: "terms drafted · nothing runs until you confirm · tell the agent "confirm", then Allow".</li>
+            <li>Right after the Allow, the band counts the confirmed record, not the mode alone. It reads "3 checks are waiting · held 0 · unchecked 0 · not due yet 3".</li>
+            <li>A turn that ends with everything kept reads "Nothing waits on you · Board shows the proof" under the band.</li>
+            <li>A step that runs a script on a file is checked on that file. A call such as <code>python3 pay.py work/instruction.json</code> is read from the JSON file it names. This holds even when the binding says the values are in the command. A file name glued to <code>;</code> or <code>&amp;&amp;</code> is still found. A value the file lacks reads lost at that step when the file holds the other owed values. It no longer reads unchecked.</li>
+            <li>A proof that states another currency than the agreed term is not kept. The currency rides on the limit's <code>unit</code>, and the grade now reads it beside the figure.</li>
+            <li>The currency at a figure is read only from known ISO codes and symbols. They count on either side of the figure, in its decimal and thousands forms. A word that is not a code does not hide the figure.</li>
+            <li>A criterion that a check on a file proves can lack its key in a step's delivery. It then reads unchecked at that step, not lost. No mode stops the step for it: the check runs at the end.</li>
+            <li>The person's words can point at a file of values, such as an exclusion list. The capture rules then read it into the limit. They give <code>carried_by</code> the key inside one row.</li>
+          </ul>
+        </details>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.4.0/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.4.0">GitHub</a></p>
+      </article>
     <article id="release-0-3-9" aria-labelledby="h-release-0-3-9">
         <h2 id="h-release-0-3-9"><span class="ver">0.3.9</span> <span class="hl">Runs that cannot ask you no longer wait, and the confirm opens in plain business words</span></h2>
         <p class="asof"><time datetime="2026-12-10">10 December 2026</time> · <a href="#release-0-3-9" class="src">permalink</a></p>
@@ -149,8 +198,8 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
         <details class="eng">
           <summary>For the engineer</summary>
           <ul>
-            <li>The confirm question opens in business words: what is to be delivered, what it does not do, then "Approve?". The exact terms stay behind <code>as-agreed show</code>. The dialog lists at most 5 terms and 5 one-line approved items, the rest counted (ASAG-367). "Deny — or say change it — sends the plan back to draft, and nothing starts."</li>
-            <li>A run that ends while the confirm waits reads "Paused — waiting for your answer. Nothing runs until you reply". With a wakeup set, it says when the run resumes by itself. A failed run and a finished run keep their own endings (ASAG-367).</li>
+            <li>The confirm question opens in business words: what is to be delivered, what it does not do, then "Approve?". The exact terms stay behind <code>as-agreed show</code>. The dialog lists at most 5 terms and 5 one-line approved items, the rest counted. "Deny — or say change it — sends the plan back to draft, and nothing starts."</li>
+            <li>A run that ends while the confirm waits reads "Paused — waiting for your answer. Nothing runs until you reply". With a wakeup set, it says when the run resumes by itself. A failed run and a finished run keep their own endings.</li>
             <li>A proof in plain text reads a figure glued to its unit. "paid 120EUR" and "5kg" state 120 and 5, as the screen reads. A glued scale is not read as the bare figure: "5k" is not 5. A glued ordinal ("1st") and a figure with a leading zero stay unread.</li>
             <li>A count is proven by counting the delivered file. The check <code>row_count</code> counts rows. It reads a CSV or a TSV, its header left out. It reads the body rows of a markdown table. It reads the lines of JSON Lines and the items of a JSON list. It reads the feeds of an OPML, with no XML parser. A file in another format is not measured. Its term then reads unchecked.</li>
             <li>The confirm asks for that file. A limit counted in rows (<code>"unit": "rows"</code>) with only a value from the agent's own summary is not accepted. <code>show</code> names the file a carried value is read from. A count checked at the end names the file, its format and the count on the Statement. The skill drafts <code>row_count</code> on the delivered file.</li>
