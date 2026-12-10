@@ -116,6 +116,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
         
         <p>December 2026</p>
         <ul>
+          <li><a href="#release-0-3-9">0.3.9</a></li>
           <li><a href="#release-0-3-8">0.3.8</a></li>
           <li><a href="#release-0-3-7">0.3.7</a></li>
           <li><a href="#release-0-3-6">0.3.6</a></li>
@@ -141,6 +142,32 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
       </nav>
   <div class="list">
     <h2 class="vh">Releases</h2>
+    <article id="release-0-3-9" aria-labelledby="h-release-0-3-9">
+        <h2 id="h-release-0-3-9"><span class="ver">0.3.9</span> <span class="hl">Runs that cannot ask you no longer wait, and the confirm opens in plain business words</span></h2>
+        <p class="asof"><time datetime="2026-12-10">10 December 2026</time> · <a href="#release-0-3-9" class="src">permalink</a></p>
+        <p class="prose">Headless sessions stop waiting for a confirm. A session that cannot ask a person sets <code>AS_AGREED_HEADLESS=1</code>. The local runner, CI and schedulers set it; so does Claude Code's <code>dontAsk</code> mode. The hook does not open the person's dialog on an unconfirmed record. The order runs as Watch. A sure loss of a must term is still shown; the ledger, the band and the receipt keep it. The receipt reads <code>unconfirmed</code> with what could not be proven. The prompt hook tells a headless session to leave the record a draft. Every question goes to a session that can ask. A term's own <code>hold</code> still stops the step; an <code>ask</code> setting records.</p>
+        <details class="eng">
+          <summary>For the engineer</summary>
+          <ul>
+            <li>The confirm question opens in business words: what is to be delivered, what it does not do, then "Approve?". The exact terms stay behind <code>as-agreed show</code>. The dialog lists at most 5 terms and 5 one-line approved items, the rest counted (ASAG-367). "Deny — or say change it — sends the plan back to draft, and nothing starts."</li>
+            <li>A run that ends while the confirm waits reads "Paused — waiting for your answer. Nothing runs until you reply". With a wakeup set, it says when the run resumes by itself. A failed run and a finished run keep their own endings (ASAG-367).</li>
+            <li>A proof in plain text reads a figure glued to its unit. "paid 120EUR" and "5kg" state 120 and 5, as the screen reads. A glued scale is not read as the bare figure: "5k" is not 5. A glued ordinal ("1st") and a figure with a leading zero stay unread.</li>
+            <li>A count is proven by counting the delivered file. The check <code>row_count</code> counts rows. It reads a CSV or a TSV, its header left out. It reads the body rows of a markdown table. It reads the lines of JSON Lines and the items of a JSON list. It reads the feeds of an OPML, with no XML parser. A file in another format is not measured. Its term then reads unchecked.</li>
+            <li>The confirm asks for that file. A limit counted in rows (<code>"unit": "rows"</code>) with only a value from the agent's own summary is not accepted. <code>show</code> names the file a carried value is read from. A count checked at the end names the file, its format and the count on the Statement. The skill drafts <code>row_count</code> on the delivered file.</li>
+            <li>The band counts every term you confirmed. It reads "Kept as agreed 1 of 13, held 0, unchecked 0, not due yet 12". It does not read "1 of 1" while 12 terms are still owed. A term reads "not due yet" until the step that owes it has run. This holds even when an earlier step passed it. The Board says where it passed and where it is owed. A loss shows at once. At the end, nothing reads "not due yet". A term no check reached reads unchecked.</li>
+            <li>The Board and the band name the term that waits for you, in its own words. A condition is named by its text. The page's lead names it and tells you to read it in what the agent delivered. A single agreed value reads as the value, as "4,800 EUR", not "one of 4800". The page names the agreement by what it asks for, not by its id. A task of one step has "The agent's step", not "Hand-off 1". The page opens with one sentence on what it is for. A held step reads "did not match what was agreed". The counts are unchanged.</li>
+            <li>A term a hold stopped at a step reads Held, with the reason "did not match what was agreed". "Lost" stays only for a term that arrived at no step and nothing stopped. The band has read Held since 0.3.7; the Statement and the run report read it too.</li>
+            <li>The update lines name the plugin update in a terminal: <code>claude plugin update as-agreed</code>. The line in the chat, <code>/plugin update as-agreed</code>, did nothing when it was run.</li>
+            <li>Known limit: a term due at the end is checked at the end. To have it checked at a step, name the step that owes it.</li>
+            <li>Known limit: a step may not hand over the proof of a criterion. Then the criterion reads short.</li>
+            <li>Known limit: the agent can write to your file of approved words too. So an item listed as your answer on the confirm does not prove you said it. The list only shows; it decides nothing.</li>
+            <li>Known limit: "Covered by" and "replaced" are matched by code on numbers and the words next to them. A key word is its first five letters, so two words with the same start meet. You decide.</li>
+            <li>Known limit: a result changed outside a file tool is checked after the change took effect. So it is shown, not stopped.</li>
+            <li>Known limit: on the confirm question, Claude Code may offer "Yes, and don't ask again" for a tool. As of 2026-12-03, we have not checked if that choice skips a later question for this tool. Until then, pick "Yes".</li>
+          </ul>
+        </details>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.3.9/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.3.9">GitHub</a></p>
+      </article>
     <article id="release-0-3-8" aria-labelledby="h-release-0-3-8">
         <h2 id="h-release-0-3-8"><span class="ver">0.3.8</span> <span class="hl">The GitHub page is short with a three-step start; every detail moved to docs/reference.md</span></h2>
         <p class="asof"><time datetime="2026-12-04">4 December 2026</time> · <a href="#release-0-3-8" class="src">permalink</a></p>
