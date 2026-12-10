@@ -9,6 +9,13 @@
   <author><name>As-Agreed</name></author>
   <rights>Apache-2.0</rights>
   <entry>
+    <id>https://asagreed.dev/changelog/#release-0-4-1</id>
+    <title>0.4.1 — A correct write under another key reads kept, and Esc then Allow no longer asks again</title>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://asagreed.dev/changelog/#release-0-4-1"/>
+    <summary type="text">A correct write carried under another key reads kept. The disk check at the close now reads the key the record names under `carried_by`. Before, such a write read not proven.</summary>
+  </entry>
+  <entry>
     <id>https://asagreed.dev/changelog/#release-0-4-0</id>
     <title>0.4.0 — See that As-Agreed is on and what it does; a term without proof reads not proven</title>
     <updated>2026-12-10T00:00:00Z</updated>
