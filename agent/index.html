@@ -210,9 +210,10 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
 <pre data-run="terminal">claude plugin marketplace add as-agreed/as-agreed &amp;&amp; claude plugin install as-agreed@as-agreed</pre>
 <p>To check it, paste <code>claude plugin list</code>: it shows <code>as-agreed@as-agreed</code> as enabled, with its version.</p>
 <details><summary>Have it already, or an older version?</summary>
-<p>Have it already? Get the newest version with this line, then restart Claude Code:</p>
+<p>Have it already? Get the newest version with this line. It refreshes the list first, then updates the plugin; the update alone finds nothing new.</p>
 <p class="where">In a terminal</p>
 <pre data-run="terminal">claude plugin marketplace update as-agreed &amp;&amp; claude plugin update as-agreed@as-agreed</pre>
+<p>Then type <code>/reload-plugins</code> in Claude Code, or open a new session. Inside Claude Code, <code>/as-agreed:update</code> gives these steps and <code>/as-agreed:help</code> lists every command.</p>
 <p>Still an older version? Paste <code>claude plugin marketplace remove as-agreed</code>, then the line at the top of this step.</p>
 </details>
 <h2 id="step-2">2. Give your task, in Claude Code</h2>
