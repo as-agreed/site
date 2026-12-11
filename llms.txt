@@ -1,0 +1,19 @@
+# As-Agreed
+
+> As-Agreed checks each step of a pipeline against what was agreed. It is open source (Apache-2.0) and runs on your own machine. The record is a file on your disk.
+
+The docs below are plain Markdown. Install: `python3 -m pip install as-agreed`. For LangGraph: `python3 -m pip install "as-agreed[langgraph]>=0.4.3"`.
+
+## Docs
+
+- [LangGraph](https://raw.githubusercontent.com/as-agreed/as-agreed/main/docs/LANGGRAPH.md): a graph you can run. The node that takes effect is stopped when a must term changed.
+- [With your stack](https://raw.githubusercontent.com/as-agreed/as-agreed/main/docs/WITH-YOUR-STACK.md): traces from Langfuse, LangSmith and OpenTelemetry, and the adapters for Python, LangGraph and Temporal.
+- [Set up As-Agreed for your agent](https://raw.githubusercontent.com/as-agreed/as-agreed/main/docs/AGENT-SETUP.md): the plugin for Claude Code, from the install to the Board.
+- [First run](https://raw.githubusercontent.com/as-agreed/as-agreed/main/docs/FIRST-RUN.md): see the band and open the Board.
+- [Reference](https://raw.githubusercontent.com/as-agreed/as-agreed/main/docs/reference.md): the full reference of the Python library.
+- [Updating](https://raw.githubusercontent.com/as-agreed/as-agreed/main/docs/UPDATING.md): keep the plugin and the library on the same version.
+
+## Optional
+
+- [Changelog](https://asagreed.dev/changelog/): every release.
+- [Source](https://github.com/as-agreed/as-agreed): the code, the tests and the issues.
