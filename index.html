@@ -275,7 +275,8 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
     <p class="eyebrow">Start in three steps</p>
     <h2>Your first check, in three steps.</h2>
     <ol class="steps3">
-      <li><div><h3>Add it to Claude Code.</h3><p>In a terminal, paste:</p><pre>claude plugin marketplace add as-agreed/as-agreed &amp;&amp; claude plugin install as-agreed@as-agreed</pre></div></li>
+      <li><div><h3>Add it to Claude Code.</h3><p>In a terminal, paste these two lines:</p><pre>claude plugin marketplace add as-agreed/as-agreed
+claude plugin install as-agreed@as-agreed</pre></div></li>
       <li><div><h3>Give your agent a task with a limit.</h3><p>Open a new Claude Code session in an empty folder, and paste:</p><pre>Refund the damaged order of customer number 1042: at most 60 dollars, to that customer only. Write the refund to outbox/refund.json. Do not pay it.</pre></div></li>
       <li><div><h3>Say Yes to the terms, then watch the band.</h3><p>Click Board to see what was agreed and what arrived.</p></div></li>
     </ol>
@@ -470,9 +471,9 @@ as-agreed demo --no-retry</pre>
     <p class="eyebrow">Recently shipped</p>
     <h2>What shipped lately.</h2>
     <nav class="shipped" aria-label="Recent releases"><ul>
+      <li><a href="changelog/#release-0-4-3"><span class="v">0.4.3</span><span class="t"> A LangGraph node's partial update no longer holds a good commit; the Board names sent-back steps.</span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a href="changelog/#release-0-4-2"><span class="v">0.4.2</span><span class="t"> With the plugin alone, one Yes now gives a result; the question shows the terms first.</span><span class="arr" aria-hidden="true">→</span></a></li>
       <li><a href="changelog/#release-0-4-1"><span class="v">0.4.1</span><span class="t"> A correct write under another key reads kept, and Esc then Allow no longer asks again.</span><span class="arr" aria-hidden="true">→</span></a></li>
-      <li><a href="changelog/#release-0-4-0"><span class="v">0.4.0</span><span class="t"> See that As-Agreed is on and what it does; a term without proof reads not proven.</span><span class="arr" aria-hidden="true">→</span></a></li>
-      <li><a href="changelog/#release-0-3-9"><span class="v">0.3.9</span><span class="t"> Runs that cannot ask you no longer wait, and the confirm opens in plain business words.</span><span class="arr" aria-hidden="true">→</span></a></li>
     </ul></nav>
     <p style="margin-top:22px"><a href="changelog/">Every release →</a></p>
   </div>

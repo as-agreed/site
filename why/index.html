@@ -254,11 +254,19 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
     <h2 id="news-h">What's new</h2>
     <p class="prose">What we shipped and what we tested, newest first.</p>
     <ul class="facts">
-      <li><b>22</b>public releases, 7 November to 10 December 2026</li>
+      <li><b>24</b>public releases, 7 November to 11 December 2026</li>
       <li><b>12 of 12</b>claims about 0.1.0 held, done as a new user on a fresh install</li>
       <li><b>3</b>trace formats it reads: Langfuse, LangSmith, OpenTelemetry</li>
     </ul>
     <ol class="news">
+      <li><time datetime="2026-12-11">2026-12-11</time><span class="kind">Release</span>
+        <h3>0.4.3 is on PyPI: a LangGraph node's partial update no longer holds a good commit; the Board names sent-back steps</h3>
+        <p>A LangGraph node that leaves a carried key out of its update no longer holds a good commit. A node returns only the keys it changes, so an intermediate node now reads a missing key as not addressed. The commit node still reads it as dropped, since its payload is what takes effect. Pass <code>on_missing_key</code> to choose otherwise. <code>as-agreed conformance langgraph</code> passes 81 of 82, with A6 skipped (Temporal only); in 0.4.2, A5 and A8 failed.</p>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.4.3/">PyPI 0.4.3</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.4.3">GitHub</a></p></li>
+      <li><time datetime="2026-12-11">2026-12-11</time><span class="kind">Release</span>
+        <h3>0.4.2 is on PyPI: with the plugin alone, one Yes now gives a result; the question shows the terms first</h3>
+        <p>The write you allow at the confirm is now checked. After one Yes, the guide's example ends with its kept count, a Statement and a Board. Before, the hook checked nothing at that write.</p>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.4.2/">PyPI 0.4.2</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.4.2">GitHub</a></p></li>
       <li><time datetime="2026-12-10">2026-12-10</time><span class="kind">Release</span>
         <h3>0.4.1 is on PyPI: a correct write under another key reads kept, and Esc then Allow no longer asks again</h3>
         <p>A correct write carried under another key reads kept. The disk check at the close now reads the key the record names under <code>carried_by</code>. Before, such a write read not proven.</p>

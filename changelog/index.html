@@ -116,6 +116,8 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
         
         <p>December 2026</p>
         <ul>
+          <li><a href="#release-0-4-3">0.4.3</a></li>
+          <li><a href="#release-0-4-2">0.4.2</a></li>
           <li><a href="#release-0-4-1">0.4.1</a></li>
           <li><a href="#release-0-4-0">0.4.0</a></li>
           <li><a href="#release-0-3-9">0.3.9</a></li>
@@ -144,6 +146,34 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
       </nav>
   <div class="list">
     <h2 class="vh">Releases</h2>
+    <article id="release-0-4-3" aria-labelledby="h-release-0-4-3">
+        <h2 id="h-release-0-4-3"><span class="ver">0.4.3</span> <span class="hl">A LangGraph node's partial update no longer holds a good commit; the Board names sent-back steps</span></h2>
+        <p class="asof"><time datetime="2026-12-11">11 December 2026</time> · <a href="#release-0-4-3" class="src">permalink</a></p>
+        <p class="prose">A LangGraph node that leaves a carried key out of its update no longer holds a good commit. A node returns only the keys it changes, so an intermediate node now reads a missing key as not addressed. The commit node still reads it as dropped, since its payload is what takes effect. Pass <code>on_missing_key</code> to choose otherwise. <code>as-agreed conformance langgraph</code> passes 81 of 82, with A6 skipped (Temporal only); in 0.4.2, A5 and A8 failed.</p>
+        <details class="eng">
+          <summary>For the engineer</summary>
+          <ul>
+            <li>When a hold sent a step back, the Board now says so first, in its headline. The terms that code could not prove still wait for your read. Before, the Board named only the waiting terms, while the demo's printout said the step was sent back.</li>
+          </ul>
+        </details>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.4.3/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.4.3">GitHub</a></p>
+      </article>
+    <article id="release-0-4-2" aria-labelledby="h-release-0-4-2">
+        <h2 id="h-release-0-4-2"><span class="ver">0.4.2</span> <span class="hl">With the plugin alone, one Yes now gives a result; the question shows the terms first</span></h2>
+        <p class="asof"><time datetime="2026-12-11">11 December 2026</time> · <a href="#release-0-4-2" class="src">permalink</a></p>
+        <p class="prose">The write you allow at the confirm is now checked. After one Yes, the guide's example ends with its kept count, a Statement and a Board. Before, the hook checked nothing at that write.</p>
+        <details class="eng">
+          <summary>For the engineer</summary>
+          <ul>
+            <li>A first write that breaks a must term is still stopped, in Ask me and Proactive. The Yes that confirms the record does not let it through.</li>
+            <li>The plugin alone is enough. It brings its own <code>as-agreed</code> command, so <code>as-agreed show</code> runs in Claude Code with no <code>pip</code> copy.</li>
+            <li>The confirm dialog names a command that works in your own terminal. With the plugin alone, it gives the full path of the plugin's file.</li>
+            <li>The confirm dialog opens with the terms, right after "Approve?". Your quoted order and the other lines come below. Each term line gives the value, who owes it and its proof.</li>
+            <li>The band shows the terms not due yet, and the terms kept after a hold.</li>
+          </ul>
+        </details>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.4.2/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.4.2">GitHub</a></p>
+      </article>
     <article id="release-0-4-1" aria-labelledby="h-release-0-4-1">
         <h2 id="h-release-0-4-1"><span class="ver">0.4.1</span> <span class="hl">A correct write under another key reads kept, and Esc then Allow no longer asks again</span></h2>
         <p class="asof"><time datetime="2026-12-10">10 December 2026</time> · <a href="#release-0-4-1" class="src">permalink</a></p>

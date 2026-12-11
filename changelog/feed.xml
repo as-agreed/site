@@ -5,9 +5,23 @@
   <id>https://asagreed.dev/changelog/</id>
   <link rel="self" type="application/atom+xml" href="https://asagreed.dev/changelog/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://asagreed.dev/changelog/"/>
-  <updated>2026-12-10T00:00:00Z</updated>
+  <updated>2026-12-11T00:00:00Z</updated>
   <author><name>As-Agreed</name></author>
   <rights>Apache-2.0</rights>
+  <entry>
+    <id>https://asagreed.dev/changelog/#release-0-4-3</id>
+    <title>0.4.3 — A LangGraph node's partial update no longer holds a good commit; the Board names sent-back steps</title>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://asagreed.dev/changelog/#release-0-4-3"/>
+    <summary type="text">A LangGraph node that leaves a carried key out of its update no longer holds a good commit. A node returns only the keys it changes, so an intermediate node now reads a missing key as not addressed. The commit node still reads it as dropped, since its payload is what takes effect. Pass `on_missing_key` to choose otherwise. `as-agreed conformance langgraph` passes 81 of 82, with A6 skipped (Temporal only); in 0.4.2, A5 and A8 failed.</summary>
+  </entry>
+  <entry>
+    <id>https://asagreed.dev/changelog/#release-0-4-2</id>
+    <title>0.4.2 — With the plugin alone, one Yes now gives a result; the question shows the terms first</title>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://asagreed.dev/changelog/#release-0-4-2"/>
+    <summary type="text">The write you allow at the confirm is now checked. After one Yes, the guide's example ends with its kept count, a Statement and a Board. Before, the hook checked nothing at that write.</summary>
+  </entry>
   <entry>
     <id>https://asagreed.dev/changelog/#release-0-4-1</id>
     <title>0.4.1 — A correct write under another key reads kept, and Esc then Allow no longer asks again</title>
