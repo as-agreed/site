@@ -254,11 +254,19 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
     <h2 id="news-h">What's new</h2>
     <p class="prose">What we shipped and what we tested, newest first.</p>
     <ul class="facts">
-      <li><b>24</b>public releases, 7 November to 11 December 2026</li>
+      <li><b>26</b>public releases, 7 November to 16 December 2026</li>
       <li><b>12 of 12</b>claims about 0.1.0 held, done as a new user on a fresh install</li>
       <li><b>3</b>trace formats it reads: Langfuse, LangSmith, OpenTelemetry</li>
     </ul>
     <ol class="news">
+      <li><time datetime="2026-12-16">2026-12-16</time><span class="kind">Release</span>
+        <h3>0.4.5 is on PyPI: upgrade Python before you update; As-Agreed now needs Python 3.10 or later</h3>
+        <p>As-Agreed now needs Python 3.10 or later (before: 3.9). The LangGraph and Temporal extras publish only for Python 3.10 and later, so on 2026-12-16 the floor moved with them. Upgrade Python before you update.</p>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.4.5/">PyPI 0.4.5</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.4.5">GitHub</a></p></li>
+      <li><time datetime="2026-12-12">2026-12-12</time><span class="kind">Release</span>
+        <h3>0.4.4 is on PyPI: where the record names the agent's own words as proof, the close now reads kept</h3>
+        <p>Where your record names the agent's own words as the agreed proof of a term, the close now reads kept. The row shows the grade you agreed.</p>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.4.4/">PyPI 0.4.4</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.4.4">GitHub</a></p></li>
       <li><time datetime="2026-12-11">2026-12-11</time><span class="kind">Release</span>
         <h3>0.4.3 is on PyPI: a LangGraph node's partial update no longer holds a good commit; the Board names sent-back steps</h3>
         <p>A LangGraph node that leaves a carried key out of its update no longer holds a good commit. A node returns only the keys it changes, so an intermediate node now reads a missing key as not addressed. The commit node still reads it as dropped, since its payload is what takes effect. Pass <code>on_missing_key</code> to choose otherwise. <code>as-agreed conformance langgraph</code> passes 81 of 82, with A6 skipped (Temporal only); in 0.4.2, A5 and A8 failed.</p>

@@ -2,7 +2,7 @@
 
 > As-Agreed checks each step of a pipeline against what was agreed. It is open source (Apache-2.0) and runs on your own machine. The record is a file on your disk.
 
-The docs below are plain Markdown. Install: `python3 -m pip install as-agreed`. For LangGraph: `python3 -m pip install "as-agreed[langgraph]>=0.4.3"`.
+The docs below are plain Markdown. As-Agreed needs Python 3.10 or later. Install: `python3 -m pip install as-agreed`. For LangGraph: `python3 -m pip install "as-agreed[langgraph]>=0.4.5"`.
 
 ## Docs
 

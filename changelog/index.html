@@ -106,8 +106,8 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
     <p class="lede">We believe that what you agreed is what should arrive, at every hand-off. Each release below moves that a step. Each one is public before it appears here.</p>
     <p class="follow">Follow it: <a href="feed.xml">Atom feed</a> · <a href="https://github.com/as-agreed/as-agreed/releases.atom">GitHub releases</a></p>
     <ul class="facts">
-      <li><b>17</b>entries on this page</li>
-      <li><b>0.3.7</b>the newest</li>
+      <li><b>25</b>entries on this page</li>
+      <li><b>0.4.5</b>the newest</li>
     </ul>
   </div>
 </header>
@@ -116,6 +116,8 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
         
         <p>December 2026</p>
         <ul>
+          <li><a href="#release-0-4-5">0.4.5</a></li>
+          <li><a href="#release-0-4-4">0.4.4</a></li>
           <li><a href="#release-0-4-3">0.4.3</a></li>
           <li><a href="#release-0-4-2">0.4.2</a></li>
           <li><a href="#release-0-4-1">0.4.1</a></li>
@@ -146,6 +148,33 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
       </nav>
   <div class="list">
     <h2 class="vh">Releases</h2>
+    <article id="release-0-4-5" aria-labelledby="h-release-0-4-5">
+        <h2 id="h-release-0-4-5"><span class="ver">0.4.5</span> <span class="hl">Upgrade Python before you update; As-Agreed now needs Python 3.10 or later</span></h2>
+        <p class="asof"><time datetime="2026-12-16">16 December 2026</time> · <a href="#release-0-4-5" class="src">permalink</a></p>
+        <p class="prose">As-Agreed now needs Python 3.10 or later (before: 3.9). The LangGraph and Temporal extras publish only for Python 3.10 and later, so on 2026-12-16 the floor moved with them. Upgrade Python before you update.</p>
+        <details class="eng">
+          <summary>For the engineer</summary>
+          <ul>
+            <li>The adapter tests now run in CI on every push and pull request. A missing LangGraph or Temporal dependency fails the run, not a skip.</li>
+            <li>Three new doc pages: plain Python, Temporal, and every connector in one table.</li>
+          </ul>
+        </details>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.4.5/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.4.5">GitHub</a></p>
+      </article>
+    <article id="release-0-4-4" aria-labelledby="h-release-0-4-4">
+        <h2 id="h-release-0-4-4"><span class="ver">0.4.4</span> <span class="hl">Where the record names the agent's own words as proof, the close now reads kept</span></h2>
+        <p class="asof"><time datetime="2026-12-12">12 December 2026</time> · <a href="#release-0-4-4" class="src">permalink</a></p>
+        <p class="prose">Where your record names the agent's own words as the agreed proof of a term, the close now reads kept. The row shows the grade you agreed.</p>
+        <details class="eng">
+          <summary>For the engineer</summary>
+          <ul>
+            <li>The receipt page and the band read the same term the same way. Before 0.4.4, the close said "not proven" on the same run where the band said kept.</li>
+            <li>A term with no agreed grade and no record check still reads not proven, as of 2026-12-12. What only the agent's own words say is not counted as kept.</li>
+            <li>Where your record also names a stronger proof for the term, that stronger proof is what counts.</li>
+          </ul>
+        </details>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.4.4/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.4.4">GitHub</a></p>
+      </article>
     <article id="release-0-4-3" aria-labelledby="h-release-0-4-3">
         <h2 id="h-release-0-4-3"><span class="ver">0.4.3</span> <span class="hl">A LangGraph node's partial update no longer holds a good commit; the Board names sent-back steps</span></h2>
         <p class="asof"><time datetime="2026-12-11">11 December 2026</time> · <a href="#release-0-4-3" class="src">permalink</a></p>
