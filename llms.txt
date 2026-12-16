@@ -6,7 +6,10 @@ The docs below are plain Markdown. Install: `python3 -m pip install as-agreed`. 
 
 ## Docs
 
+- [Every connector, one table](https://raw.githubusercontent.com/as-agreed/as-agreed/main/docs/CONNECTORS.md): what works, what imports traces, install lines, pages, dates tested.
+- [Plain Python](https://raw.githubusercontent.com/as-agreed/as-agreed/main/docs/PYTHON.md): a pipeline you can run. The step that takes effect is stopped when a must term changed.
 - [LangGraph](https://raw.githubusercontent.com/as-agreed/as-agreed/main/docs/LANGGRAPH.md): a graph you can run. The node that takes effect is stopped when a must term changed.
+- [Temporal](https://raw.githubusercontent.com/as-agreed/as-agreed/main/docs/TEMPORAL.md): an activity you can run with no server. The hold raises before the effect.
 - [With your stack](https://raw.githubusercontent.com/as-agreed/as-agreed/main/docs/WITH-YOUR-STACK.md): traces from Langfuse, LangSmith and OpenTelemetry, and the adapters for Python, LangGraph and Temporal.
 - [Set up As-Agreed for your agent](https://raw.githubusercontent.com/as-agreed/as-agreed/main/docs/AGENT-SETUP.md): the plugin for Claude Code, from the install to the Board.
 - [First run](https://raw.githubusercontent.com/as-agreed/as-agreed/main/docs/FIRST-RUN.md): see the band and open the Board.
