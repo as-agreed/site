@@ -254,11 +254,15 @@ h3{font-size:1.15rem;margin-bottom:.45rem}
     <h2 id="news-h">What's new</h2>
     <p class="prose">What we shipped and what we tested, newest first.</p>
     <ul class="facts">
-      <li><b>26</b>public releases, 7 November to 16 December 2026</li>
+      <li><b>27</b>public releases, 7 November to 23 December 2026</li>
       <li><b>12 of 12</b>claims about 0.1.0 held, done as a new user on a fresh install</li>
       <li><b>3</b>trace formats it reads: Langfuse, LangSmith, OpenTelemetry</li>
     </ul>
     <ol class="news">
+      <li><time datetime="2026-12-23">2026-12-23</time><span class="kind">Release</span>
+        <h3>0.4.6 is on PyPI: a crash inside the commit no longer leaves a Temporal workflow kept with no payment made</h3>
+        <p>The Temporal adapter now sends its kept heartbeat after the commit. Before, a crash inside the commit could end the workflow as kept, with no payment made. A retry brings back the step's real outputs and records.</p>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.4.6/">PyPI 0.4.6</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.4.6">GitHub</a></p></li>
       <li><time datetime="2026-12-16">2026-12-16</time><span class="kind">Release</span>
         <h3>0.4.5 is on PyPI: upgrade Python before you update; As-Agreed now needs Python 3.10 or later</h3>
         <p>As-Agreed now needs Python 3.10 or later (before: 3.9). The LangGraph and Temporal extras publish only for Python 3.10 and later, so on 2026-12-16 the floor moved with them. Upgrade Python before you update.</p>

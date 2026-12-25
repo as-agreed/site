@@ -106,8 +106,8 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
     <p class="lede">We believe that what you agreed is what should arrive, at every hand-off. Each release below moves that a step. Each one is public before it appears here.</p>
     <p class="follow">Follow it: <a href="feed.xml">Atom feed</a> · <a href="https://github.com/as-agreed/as-agreed/releases.atom">GitHub releases</a></p>
     <ul class="facts">
-      <li><b>25</b>entries on this page</li>
-      <li><b>0.4.5</b>the newest</li>
+      <li><b>26</b>entries on this page</li>
+      <li><b>0.4.6</b>the newest</li>
     </ul>
   </div>
 </header>
@@ -116,6 +116,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
         
         <p>December 2026</p>
         <ul>
+          <li><a href="#release-0-4-6">0.4.6</a></li>
           <li><a href="#release-0-4-5">0.4.5</a></li>
           <li><a href="#release-0-4-4">0.4.4</a></li>
           <li><a href="#release-0-4-3">0.4.3</a></li>
@@ -148,6 +149,21 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
       </nav>
   <div class="list">
     <h2 class="vh">Releases</h2>
+    <article id="release-0-4-6" aria-labelledby="h-release-0-4-6">
+        <h2 id="h-release-0-4-6"><span class="ver">0.4.6</span> <span class="hl">A crash inside the commit no longer leaves a Temporal workflow kept with no payment made</span></h2>
+        <p class="asof"><time datetime="2026-12-23">23 December 2026</time> · <a href="#release-0-4-6" class="src">permalink</a></p>
+        <p class="prose">The Temporal adapter now sends its kept heartbeat after the commit. Before, a crash inside the commit could end the workflow as kept, with no payment made. A retry brings back the step's real outputs and records.</p>
+        <details class="eng">
+          <summary>For the engineer</summary>
+          <ul>
+            <li>The Temporal guide now states: after a worker dies, the commit may run again with the same idempotency key. Your payment system must honour that key.</li>
+            <li>A hold now raises a non-retryable error, so a retry policy does not run the activity again.</li>
+            <li>Move every effect into commit=; the step body may run twice. A marked step without commit= that lets a changed term through prints this warning with the step's name.</li>
+            <li>A value that spells its money, as "$18,400" or "18,400 USD", now reads as its number. This reads only where the agreed bound names the unit; another currency is not converted.</li>
+          </ul>
+        </details>
+        <p class="src"><a href="https://pypi.org/project/as-agreed/0.4.6/">PyPI</a> · <a href="https://github.com/as-agreed/as-agreed/releases/tag/v0.4.6">GitHub</a></p>
+      </article>
     <article id="release-0-4-5" aria-labelledby="h-release-0-4-5">
         <h2 id="h-release-0-4-5"><span class="ver">0.4.5</span> <span class="hl">Upgrade Python before you update; As-Agreed now needs Python 3.10 or later</span></h2>
         <p class="asof"><time datetime="2026-12-16">16 December 2026</time> · <a href="#release-0-4-5" class="src">permalink</a></p>
